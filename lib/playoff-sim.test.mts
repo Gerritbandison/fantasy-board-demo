@@ -48,8 +48,9 @@ test("the remaining path skips counted weeks and ends at 14 games", () => {
   const firstOpen = model.currentWeek == null ? 9 : model.currentWeekFinal ? model.currentWeek + 1 : model.currentWeek;
   const expectedWeeks = Array.from({ length: model.regularSeasonWeeks - firstOpen + 1 }, (_, i) => firstOpen + i);
 
-  assert.ok(base.focusOdds > 0 && base.focusOdds < 1, `baseline ${base.focusOdds}`);
-  assert.ok(path[0].odds > 0 && path[0].odds < 1, `path start ${path[0].odds}`);
+  // A live week that is already out of reach can leave the baseline at 0. It still cannot be a lock.
+  assert.ok(base.focusOdds >= 0 && base.focusOdds < 1, `baseline ${base.focusOdds}`);
+  assert.ok(path[0].odds >= 0 && path[0].odds < 1, `path start ${path[0].odds}`);
   assert.ok(Math.abs(base.focusOdds - path[0].odds) < 0.03, `baseline ${base.focusOdds} path ${path[0].odds}`);
   assert.equal(path[0].week, null);
   assert.equal(path[0].wins, focus.wins);
@@ -79,12 +80,12 @@ test("the remaining path skips counted weeks and ends at 14 games", () => {
 
   const eight = at(8);
   const seven = at(7);
-  // The 8-win bucket is omitted once fewer than 20 runs land on it. A live week that is already out of reach does that. When the bucket is present, 8 wins stays a strong playoff rate and ahead of a 7-win finish. There is no 0.99 ceiling.
+  // The 8-win and 7-win buckets are omitted once fewer than 20 runs land on them. A live week that is already out of reach does that. When a bucket is present, 8 wins stays a strong playoff rate and ahead of a 7-win finish, and 7 wins stays in the middle band. There is no 0.99 ceiling.
   if (eight) {
     assert.ok(eight.odds > 0.85, `8-6 ${eight.odds}`);
     if (seven) assert.ok(eight.odds > seven.odds, `8-6 ${eight.odds} vs 7-7 ${seven.odds}`);
   }
-  assert.ok(seven && seven.odds > 0.15 && seven.odds < 0.45, `7-7 ${seven?.odds}`);
+  if (seven) assert.ok(seven.odds > 0.15 && seven.odds < 0.45, `7-7 ${seven.odds}`);
 
   for (let i = 1; i < path.length; i++) {
     assert.ok(path[i].odds + 0.03 >= path[i - 1].odds, `path dipped at ${i}: ${path[i - 1].odds} → ${path[i].odds}`);
