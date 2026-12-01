@@ -2,13 +2,13 @@
  "scope": "2020-2026. 2026 from ESPN transactions; 2020-2025 rebuilt from weekly roster snapshots (player-for-player trades only).",
  "meta": {
   "generatedAt": "2026-10-29T02:18:23-04:00",
-  "pointsThrough": "Player points on 2026 accepted trades run through Week 11 box scores (full week). Week 12 has not started as of 2026-11-24 (9:15 AM ET), so there are no Week 12 points in these rows. Per-game rates, FantasyCalc values, and value verdicts were not recomputed. pointsGained was recomputed from the two sides' totalPointsForNewTeam.",
+  "pointsThrough": "Player points on 2026 accepted trades run through Week 12 box scores (full week). Per-game rates, FantasyCalc values, and value verdicts were not recomputed. pointsGained was recomputed from the two sides' totalPointsForNewTeam.",
   "leagueId": "12115010",
   "leagueName": "Chicken",
   "timezone": "America/New_York",
   "source": "Flaim Fantasy (ESPN): get_transactions (trade, trade_proposal, trade_decline, trade_veto, trade_uphold), get_roster week snapshots, get_draft 2026, get_matchups player detail weeks 4-7",
   "coverage": {
-   "2026": "accepted trades through week 8; week 9 and week 10 box scores are on those rows. The Nov 5 proposal between teams 7 and 11 was canceled on Nov 7 and is not a completed trade. No accepted trade was added on 2026-11-17. The Nov 15 trade declines stay counts only. No accepted trade was added on 2026-11-19. One trade decline on Nov 18 is a count only. No accepted trade was added on 2026-11-22. No accepted trade was added on 2026-11-23, including the Monday night pull. Week 11 live points are not on these rows. Week 11 box-score points from the 2026-11-24 pull are on those rows. No accepted trade was added. The Nov 15 and Nov 18 trade declines stay counts only.",
+   "2026": "accepted trades through week 8; week 9 and week 10 box scores are on those rows. The Nov 5 proposal between teams 7 and 11 was canceled on Nov 7 and is not a completed trade. No accepted trade was added on 2026-11-17. The Nov 15 trade declines stay counts only. No accepted trade was added on 2026-11-19. One trade decline on Nov 18 is a count only. No accepted trade was added on 2026-11-22. No accepted trade was added on 2026-11-23, including the Monday night pull. Week 11 live points are not on these rows. Week 11 box-score points from the 2026-11-24 pull are on those rows. No accepted trade was added. The Nov 15 and Nov 18 trade declines stay counts only. Week 12 box-score points from the 2026-12-01 pull are on those rows. No accepted trade was added.",
    "2020-2025": "player trades rebuilt from weekly roster snapshots; see league-trades-history.json meta.method"
   },
   "method": [
@@ -30,7 +30,8 @@
    "2026-11-22: Week 11 is in progress (Sunday late slate; Sunday night and Monday night have not been played), so live points were not added to accepted trades. No new completed trade. The Nov 15 and Nov 18 trade declines stay counts only. pointsGained was left as recomputed on Nov 17.",
    "2026-11-23: Week 11 is in progress after Sunday night (Monday night still to play), so live points were not added to accepted trades. No new completed trade. The Nov 15 and Nov 18 trade declines stay counts only. pointsGained was left as recomputed on Nov 17.",
    "2026-11-23: Week 11 is still in progress at 11:58 PM ET, after Monday night, so those points were not added to accepted trades. No new completed trade. The Nov 15 and Nov 18 trade declines stay counts only. pointsGained was left as recomputed on Nov 17.",
-   "2026-11-24: Week 11 player points from the five final box scores were added to 2026 accepted trades where the received player was still on the new team's week 11 roster. pointsGained was recomputed from the two sides' totalPointsForNewTeam. Per-game rates and FantasyCalc values were not recomputed. No completed trade was added. The Nov 15 and Nov 18 trade declines stay counts only."
+   "2026-11-24: Week 11 player points from the five final box scores were added to 2026 accepted trades where the received player was still on the new team's week 11 roster. pointsGained was recomputed from the two sides' totalPointsForNewTeam. Per-game rates and FantasyCalc values were not recomputed. No completed trade was added. The Nov 15 and Nov 18 trade declines stay counts only.",
+   "2026-12-01: Week 12 player points from the five final box scores were added to 2026 accepted trades where the received player was still on the new team's week 12 roster. pointsGained was recomputed from the two sides' totalPointsForNewTeam. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. No completed trade was added."
   ],
   "counts": {
    "acceptedTrades": 7,
@@ -40,7 +41,7 @@
    "vetoVoteRows": 13,
    "unmatchedAcceptRows": 1
   },
-  "gradingMethod": "Trades are graded on long-term value, not starters. For each player we count every point he scored for his new fantasy team after the trade, benched or started, through week 11. Week 9, week 10, and week 11 box-score points are in whoWonIt and on each received player's weeksAfter. Per-game rates, FantasyCalc values, and the value verdict were not recomputed from those week 9 points. pointsGained was recomputed from the two sides' totalPointsForNewTeam. We compare his points per game in games actually played before the trade with after it, using ESPN game logs and schedules so byes and injury absences are labelled and kept out of per-game rates. Rest-of-season value comes from FantasyCalc redraft values (10 teams, 1QB, full PPR to match the league). FantasyCalc publishes only current values, so value at the trade date is approximated from its 30-day trend only for the Sep 28 trades. The later trades use the per-game trend instead. Each side gets paying off, even or backfiring from the current value edge (±10% band) and the points gained (±10 band). When the two conflict, value wins. Confidence scales with the weeks of post-trade data.",
+  "gradingMethod": "Trades are graded on long-term value, not starters. For each player we count every point he scored for his new fantasy team after the trade, benched or started, through week 12. Week 9, week 10, week 11, and week 12 box-score points are in whoWonIt and on each received player's weeksAfter. Per-game rates, FantasyCalc values, and the value verdict were not recomputed from those week 9 points. pointsGained was recomputed from the two sides' totalPointsForNewTeam. We compare his points per game in games actually played before the trade with after it, using ESPN game logs and schedules so byes and injury absences are labelled and kept out of per-game rates. Rest-of-season value comes from FantasyCalc redraft values (10 teams, 1QB, full PPR to match the league). FantasyCalc publishes only current values, so value at the trade date is approximated from its 30-day trend only for the Sep 28 trades. The later trades use the per-game trend instead. Each side gets paying off, even or backfiring from the current value edge (±10% band) and the points gained (±10 band). When the two conflict, value wins. Confidence scales with the weeks of post-trade data.",
   "pastSeasons": {
    "source": "Flaim Fantasy (ESPN) get_matchups detail=players for each matchup in weeks 1-13 (2020) / 1-14 (2021-2025); ESPN public players_wl for positions.",
    "whyNotTransactions": "ESPN transactions for past seasons are unavailable: Flaim get_transactions returns ESPN_SEASON_NOT_SUPPORTED, and ESPN direct API returns 401 AUTH_LEAGUE_NOT_VISIBLE (private league, needs login cookies, which were not used).",
@@ -55,7 +56,7 @@
    "evenUnder": 10,
    "lopsidedFrom": 75
   },
-  "updatedAt": "2026-11-24T09:15:00-05:00"
+  "updatedAt": "2026-12-01T09:05:00-05:00"
  },
  "tradesPerSeason": {
   "2020": 27,
@@ -1131,7 +1132,7 @@
      }
     },
     "edgeTeamId": 4,
-    "edgePoints": 230.0,
+    "edgePoints": 230,
     "verdict": "lopsided"
    },
    "longTermGrade": {
@@ -1300,7 +1301,7 @@
       ]
      },
      "10": {
-      "totalPointsForNewTeam": 127.0,
+      "totalPointsForNewTeam": 127,
       "startedPointsForNewTeam": 78.4,
       "weeks": [
        {
@@ -1611,7 +1612,7 @@
      }
     },
     "edgeTeamId": 10,
-    "edgePoints": 78.0,
+    "edgePoints": 78,
     "verdict": "lopsided"
    },
    "longTermGrade": {
@@ -2518,8 +2519,8 @@
       ]
      },
      "3": {
-      "totalPointsForNewTeam": 114.0,
-      "startedPointsForNewTeam": 114.0,
+      "totalPointsForNewTeam": 114,
+      "startedPointsForNewTeam": 114,
       "weeks": [
        {
         "player": "Josh Jacobs",
@@ -2761,7 +2762,7 @@
      }
     },
     "edgeTeamId": 3,
-    "edgePoints": 23.0,
+    "edgePoints": 23,
     "verdict": "won"
    },
    "longTermGrade": {
@@ -2849,7 +2850,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 5,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Nyheim Hines",
@@ -3201,7 +3202,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 27.7,
-      "startedPointsForNewTeam": 16.0,
+      "startedPointsForNewTeam": 16,
       "weeks": [
        {
         "player": "Darrell Henderson Jr.",
@@ -3658,8 +3659,8 @@
       ]
      },
      "8": {
-      "totalPointsForNewTeam": 0.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Diontae Johnson",
@@ -3783,7 +3784,7 @@
      },
      "7": {
       "totalPointsForNewTeam": 4.3,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Damien Harris",
@@ -4089,7 +4090,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 87.7,
-      "startedPointsForNewTeam": 46.0,
+      "startedPointsForNewTeam": 46,
       "weeks": [
        {
         "player": "D'Andre Swift",
@@ -5163,7 +5164,7 @@
      },
      "7": {
       "totalPointsForNewTeam": 5,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Chiefs D/ST",
@@ -5314,7 +5315,7 @@
       ]
      },
      "11": {
-      "totalPointsForNewTeam": 152.0,
+      "totalPointsForNewTeam": 152,
       "startedPointsForNewTeam": 99.4,
       "weeks": [
        {
@@ -5731,7 +5732,7 @@
      }
     },
     "edgeTeamId": 8,
-    "edgePoints": 17.0,
+    "edgePoints": 17,
     "verdict": "won"
    },
    "longTermGrade": {
@@ -5819,7 +5820,7 @@
     "bySide": {
      "2": {
       "totalPointsForNewTeam": 22.5,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "J.D. McKissic",
@@ -5837,7 +5838,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 6.9,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Kalen Ballage",
@@ -5972,7 +5973,7 @@
     ],
     "bySide": {
      "1": {
-      "totalPointsForNewTeam": 192.0,
+      "totalPointsForNewTeam": 192,
       "startedPointsForNewTeam": 103.4,
       "weeks": [
        {
@@ -6087,7 +6088,7 @@
      },
      "3": {
       "totalPointsForNewTeam": 239.7,
-      "startedPointsForNewTeam": 195.0,
+      "startedPointsForNewTeam": 195,
       "weeks": [
        {
         "player": "Amari Cooper",
@@ -6914,8 +6915,8 @@
       ]
      },
      "4": {
-      "totalPointsForNewTeam": 28.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 28,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Kenny Golladay",
@@ -7574,8 +7575,8 @@
       ]
      },
      "3": {
-      "totalPointsForNewTeam": 0.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Chase Claypool",
@@ -7747,7 +7748,7 @@
      },
      "3": {
       "totalPointsForNewTeam": 28.8,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Sterling Shepard",
@@ -7819,7 +7820,7 @@
      }
     },
     "edgeTeamId": 1,
-    "edgePoints": 135.0,
+    "edgePoints": 135,
     "verdict": "lopsided"
    },
    "longTermGrade": {
@@ -8123,7 +8124,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 263.3,
-      "startedPointsForNewTeam": 226.0,
+      "startedPointsForNewTeam": 226,
       "weeks": [
        {
         "player": "T.J. Hockenson",
@@ -9575,7 +9576,7 @@
      }
     },
     "edgeTeamId": 7,
-    "edgePoints": 57.0,
+    "edgePoints": 57,
     "verdict": "won"
    },
    "longTermGrade": {
@@ -9876,7 +9877,7 @@
       ]
      },
      "7": {
-      "totalPointsForNewTeam": 43.0,
+      "totalPointsForNewTeam": 43,
       "startedPointsForNewTeam": 15.2,
       "weeks": [
        {
@@ -10411,7 +10412,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 36.3,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Brandin Cooks",
@@ -10941,7 +10942,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 7.5,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Elijah Moore",
@@ -11507,7 +11508,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 1.7,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "James Robinson",
@@ -11518,8 +11519,8 @@
       ]
      },
      "5": {
-      "totalPointsForNewTeam": 66.0,
-      "startedPointsForNewTeam": 66.0,
+      "totalPointsForNewTeam": 66,
+      "startedPointsForNewTeam": 66,
       "weeks": [
        {
         "player": "Michael Pittman Jr.",
@@ -11655,7 +11656,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 3.7,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Eno Benjamin",
@@ -11667,7 +11668,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 16.6,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Alexander Mattison",
@@ -12030,7 +12031,7 @@
       ]
      },
      "11": {
-      "totalPointsForNewTeam": 127.0,
+      "totalPointsForNewTeam": 127,
       "startedPointsForNewTeam": 34.1,
       "weeks": [
        {
@@ -12331,7 +12332,7 @@
      },
      "3": {
       "totalPointsForNewTeam": 100.8,
-      "startedPointsForNewTeam": 43.0,
+      "startedPointsForNewTeam": 43,
       "weeks": [
        {
         "player": "James Conner",
@@ -12516,7 +12517,7 @@
       ]
      },
      "5": {
-      "totalPointsForNewTeam": 95.0,
+      "totalPointsForNewTeam": 95,
       "startedPointsForNewTeam": 10.9,
       "weeks": [
        {
@@ -12908,8 +12909,8 @@
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 0.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Odell Beckham Jr.",
@@ -12939,7 +12940,7 @@
      },
      "6": {
       "totalPointsForNewTeam": 28.9,
-      "startedPointsForNewTeam": 28.0,
+      "startedPointsForNewTeam": 28,
       "weeks": [
        {
         "player": "Clyde Edwards-Helaire",
@@ -13081,7 +13082,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 8.4,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Raheem Mostert",
@@ -13489,7 +13490,7 @@
      },
      "4": {
       "totalPointsForNewTeam": 44.4,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Drake London",
@@ -13644,8 +13645,8 @@
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 253.0,
-      "startedPointsForNewTeam": 253.0,
+      "totalPointsForNewTeam": 253,
+      "startedPointsForNewTeam": 253,
       "weeks": [
        {
         "player": "Jahmyr Gibbs",
@@ -14006,7 +14007,7 @@
       ]
      },
      "4": {
-      "totalPointsForNewTeam": 130.0,
+      "totalPointsForNewTeam": 130,
       "startedPointsForNewTeam": 98.8,
       "weeks": [
        {
@@ -14164,7 +14165,7 @@
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 73.0,
+      "totalPointsForNewTeam": 73,
       "startedPointsForNewTeam": 50.7,
       "weeks": [
        {
@@ -14414,7 +14415,7 @@
     ],
     "bySide": {
      "2": {
-      "totalPointsForNewTeam": 111.0,
+      "totalPointsForNewTeam": 111,
       "startedPointsForNewTeam": 87.5,
       "weeks": [
        {
@@ -15889,7 +15890,7 @@
      },
      "10": {
       "totalPointsForNewTeam": 5,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Cameron Dicker",
@@ -16563,7 +16564,7 @@
     "bySide": {
      "3": {
       "totalPointsForNewTeam": 1.6,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Jordan Mason",
@@ -16699,7 +16700,7 @@
     "bySide": {
      "4": {
       "totalPointsForNewTeam": 14.4,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Jacory Croskey-Merritt",
@@ -16746,7 +16747,7 @@
        {
         "player": "TreVeyon Henderson",
         "week": 10,
-        "points": 28.0,
+        "points": 28,
         "started": true
        },
        {
@@ -17019,7 +17020,7 @@
     "bySide": {
      "2": {
       "totalPointsForNewTeam": 29.7,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Terry McLaurin",
@@ -17152,8 +17153,8 @@
     ],
     "bySide": {
      "3": {
-      "totalPointsForNewTeam": 0.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Rico Dowdle",
@@ -17271,7 +17272,7 @@
     "bySide": {
      "2": {
       "totalPointsForNewTeam": 9,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Kareem Hunt",
@@ -17283,7 +17284,7 @@
      },
      "7": {
       "totalPointsForNewTeam": 3,
-      "startedPointsForNewTeam": 0.0,
+      "startedPointsForNewTeam": 0,
       "weeks": [
        {
         "player": "Isiah Pacheco",
@@ -17624,15 +17625,15 @@
    ],
    "note": "Accepted Sep 28 and processed by Sep 29. All Heart cut Dalton Schultz to make room.",
    "whoWonIt": {
-    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 11. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed.",
+    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 12. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed. Week 12 points are the full box score from the 2026-12-01 pull.",
     "weeksCounted": [
      4,
-     11
+     12
     ],
     "bySide": {
      "3": {
-      "totalPointsForNewTeam": 114.2,
-      "startedPointsForNewTeam": 114.2,
+      "totalPointsForNewTeam": 119.8,
+      "startedPointsForNewTeam": 119.8,
       "weeks": [
        {
         "player": "Jaylen Warren",
@@ -17681,12 +17682,18 @@
         "week": 11,
         "points": 4.9,
         "started": true
+       },
+       {
+        "player": "Jaylen Warren",
+        "week": 12,
+        "points": 5.6,
+        "started": true
        }
       ]
      },
      "4": {
-      "totalPointsForNewTeam": 114,
-      "startedPointsForNewTeam": 64.1,
+      "totalPointsForNewTeam": 128,
+      "startedPointsForNewTeam": 78.1,
       "weeks": [
        {
         "player": "DJ Moore",
@@ -17747,18 +17754,24 @@
         "week": 11,
         "points": 19.3,
         "started": true
+       },
+       {
+        "player": "Jameson Williams",
+        "week": 12,
+        "points": 14,
+        "started": true
        }
       ]
      }
     },
-    "edgeTeamId": 3,
-    "edgePoints": 0.2,
+    "edgeTeamId": 4,
+    "edgePoints": 8.2,
     "verdict": "leaning"
    },
    "longTermGrade": {
     "asOf": "2026-10-29T02:14-04:00",
-    "lastFinalWeek": 11,
-    "week8": "Week 8, week 9, week 10, and week 11 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
+    "lastFinalWeek": 12,
+    "week8": "Week 8, week 9, week 10, week 11, and week 12 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
     "weeksAfterTrade": [
      4,
      5,
@@ -17767,7 +17780,8 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "sides": {
      "3": {
@@ -17784,9 +17798,9 @@
        "net": 1424,
        "note": null
       },
-      "pointsReceived": 114.2,
-      "pointsSentAway": 114,
-      "pointsGained": 0.2,
+      "pointsReceived": 119.8,
+      "pointsSentAway": 128,
+      "pointsGained": -8.2,
       "ppgTrendReceived": 6.19,
       "ppgTrendSent": 4.26,
       "received": [
@@ -17794,8 +17808,8 @@
         "name": "Jaylen Warren",
         "position": "RB",
         "nflTeam": "PIT",
-        "pointsForNewTeam": 114.2,
-        "startedPointsForNewTeam_reference": 109.3,
+        "pointsForNewTeam": 119.8,
+        "startedPointsForNewTeam_reference": 114.9,
         "ppgBefore": 13.53,
         "gamesBefore": 3,
         "ppgAfter": 19.72,
@@ -17867,6 +17881,12 @@
          {
           "week": 11,
           "points": 4.9,
+          "status": "played",
+          "fantasyTeamId": 3
+         },
+         {
+          "week": 12,
+          "points": 5.6,
           "status": "played",
           "fantasyTeamId": 3
          }
@@ -17984,7 +18004,7 @@
         "name": "Jameson Williams",
         "position": "WR",
         "nflTeam": "DET",
-        "pointsForNewTeam": 61.0,
+        "pointsForNewTeam": 61,
         "startedPointsForNewTeam_reference": 44.8,
         "ppgBefore": 7.57,
         "gamesBefore": 3,
@@ -18091,9 +18111,9 @@
        "net": -1424,
        "note": null
       },
-      "pointsReceived": 114,
-      "pointsSentAway": 114.2,
-      "pointsGained": -0.2,
+      "pointsReceived": 128,
+      "pointsSentAway": 119.8,
+      "pointsGained": 8.2,
       "ppgTrendReceived": 4.26,
       "ppgTrendSent": 6.19,
       "received": [
@@ -18191,8 +18211,8 @@
         "name": "Jameson Williams",
         "position": "WR",
         "nflTeam": "DET",
-        "pointsForNewTeam": 111.3,
-        "startedPointsForNewTeam_reference": 44.8,
+        "pointsForNewTeam": 125.3,
+        "startedPointsForNewTeam_reference": 58.8,
         "ppgBefore": 7.57,
         "gamesBefore": 3,
         "ppgAfter": 20.33,
@@ -18264,6 +18284,12 @@
          {
           "week": 11,
           "points": 19.3,
+          "status": "played",
+          "fantasyTeamId": 4
+         },
+         {
+          "week": 12,
+          "points": 14,
           "status": "played",
           "fantasyTeamId": 4
          }
@@ -18471,15 +18497,15 @@
    ],
    "note": "Players moved between the week 3 and week 4 roster snapshots. The ESPN accept row maps to this trade by elimination.",
    "whoWonIt": {
-    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 11. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed.",
+    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 12. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed. Week 12 points are the full box score from the 2026-12-01 pull.",
     "weeksCounted": [
      4,
-     11
+     12
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 117.3,
-      "startedPointsForNewTeam": 114.2,
+      "totalPointsForNewTeam": 133.8,
+      "startedPointsForNewTeam": 130.7,
       "weeks": [
        {
         "player": "Blake Corum",
@@ -18534,12 +18560,18 @@
         "week": 11,
         "points": 0,
         "started": false
+       },
+       {
+        "player": "Christian Watson",
+        "week": 12,
+        "points": 16.5,
+        "started": true
        }
       ]
      },
      "6": {
-      "totalPointsForNewTeam": 134.1,
-      "startedPointsForNewTeam": 81.8,
+      "totalPointsForNewTeam": 145.8,
+      "startedPointsForNewTeam": 93.5,
       "weeks": [
        {
         "player": "Malik Nabers",
@@ -18588,18 +18620,24 @@
         "week": 11,
         "points": 18.5,
         "started": true
+       },
+       {
+        "player": "Malik Nabers",
+        "week": 12,
+        "points": 11.7,
+        "started": true
        }
       ]
      }
     },
     "edgeTeamId": 6,
-    "edgePoints": 16.8,
+    "edgePoints": 12,
     "verdict": "leaning"
    },
    "longTermGrade": {
     "asOf": "2026-10-29T02:14-04:00",
-    "lastFinalWeek": 11,
-    "week8": "Week 8, week 9, week 10, and week 11 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
+    "lastFinalWeek": 12,
+    "week8": "Week 8, week 9, week 10, week 11, and week 12 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
     "weeksAfterTrade": [
      4,
      5,
@@ -18608,7 +18646,8 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "sides": {
      "4": {
@@ -18625,9 +18664,9 @@
        "net": -2173,
        "note": null
       },
-      "pointsReceived": 117.3,
-      "pointsSentAway": 134.1,
-      "pointsGained": -16.8,
+      "pointsReceived": 133.8,
+      "pointsSentAway": 145.8,
+      "pointsGained": -12,
       "ppgTrendReceived": -1.88,
       "ppgTrendSent": 17.53,
       "received": [
@@ -18725,8 +18764,8 @@
         "name": "Christian Watson",
         "position": "WR",
         "nflTeam": "GB",
-        "pointsForNewTeam": 114.2,
-        "startedPointsForNewTeam_reference": 84.1,
+        "pointsForNewTeam": 130.7,
+        "startedPointsForNewTeam_reference": 100.6,
         "ppgBefore": 23.13,
         "gamesBefore": 3,
         "ppgAfter": 15.02,
@@ -18798,6 +18837,12 @@
          {
           "week": 11,
           "points": 0,
+          "status": "played",
+          "fantasyTeamId": 4
+         },
+         {
+          "week": 12,
+          "points": 16.5,
           "status": "played",
           "fantasyTeamId": 4
          }
@@ -18926,9 +18971,9 @@
        "net": 2173,
        "note": null
       },
-      "pointsReceived": 134.1,
-      "pointsSentAway": 117.3,
-      "pointsGained": 16.8,
+      "pointsReceived": 145.8,
+      "pointsSentAway": 133.8,
+      "pointsGained": 12,
       "ppgTrendReceived": 17.53,
       "ppgTrendSent": -1.88,
       "received": [
@@ -18936,8 +18981,8 @@
         "name": "Malik Nabers",
         "position": "WR",
         "nflTeam": "NYG",
-        "pointsForNewTeam": 134.1,
-        "startedPointsForNewTeam_reference": 54,
+        "pointsForNewTeam": 145.8,
+        "startedPointsForNewTeam_reference": 65.7,
         "ppgBefore": 7.2,
         "gamesBefore": 3,
         "ppgAfter": 24.73,
@@ -19009,6 +19054,12 @@
          {
           "week": 11,
           "points": 18.5,
+          "status": "played",
+          "fantasyTeamId": 6
+         },
+         {
+          "week": 12,
+          "points": 11.7,
           "status": "played",
           "fantasyTeamId": 6
          }
@@ -19290,19 +19341,19 @@
    ],
    "note": "All Heart dropped Joe Mixon on Oct 9, two days after the trade (add/drop log), so he never played a week for them.",
    "whoWonIt": {
-    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 11. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed.",
+    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 12. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed. Week 12 points are the full box score from the 2026-12-01 pull.",
     "weeksCounted": [
      5,
-     11
+     12
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 0.0,
-      "startedPointsForNewTeam": 0.0,
+      "totalPointsForNewTeam": 0,
+      "startedPointsForNewTeam": 0,
       "weeks": []
      },
      "8": {
-      "totalPointsForNewTeam": 93.3,
+      "totalPointsForNewTeam": 121.8,
       "startedPointsForNewTeam": 34.9,
       "weeks": [
        {
@@ -19346,18 +19397,24 @@
         "week": 11,
         "points": 0,
         "started": false
+       },
+       {
+        "player": "Blake Corum",
+        "week": 12,
+        "points": 28.5,
+        "started": false
        }
       ]
      }
     },
     "edgeTeamId": 8,
-    "edgePoints": 93.3,
+    "edgePoints": 121.8,
     "verdict": "leaning"
    },
    "longTermGrade": {
     "asOf": "2026-10-29T02:14-04:00",
-    "lastFinalWeek": 11,
-    "week8": "Week 8, week 9, week 10, and week 11 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
+    "lastFinalWeek": 12,
+    "week8": "Week 8, week 9, week 10, week 11, and week 12 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
     "weeksAfterTrade": [
      5,
      6,
@@ -19365,7 +19422,8 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "sides": {
      "4": {
@@ -19382,9 +19440,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 0.0,
-      "pointsSentAway": 93.3,
-      "pointsGained": -93.3,
+      "pointsReceived": 0,
+      "pointsSentAway": 121.8,
+      "pointsGained": -121.8,
       "ppgTrendReceived": 0,
       "ppgTrendSent": 10.22,
       "received": [
@@ -19392,7 +19450,7 @@
         "name": "Joe Mixon",
         "position": "RB",
         "nflTeam": null,
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": null,
         "gamesBefore": 0,
@@ -19555,7 +19613,7 @@
        "confidence": "medium",
        "weeksOfData": 3,
        "valueSignal": {
-        "edgePct": -100.0,
+        "edgePct": -100,
         "signal": -1
        },
        "pointsSignal": {
@@ -19579,9 +19637,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 93.3,
-      "pointsSentAway": 0.0,
-      "pointsGained": 93.3,
+      "pointsReceived": 121.8,
+      "pointsSentAway": 0,
+      "pointsGained": 121.8,
       "ppgTrendReceived": 10.22,
       "ppgTrendSent": 0,
       "received": [
@@ -19589,7 +19647,7 @@
         "name": "Blake Corum",
         "position": "RB",
         "nflTeam": "LAR",
-        "pointsForNewTeam": 93.3,
+        "pointsForNewTeam": 121.8,
         "startedPointsForNewTeam_reference": 34.9,
         "ppgBefore": 5.55,
         "gamesBefore": 4,
@@ -19664,6 +19722,12 @@
           "points": 0,
           "status": "played",
           "fantasyTeamId": 8
+         },
+         {
+          "week": 12,
+          "points": 28.5,
+          "status": "played",
+          "fantasyTeamId": 8
          }
         ],
         "zeroOrMissingWeeksAfter": [],
@@ -19689,7 +19753,7 @@
         "name": "Joe Mixon",
         "position": "RB",
         "nflTeam": null,
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": null,
         "gamesBefore": 0,
@@ -19776,7 +19840,7 @@
        "confidence": "medium",
        "weeksOfData": 3,
        "valueSignal": {
-        "edgePct": 100.0,
+        "edgePct": 100,
         "signal": 1
        },
        "pointsSignal": {
@@ -19900,15 +19964,15 @@
    ],
    "note": "Accepted Oct 14 and processed Oct 15, 2026 (week 6). Maye dropped KC Concepcion in the deal. He is not counted for either side.",
    "whoWonIt": {
-    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 11. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed.",
+    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 12. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed. Week 12 points are the full box score from the 2026-12-01 pull.",
     "weeksCounted": [
      6,
-     11
+     12
     ],
     "bySide": {
      "4": {
-      "totalPointsForNewTeam": 119.2,
-      "startedPointsForNewTeam": 95,
+      "totalPointsForNewTeam": 123.2,
+      "startedPointsForNewTeam": 99,
       "weeks": [
        {
         "player": "DK Metcalf",
@@ -19981,12 +20045,18 @@
         "week": 11,
         "points": 8.6,
         "started": true
+       },
+       {
+        "player": "Chase Brown",
+        "week": 12,
+        "points": 4,
+        "started": true
        }
       ]
      },
      "7": {
-      "totalPointsForNewTeam": 161.6,
-      "startedPointsForNewTeam": 135.9,
+      "totalPointsForNewTeam": 172.4,
+      "startedPointsForNewTeam": 143.2,
       "weeks": [
        {
         "player": "Josh Jacobs",
@@ -20095,25 +20165,44 @@
         "week": 11,
         "points": 23.1,
         "started": true
+       },
+       {
+        "player": "Josh Jacobs",
+        "week": 12,
+        "points": 0,
+        "started": false
+       },
+       {
+        "player": "Cam Skattebo",
+        "week": 12,
+        "points": 7.3,
+        "started": true
+       },
+       {
+        "player": "DJ Moore",
+        "week": 12,
+        "points": 3.5,
+        "started": false
        }
       ]
      }
     },
     "edgeTeamId": 7,
-    "edgePoints": 42.4,
+    "edgePoints": 49.2,
     "verdict": "leaning"
    },
    "longTermGrade": {
     "asOf": "2026-10-29T02:14-04:00",
-    "lastFinalWeek": 11,
-    "week8": "Week 8, week 9, week 10, and week 11 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
+    "lastFinalWeek": 12,
+    "week8": "Week 8, week 9, week 10, week 11, and week 12 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
     "weeksAfterTrade": [
      6,
      7,
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "sides": {
      "4": {
@@ -20130,9 +20219,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 119.2,
-      "pointsSentAway": 161.6,
-      "pointsGained": -42.4,
+      "pointsReceived": 123.2,
+      "pointsSentAway": 172.4,
+      "pointsGained": -49.2,
       "ppgTrendReceived": 10.22,
       "ppgTrendSent": 8.84,
       "received": [
@@ -20238,9 +20327,9 @@
         "name": "Chase Brown",
         "position": "RB",
         "nflTeam": "CIN",
-        "pointsForNewTeam": 73.3,
-        "startedPointsForNewTeam_reference": 54.2,
-        "ppgBefore": 13.0,
+        "pointsForNewTeam": 77.3,
+        "startedPointsForNewTeam_reference": 58.2,
+        "ppgBefore": 13,
         "gamesBefore": 5,
         "ppgAfter": 9.8,
         "gamesAfter": 1,
@@ -20272,7 +20361,7 @@
          },
          {
           "week": 5,
-          "points": 7.0,
+          "points": 7,
           "status": "played",
           "fantasyTeamId": 7
          }
@@ -20313,6 +20402,12 @@
           "points": 8.6,
           "status": "played",
           "fantasyTeamId": 4
+         },
+         {
+          "week": 12,
+          "points": 4,
+          "status": "played",
+          "fantasyTeamId": 4
          }
         ],
         "zeroOrMissingWeeksAfter": [
@@ -20342,7 +20437,7 @@
         "name": "KC Concepcion",
         "position": "WR",
         "nflTeam": "CLE",
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": 6.36,
         "gamesBefore": 5,
@@ -20589,7 +20684,7 @@
         "name": "DJ Moore",
         "position": "WR",
         "nflTeam": "BUF",
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": 9.07,
         "gamesBefore": 4,
@@ -20701,9 +20796,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 161.6,
-      "pointsSentAway": 119.2,
-      "pointsGained": 42.4,
+      "pointsReceived": 172.4,
+      "pointsSentAway": 123.2,
+      "pointsGained": 49.2,
       "ppgTrendReceived": 8.84,
       "ppgTrendSent": 10.22,
       "received": [
@@ -20787,6 +20882,12 @@
           "points": 0,
           "status": "played",
           "fantasyTeamId": 7
+         },
+         {
+          "week": 12,
+          "points": 0,
+          "status": "played",
+          "fantasyTeamId": 7
          }
         ],
         "zeroOrMissingWeeksAfter": [
@@ -20816,8 +20917,8 @@
         "name": "Cam Skattebo",
         "position": "RB",
         "nflTeam": "NYG",
-        "pointsForNewTeam": 52.1,
-        "startedPointsForNewTeam_reference": 27.2,
+        "pointsForNewTeam": 59.4,
+        "startedPointsForNewTeam_reference": 34.5,
         "ppgBefore": 10.26,
         "gamesBefore": 5,
         "ppgAfter": 19.1,
@@ -20891,6 +20992,12 @@
           "points": 5.8,
           "status": "played",
           "fantasyTeamId": 7
+         },
+         {
+          "week": 12,
+          "points": 7.3,
+          "status": "played",
+          "fantasyTeamId": 7
          }
         ],
         "zeroOrMissingWeeksAfter": [
@@ -20920,7 +21027,7 @@
         "name": "DJ Moore",
         "position": "WR",
         "nflTeam": "BUF",
-        "pointsForNewTeam": 65.7,
+        "pointsForNewTeam": 69.2,
         "startedPointsForNewTeam_reference": 36,
         "ppgBefore": 9.07,
         "gamesBefore": 4,
@@ -20993,6 +21100,12 @@
          {
           "week": 11,
           "points": 23.1,
+          "status": "played",
+          "fantasyTeamId": 7
+         },
+         {
+          "week": 12,
+          "points": 3.5,
           "status": "played",
           "fantasyTeamId": 7
          }
@@ -21107,7 +21220,7 @@
         "nflTeam": "CIN",
         "pointsForNewTeam": 9.8,
         "startedPointsForNewTeam_reference": 9.8,
-        "ppgBefore": 13.0,
+        "ppgBefore": 13,
         "gamesBefore": 5,
         "ppgAfter": 9.8,
         "gamesAfter": 1,
@@ -21139,7 +21252,7 @@
          },
          {
           "week": 5,
-          "points": 7.0,
+          "points": 7,
           "status": "played",
           "fantasyTeamId": 7
          }
@@ -21185,7 +21298,7 @@
         "name": "KC Concepcion",
         "position": "WR",
         "nflTeam": "CLE",
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": 6.36,
         "gamesBefore": 5,
@@ -21383,15 +21496,15 @@
    ],
    "note": "Accepted Oct 19. This is a counter version of Smert Fellas' Aaron Jones and DeVonta Smith offer. Chewy's logged a veto vote that day.",
    "whoWonIt": {
-    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 11. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed.",
+    "basis": "All fantasy points (started or benched) that received players scored while rostered by the new team, from the first week after the trade through week 12. Week 9 points are the full box score from the 2026-11-10 pull. Week 10 points are the full box score from the 2026-11-17 pull. Week 11 points are the full box score from the 2026-11-24 pull. startedPointsForNewTeam is reference only and is not used for grading. Per-game rates and the long-term value verdict were not recomputed. Week 12 points are the full box score from the 2026-12-01 pull.",
     "weeksCounted": [
      7,
-     11
+     12
     ],
     "bySide": {
      "6": {
-      "totalPointsForNewTeam": 61,
-      "startedPointsForNewTeam": 61,
+      "totalPointsForNewTeam": 112.6,
+      "startedPointsForNewTeam": 112.6,
       "weeks": [
        {
         "player": "DeVonta Smith",
@@ -21452,12 +21565,24 @@
         "week": 11,
         "points": 0,
         "started": false
+       },
+       {
+        "player": "DeVonta Smith",
+        "week": 12,
+        "points": 43,
+        "started": true
+       },
+       {
+        "player": "Quinshon Judkins",
+        "week": 12,
+        "points": 8.6,
+        "started": true
        }
       ]
      },
      "8": {
-      "totalPointsForNewTeam": 131.2,
-      "startedPointsForNewTeam": 87.7,
+      "totalPointsForNewTeam": 154.3,
+      "startedPointsForNewTeam": 110.8,
       "weeks": [
        {
         "player": "George Pickens",
@@ -21518,24 +21643,37 @@
         "week": 11,
         "points": 6.9,
         "started": true
+       },
+       {
+        "player": "George Pickens",
+        "week": 12,
+        "points": 11.7,
+        "started": true
+       },
+       {
+        "player": "Garrett Wilson",
+        "week": 12,
+        "points": 11.4,
+        "started": true
        }
       ]
      }
     },
     "edgeTeamId": 8,
-    "edgePoints": 70.2,
+    "edgePoints": 41.7,
     "verdict": "too early"
    },
    "longTermGrade": {
     "asOf": "2026-10-29T02:14-04:00",
-    "lastFinalWeek": 11,
-    "week8": "Week 8, week 9, week 10, and week 11 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
+    "lastFinalWeek": 12,
+    "week8": "Week 8, week 9, week 10, week 11, and week 12 box-score points are on each received player's weeksAfter and on whoWonIt. Per-game rates, FantasyCalc values, and the value verdict were not recomputed. pointsGained was recomputed from the two sides' total points for the new team.",
     "weeksAfterTrade": [
      7,
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "sides": {
      "6": {
@@ -21552,9 +21690,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 61,
-      "pointsSentAway": 131.2,
-      "pointsGained": -70.2,
+      "pointsReceived": 112.6,
+      "pointsSentAway": 154.3,
+      "pointsGained": -41.7,
       "ppgTrendReceived": 12.14,
       "ppgTrendSent": -9.13,
       "received": [
@@ -21562,8 +21700,8 @@
         "name": "DeVonta Smith",
         "position": "WR",
         "nflTeam": "PHI",
-        "pointsForNewTeam": 9.1,
-        "startedPointsForNewTeam_reference": 0,
+        "pointsForNewTeam": 52.1,
+        "startedPointsForNewTeam_reference": 43,
         "ppgBefore": 17.25,
         "gamesBefore": 4,
         "ppgAfter": null,
@@ -21637,6 +21775,12 @@
           "points": 9.1,
           "status": "played",
           "fantasyTeamId": 6
+         },
+         {
+          "week": 12,
+          "points": 43,
+          "status": "played",
+          "fantasyTeamId": 6
          }
         ],
         "zeroOrMissingWeeksAfter": [
@@ -21666,8 +21810,8 @@
         "name": "Quinshon Judkins",
         "position": "RB",
         "nflTeam": "CLE",
-        "pointsForNewTeam": 51.9,
-        "startedPointsForNewTeam_reference": 46.4,
+        "pointsForNewTeam": 60.5,
+        "startedPointsForNewTeam_reference": 55,
         "ppgBefore": 11.26,
         "gamesBefore": 5,
         "ppgAfter": 23.4,
@@ -21676,7 +21820,7 @@
         "weeksBefore": [
          {
           "week": 1,
-          "points": 7.0,
+          "points": 7,
           "status": "played",
           "fantasyTeamId": 8
          },
@@ -21739,6 +21883,12 @@
          {
           "week": 11,
           "points": 0,
+          "status": "played",
+          "fantasyTeamId": 6
+         },
+         {
+          "week": 12,
+          "points": 8.6,
           "status": "played",
           "fantasyTeamId": 6
          }
@@ -21941,9 +22091,9 @@
        "net": null,
        "note": "No FantasyCalc value at the trade date (see valueAtTradeBasis). ppgTrend is the trend signal instead."
       },
-      "pointsReceived": 131.2,
-      "pointsSentAway": 61,
-      "pointsGained": 70.2,
+      "pointsReceived": 154.3,
+      "pointsSentAway": 112.6,
+      "pointsGained": 41.7,
       "ppgTrendReceived": -9.13,
       "ppgTrendSent": 12.14,
       "received": [
@@ -21951,8 +22101,8 @@
         "name": "George Pickens",
         "position": "WR",
         "nflTeam": "DAL",
-        "pointsForNewTeam": 89.8,
-        "startedPointsForNewTeam_reference": 22.5,
+        "pointsForNewTeam": 101.5,
+        "startedPointsForNewTeam_reference": 34.2,
         "ppgBefore": 13.63,
         "gamesBefore": 6,
         "ppgAfter": 15.7,
@@ -22026,6 +22176,12 @@
           "points": 23.8,
           "status": "played",
           "fantasyTeamId": 8
+         },
+         {
+          "week": 12,
+          "points": 11.7,
+          "status": "played",
+          "fantasyTeamId": 8
          }
         ],
         "zeroOrMissingWeeksAfter": [],
@@ -22049,8 +22205,8 @@
         "name": "Garrett Wilson",
         "position": "WR",
         "nflTeam": "NYJ",
-        "pointsForNewTeam": 41.4,
-        "startedPointsForNewTeam_reference": 34.5,
+        "pointsForNewTeam": 52.8,
+        "startedPointsForNewTeam_reference": 45.9,
         "ppgBefore": 15.8,
         "gamesBefore": 6,
         "ppgAfter": 4.6,
@@ -22124,6 +22280,12 @@
           "points": 6.9,
           "status": "played",
           "fantasyTeamId": 8
+         },
+         {
+          "week": 12,
+          "points": 11.4,
+          "status": "played",
+          "fantasyTeamId": 8
          }
         ],
         "zeroOrMissingWeeksAfter": [],
@@ -22149,7 +22311,7 @@
         "name": "DeVonta Smith",
         "position": "WR",
         "nflTeam": "PHI",
-        "pointsForNewTeam": 0.0,
+        "pointsForNewTeam": 0,
         "startedPointsForNewTeam_reference": 0,
         "ppgBefore": 17.25,
         "gamesBefore": 4,
@@ -22239,7 +22401,7 @@
         "weeksBefore": [
          {
           "week": 1,
-          "points": 7.0,
+          "points": 7,
           "status": "played",
           "fantasyTeamId": 8
          },
@@ -25121,7 +25283,7 @@
     }
    ],
    "netPointsFromTradesBySeason": {
-    "2020": 141.0,
+    "2020": 141,
     "2022": 8.5,
     "2024": -85.9,
     "2026": 141.9
