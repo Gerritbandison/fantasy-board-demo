@@ -444,7 +444,18 @@ test("rosterOutlookFor grades all 10 teams with distinct ROS ranks and team-scop
       assert.equal(wk.home, game.homeId === id);
       assert.equal(wk.proj, game.homeId === id ? game.homeProj : game.awayProj);
       assert.equal(wk.oppProj, game.homeId === id ? game.awayProj : game.homeProj);
-      assert.ok(wk.winProb > 0 && wk.winProb < 1);
+      const focusCurrent = game.homeId === id ? game.homeCurrent : game.awayCurrent;
+      const oppCurrent = game.homeId === id ? game.awayCurrent : game.homeCurrent;
+      const collapsed =
+        model.currentWeekFinal !== true &&
+        wk.week === model.currentWeek &&
+        focusCurrent != null &&
+        oppCurrent != null &&
+        wk.proj <= focusCurrent &&
+        wk.oppProj <= oppCurrent;
+      // A live week whose projection has already fallen to the points scored can be a lock. Every other week stays undecided.
+      if (collapsed) assert.ok(wk.winProb >= 0 && wk.winProb <= 1, `team ${id} week ${wk.week} ${wk.winProb}`);
+      else assert.ok(wk.winProb > 0 && wk.winProb < 1, `team ${id} week ${wk.week} ${wk.winProb}`);
     }
   }
   assert.equal(ranks.size, 10);
