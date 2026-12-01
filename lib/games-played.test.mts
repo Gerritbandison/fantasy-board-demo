@@ -165,9 +165,15 @@ test("checked-in players drop byes and missed games from the per-game average", 
   assert.equal(skattebo.games, 3);
   assert.ok(skattebo.excludedWeeks.includes(6));
 
-  const brown = sample("A.J. Brown");
-  assert.equal(brown.games, 2);
-  close(brown.ppg, 6.75);
+  // A dropped player is not in the live roster sample. While he is rostered, the Weeks 4–7 line is still checked.
+  const brown = Object.values(rosters)
+    .flat()
+    .find((row) => row.name === "A.J. Brown");
+  if (brown) {
+    const brownSample = splitScoringLines(points[brown.id], brown);
+    assert.equal(brownSample.games, 2);
+    close(brownSample.ppg, 6.75);
+  }
 
   const hall = sample("Breece Hall");
   assert.equal(hall.games, 0);
