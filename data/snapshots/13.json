@@ -1,47 +1,47 @@
 {
   "week": 13,
-  "asOf": "2026-12-01T09:05:00-05:00",
+  "asOf": "2026-12-02T10:15:00-05:00",
   "teams": [
     {
       "teamId": 1,
       "projectedRank": 1,
-      "playoffOdds": 1,
+      "playoffOdds": 0.9998,
       "powerRank": 4
     },
     {
       "teamId": 3,
       "projectedRank": 2,
-      "playoffOdds": 0.9625,
+      "playoffOdds": 0.9678,
       "powerRank": 1
     },
     {
       "teamId": 2,
       "projectedRank": 3,
-      "playoffOdds": 0.9599,
+      "playoffOdds": 0.9494,
       "powerRank": 2
     },
     {
       "teamId": 8,
       "projectedRank": 4,
-      "playoffOdds": 0.7414,
+      "playoffOdds": 0.751,
       "powerRank": 10
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.1686,
+      "playoffOdds": 0.1934,
       "powerRank": 3
     },
     {
       "teamId": 4,
       "projectedRank": 6,
-      "playoffOdds": 0.1228,
+      "playoffOdds": 0.1126,
       "powerRank": 7
     },
     {
       "teamId": 10,
       "projectedRank": 7,
-      "playoffOdds": 0.0449,
+      "playoffOdds": 0.0261,
       "powerRank": 8
     },
     {
@@ -426,6 +426,28 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 3,
+      "date": "2026-12-02",
+      "type": "add",
+      "added": [
+        "Joe Milton III (QB, PHI)"
+      ],
+      "dropped": [
+        "Caleb Douglas (WR, MIA)"
+      ]
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-02",
+      "type": "waiver",
+      "added": [
+        "Sam Darnold (QB, SEA)"
+      ],
+      "dropped": [
+        "Konata Mumpfield (WR, LAR)"
+      ]
+    },
     {
       "teamId": 1,
       "date": "2026-11-29",

@@ -1,7 +1,7 @@
 {
   "title": "Biggest regular-season wins (single week), all time",
   "league": "Chicken (ESPN 12115010)",
-  "generatedAt": "2026-12-01T09:05:00-05:00",
+  "generatedAt": "2026-12-02T10:15:00-05:00",
   "method": "Largest margin of victory in a single regular-season matchup. Playoffs and consolation excluded (ESPN playoffTierType != NONE). Regular season = weeks 1-13 in 2020, 1-14 in 2021-2025; 2026 counts final weeks 1-12. The 89.90 Week 8 margin is the final score from the Nov 3 production scoreboard. Week 9 finals are in the Nov 10 pull. Week 10 is final as of 2026-11-17 (9:15 AM ET). Week 11 is final as of 2026-11-24 (9:15 AM ET). Week 12 is final as of 2026-12-01 (9:05 AM ET). The Week 12 margin 80.88 (Sandusky's Soldiers 151.74, Maye i give you a blowj0b 70.86) is above the previous 80.30 cutoff and is rank 10. The previous rank 10 (2025 week 7, margin 80.30) dropped out. The other four Week 12 finals are below the new cutoff. Pending stays empty.",
   "regularSeasonWeeks": {
     "2020": 13,
@@ -49,7 +49,8 @@
     "2026-11-23: Week 11 is in progress after Sunday night (Monday night still to play). The largest live score is 150.46 (Dimes McSorley 150.46, Kabul FC 133.6). The largest live margin is 37.64 (Smert Fellas 139.4, Chewy's Warriors 101.76). Neither reaches the 80.30 cutoff, so pending stays empty and the ranking is unchanged.",
     "2026-11-23: Week 11 is still in progress at 11:58 PM ET, after Monday night. Every lineup is done. The largest live margin is 37.64 (Smert Fellas 139.4, Chewy's Warriors 101.76) and the largest live score is 150.46 (Dimes McSorley), both below the cutoffs, so pending stays empty and the ranking is unchanged.",
     "2026-11-24: Week 11 is final. The largest margin is 37.64 (Smert Fellas 139.4, Chewy's Warriors 101.76) and the largest score is 150.46 (Dimes McSorley), both below the cutoffs, so pending stays empty and the ranking is unchanged.",
-    "2026-12-01: Week 12 is final. Sandusky's Soldiers 151.74, Maye i give you a blowj0b 70.86, margin 80.88, is rank 10. The previous rank 10 (2025 week 7, Chewy's Warriors over Smert Fellas, margin 80.30) dropped out. No other Week 12 margin reaches 80.88. Pending stays empty. The Monday night scores were the same; the week was not final then, so the margin was pending on that pull and is ranked now."
+    "2026-12-01: Week 12 is final. Sandusky's Soldiers 151.74, Maye i give you a blowj0b 70.86, margin 80.88, is rank 10. The previous rank 10 (2025 week 7, Chewy's Warriors over Smert Fellas, margin 80.30) dropped out. No other Week 12 margin reaches 80.88. Pending stays empty. The Monday night scores were the same; the week was not final then, so the margin was pending on that pull and is ranked now.",
+    "2026-12-02: Week 13 has not started (every score 0). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged."
   ],
   "top10": [
     {
