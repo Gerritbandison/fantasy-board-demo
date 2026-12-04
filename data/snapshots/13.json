@@ -1,66 +1,66 @@
 {
   "week": 13,
-  "asOf": "2026-12-02T10:15:00-05:00",
+  "asOf": "2026-12-03T23:49:31-05:00",
   "teams": [
     {
       "teamId": 1,
       "projectedRank": 1,
-      "playoffOdds": 0.9998,
+      "playoffOdds": 1,
       "powerRank": 4
     },
     {
       "teamId": 3,
       "projectedRank": 2,
-      "playoffOdds": 0.9678,
+      "playoffOdds": 0.943,
       "powerRank": 1
     },
     {
       "teamId": 2,
       "projectedRank": 3,
-      "playoffOdds": 0.9494,
+      "playoffOdds": 0.9626,
       "powerRank": 2
     },
     {
       "teamId": 8,
       "projectedRank": 4,
-      "playoffOdds": 0.751,
+      "playoffOdds": 0.7348,
       "powerRank": 10
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.1934,
+      "playoffOdds": 0.153,
       "powerRank": 3
     },
     {
-      "teamId": 4,
-      "projectedRank": 6,
-      "playoffOdds": 0.1126,
-      "powerRank": 7
-    },
-    {
       "teamId": 10,
-      "projectedRank": 7,
-      "playoffOdds": 0.0261,
+      "projectedRank": 6,
+      "playoffOdds": 0.096,
       "powerRank": 8
     },
     {
-      "teamId": 7,
-      "projectedRank": 8,
-      "playoffOdds": 0,
-      "powerRank": 6
+      "teamId": 4,
+      "projectedRank": 7,
+      "playoffOdds": 0.1106,
+      "powerRank": 7
     },
     {
       "teamId": 11,
-      "projectedRank": 9,
+      "projectedRank": 8,
       "playoffOdds": 0,
       "powerRank": 9
     },
     {
       "teamId": 6,
-      "projectedRank": 10,
+      "projectedRank": 9,
       "playoffOdds": 0,
       "powerRank": 5
+    },
+    {
+      "teamId": 7,
+      "projectedRank": 10,
+      "playoffOdds": 0,
+      "powerRank": 6
     }
   ],
   "results": [
@@ -427,6 +427,55 @@
   ],
   "adds": [
     {
+      "teamId": 8,
+      "date": "2026-12-03",
+      "type": "waiver",
+      "added": [
+        "Konata Mumpfield (WR, LAR)"
+      ],
+      "dropped": [
+        "Brenton Strange (TE, JAX)"
+      ]
+    },
+    {
+      "teamId": 10,
+      "date": "2026-12-03",
+      "type": "add",
+      "added": [
+        "Dylan Sampson (RB, CLE)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 10,
+      "date": "2026-12-03",
+      "type": "add",
+      "added": [
+        "Chase McLaughlin (K, TB)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-02",
+      "type": "add",
+      "added": [
+        "Hunter Henry (TE, NE)"
+      ],
+      "dropped": [
+        "Bears D/ST (D/ST, CHI)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-02",
+      "type": "add",
+      "added": [
+        "Baker Mayfield (QB, TB)"
+      ],
+      "dropped": []
+    },
+    {
       "teamId": 3,
       "date": "2026-12-02",
       "type": "add",
@@ -446,6 +495,73 @@
       ],
       "dropped": [
         "Konata Mumpfield (WR, LAR)"
+      ]
+    },
+    {
+      "teamId": 6,
+      "date": "2026-12-02",
+      "type": "add",
+      "added": [
+        "Eagles D/ST (D/ST, PHI)"
+      ],
+      "dropped": [
+        "Giants D/ST (D/ST, NYG)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-02",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Bo Nix (QB, DEN)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-02",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Brian Thomas Jr. (WR, JAX)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-02",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Ryan Flournoy (WR, DAL)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-02",
+      "type": "add",
+      "added": [
+        "Drew Stevens (K, WSH)"
+      ],
+      "dropped": [
+        "Matt Gay (K, LV)"
+      ]
+    },
+    {
+      "teamId": 10,
+      "date": "2026-12-02",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Davante Adams (WR, LAR)"
+      ]
+    },
+    {
+      "teamId": 10,
+      "date": "2026-12-02",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Michael Wilson (WR, ARI)"
       ]
     },
     {
