@@ -26,6 +26,13 @@ function lines(rows: Record<string, number[]>, startWeek = 4) {
   return points;
 }
 
+function projectedPointsPerWeek(model: SimModel, teamId: number) {
+  const firstOpen = model.currentWeek == null ? 9 : model.currentWeekFinal === false ? model.currentWeek : model.currentWeek + 1;
+  const games = model.games.filter((game) => game.week >= firstOpen && (game.homeId === teamId || game.awayId === teamId));
+  const avg = games.reduce((sum, game) => sum + (game.homeId === teamId ? game.homeProj : game.awayProj), 0) / games.length;
+  return Math.round(avg * 10) / 10;
+}
+
 function toyModel(currentWeek = 9, currentWeekFinal = false): SimModel {
   return {
     focusId: 7,
@@ -391,7 +398,10 @@ test("moving a starter to the bench and dropping the defense still grades the re
   const dropped = focus.filter((row) => row.slot === "D/ST" || row.pos === "D/ST");
   const droppedNames = dropped.map((row) => row.name);
   rosters[String(model.focusId)] = focus.filter((row) => !droppedNames.includes(row.name));
-  const starter = rosters[String(model.focusId)].find((row) => row.slot === "RB" && row.pos === "RB");
+  const played = (row: RosterPlayer) => splitScoringLines(points[row.id], row).games > 0;
+  const roster = rosters[String(model.focusId)];
+  // A live week can leave every starter slot empty. Grade a starting back when one is set, otherwise a rostered back.
+  const starter = roster.find((row) => row.slot === "RB" && row.pos === "RB" && played(row)) ?? roster.find((row) => row.pos === "RB" && played(row));
   assert.ok(starter);
   starter.slot = "Bench";
   const current = String(model.currentWeek);
@@ -431,8 +441,11 @@ test("rosterOutlookFor grades all 10 teams with distinct ROS ranks and team-scop
     assert.ok(report.rank >= 1 && report.rank <= 10, `invalid rank ${report.rank} for team ${id}`);
     ranks.add(report.rank);
     assert.notEqual(report.letter, "—");
-    assert.ok(report.ppg != null && report.ppg > 80);
-    assert.ok(report.positions.length >= 5, `team ${id} positions ${report.positions.length}`);
+    assert.equal(report.ppg, projectedPointsPerWeek(model, id));
+    const roster = (read("league-rosters.json") as Record<string, { slot: string }[]>)[String(id)] ?? [];
+    const starterSlots = new Set(roster.filter((row) => row.slot !== "Bench" && row.slot !== "IR").map((row) => row.slot));
+    const minimumPositions = starterSlots.size >= 5 ? 5 : 1;
+    assert.ok(report.positions.length >= minimumPositions, `team ${id} positions ${report.positions.length}`);
     assert.ok(report.weeks.length > 0, `team ${id} missing remaining weeks`);
 
     for (const wk of report.weeks) {
