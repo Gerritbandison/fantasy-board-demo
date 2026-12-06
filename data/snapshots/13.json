@@ -1,66 +1,66 @@
 {
   "week": 13,
-  "asOf": "2026-12-03T23:49:31-05:00",
+  "asOf": "2026-12-06T16:37:55-05:00",
   "teams": [
     {
       "teamId": 1,
       "projectedRank": 1,
-      "playoffOdds": 1,
+      "playoffOdds": 0.9991,
       "powerRank": 4
     },
     {
       "teamId": 3,
       "projectedRank": 2,
-      "playoffOdds": 0.943,
+      "playoffOdds": 0.9535,
       "powerRank": 1
     },
     {
       "teamId": 2,
       "projectedRank": 3,
-      "playoffOdds": 0.9626,
+      "playoffOdds": 0.9615,
       "powerRank": 2
     },
     {
       "teamId": 8,
       "projectedRank": 4,
-      "playoffOdds": 0.7348,
+      "playoffOdds": 0.8703,
       "powerRank": 10
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.153,
+      "playoffOdds": 0.1163,
       "powerRank": 3
     },
     {
       "teamId": 10,
       "projectedRank": 6,
-      "playoffOdds": 0.096,
+      "playoffOdds": 0.0553,
       "powerRank": 8
     },
     {
       "teamId": 4,
       "projectedRank": 7,
-      "playoffOdds": 0.1106,
+      "playoffOdds": 0.0441,
       "powerRank": 7
     },
     {
-      "teamId": 11,
+      "teamId": 7,
       "projectedRank": 8,
+      "playoffOdds": 0,
+      "powerRank": 6
+    },
+    {
+      "teamId": 11,
+      "projectedRank": 9,
       "playoffOdds": 0,
       "powerRank": 9
     },
     {
       "teamId": 6,
-      "projectedRank": 9,
-      "playoffOdds": 0,
-      "powerRank": 5
-    },
-    {
-      "teamId": 7,
       "projectedRank": 10,
       "playoffOdds": 0,
-      "powerRank": 6
+      "powerRank": 5
     }
   ],
   "results": [
@@ -426,6 +426,88 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 7,
+      "date": "2026-12-06",
+      "type": "waiver",
+      "added": [
+        "Bryce Young (QB, CAR)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 11,
+      "date": "2026-12-06",
+      "type": "add",
+      "added": [
+        "Austin Ekeler (RB, WSH)"
+      ],
+      "dropped": [
+        "Kenny Gainwell (RB, TB)"
+      ]
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-05",
+      "type": "add",
+      "added": [
+        "Emanuel Wilson (RB, SEA)"
+      ],
+      "dropped": [
+        "Kirk Cousins (QB, MIN)"
+      ]
+    },
+    {
+      "teamId": 1,
+      "date": "2026-12-04",
+      "type": "add",
+      "added": [
+        "Devin Singletary (RB, NYG)"
+      ],
+      "dropped": [
+        "Michael Mayer (TE, LV)"
+      ]
+    },
+    {
+      "teamId": 5,
+      "date": "2026-12-04",
+      "type": "add",
+      "added": [
+        "Packers D/ST (D/ST, GB)"
+      ],
+      "dropped": [
+        "Jaguars D/ST (D/ST, JAX)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-04",
+      "type": "add",
+      "added": [
+        "RJ Harvey (RB, DEN)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-04",
+      "type": "add",
+      "added": [
+        "Cam Ward (QB, TEN)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 8,
+      "date": "2026-12-04",
+      "type": "add",
+      "added": [
+        "Malachi Fields (WR, NYG)"
+      ],
+      "dropped": [
+        "Bryce Young (QB, CAR)"
+      ]
+    },
     {
       "teamId": 8,
       "date": "2026-12-03",
