@@ -1,6 +1,6 @@
 {
   "week": 13,
-  "asOf": "2026-12-06T16:37:55-05:00",
+  "asOf": "2026-12-06T20:00:48-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -11,37 +11,37 @@
     {
       "teamId": 3,
       "projectedRank": 2,
-      "playoffOdds": 0.9535,
+      "playoffOdds": 0.9604,
       "powerRank": 1
     },
     {
-      "teamId": 2,
+      "teamId": 8,
       "projectedRank": 3,
-      "playoffOdds": 0.9615,
-      "powerRank": 2
+      "playoffOdds": 0.9039,
+      "powerRank": 10
     },
     {
-      "teamId": 8,
+      "teamId": 2,
       "projectedRank": 4,
-      "playoffOdds": 0.8703,
-      "powerRank": 10
+      "playoffOdds": 0.9586,
+      "powerRank": 2
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.1163,
+      "playoffOdds": 0.1031,
       "powerRank": 3
     },
     {
       "teamId": 10,
       "projectedRank": 6,
-      "playoffOdds": 0.0553,
+      "playoffOdds": 0.0315,
       "powerRank": 8
     },
     {
       "teamId": 4,
       "projectedRank": 7,
-      "playoffOdds": 0.0441,
+      "playoffOdds": 0.0434,
       "powerRank": 7
     },
     {
