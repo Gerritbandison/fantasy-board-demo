@@ -98,7 +98,7 @@ test("projection gap is actual minus projected and skips a side that has no actu
   assert.equal(rows[0].awayDelta, -32.3);
 });
 
-test("the committed schedule selects week 8 finals and week 9 pairings from the model file", () => {
+test("the committed schedule selects the current week, and next week when that slate exists", () => {
   const league = JSON.parse(readFileSync(join(root, "data/league-all-teams.json"), "utf8")) as {
     meta: { currentWeek: number };
     schedule: { [key: string]: unknown };
@@ -128,6 +128,12 @@ test("the committed schedule selects week 8 finals and week 9 pairings from the 
   assert.ok(week8?.every((game) => matchupState(game) === "final"));
   if (league.meta.currentWeek !== 8) assert.notDeepEqual(board.current, week8);
   assert.equal(board.nextWeek, league.meta.currentWeek + 1);
-  assert.equal(board.next?.length, board.current.length);
-  assert.ok(board.next?.every((game) => game.homeProjected != null && game.awayProjected != null));
+  if (board.next == null) {
+    assert.equal(gamesForWeek(league.schedule, board.nextWeek), null);
+    const modeled = extras.find((row) => row.week === board.nextWeek)?.games;
+    assert.ok(modeled == null || modeled.length === 0);
+  } else {
+    assert.equal(board.next.length, board.current.length);
+    assert.ok(board.next.every((game) => game.homeProjected != null && game.awayProjected != null));
+  }
 });
