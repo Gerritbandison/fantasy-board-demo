@@ -27,7 +27,7 @@
       "slot": "FLEX",
       "team": "CHI",
       "inj": null,
-      "own": 93.93,
+      "own": 93.83,
       "gp": 12
     },
     {
@@ -37,7 +37,7 @@
       "slot": "QB",
       "team": "JAX",
       "inj": null,
-      "own": 95.8,
+      "own": 95.69,
       "gp": 12
     },
     {
@@ -47,8 +47,8 @@
       "slot": "RB",
       "team": "SEA",
       "inj": null,
-      "own": 88.15,
-      "gp": 4
+      "own": 88.05,
+      "gp": 5
     },
     {
       "id": "-16023",
@@ -57,7 +57,7 @@
       "slot": "D/ST",
       "team": "PIT",
       "inj": null,
-      "own": 85.93,
+      "own": 85.91,
       "gp": 12
     },
     {
@@ -67,7 +67,7 @@
       "slot": "K",
       "team": "MIN",
       "inj": null,
-      "own": 88.19,
+      "own": 88.07,
       "gp": 12
     },
     {
@@ -77,7 +77,7 @@
       "slot": "RB",
       "team": "DEN",
       "inj": null,
-      "own": 93.87,
+      "own": 93.7,
       "gp": 8
     },
     {
@@ -87,7 +87,7 @@
       "slot": "TE",
       "team": "WSH",
       "inj": null,
-      "own": 70.5,
+      "own": 70.33,
       "gp": 10
     },
     {
@@ -107,7 +107,7 @@
       "slot": "Bench",
       "team": "NO",
       "inj": null,
-      "own": 87.3,
+      "own": 87.25,
       "gp": 7
     },
     {
@@ -117,7 +117,7 @@
       "slot": "Bench",
       "team": "WSH",
       "inj": "Questionable",
-      "own": 96.91,
+      "own": 96.86,
       "gp": 10
     },
     {
@@ -127,7 +127,7 @@
       "slot": "Bench",
       "team": "SF",
       "inj": null,
-      "own": 45.68,
+      "own": 45.63,
       "gp": 12
     },
     {
@@ -137,7 +137,7 @@
       "slot": "Bench",
       "team": "HOU",
       "inj": null,
-      "own": 49.1,
+      "own": 48.99,
       "gp": 6
     },
     {
@@ -147,7 +147,7 @@
       "slot": "Bench",
       "team": "MIN",
       "inj": null,
-      "own": 64.55,
+      "own": 64.43,
       "gp": 8
     },
     {
@@ -157,7 +157,7 @@
       "slot": "Bench",
       "team": "NYG",
       "inj": null,
-      "own": 41,
+      "own": 41.12,
       "gp": 9
     }
   ],
@@ -189,7 +189,7 @@
       "slot": "WR",
       "team": "HOU",
       "inj": null,
-      "own": 99.14,
+      "own": 99.13,
       "gp": 10
     },
     {
@@ -198,8 +198,8 @@
       "pos": "RB",
       "slot": "FLEX",
       "team": "LAR",
-      "inj": null,
-      "own": 98.63,
+      "inj": "Questionable",
+      "own": 98.61,
       "gp": 12
     },
     {
@@ -209,7 +209,7 @@
       "slot": "WR",
       "team": "LAC",
       "inj": null,
-      "own": 84.99,
+      "own": 84.95,
       "gp": 9
     },
     {
@@ -219,7 +219,7 @@
       "slot": "D/ST",
       "team": "LAR",
       "inj": null,
-      "own": 71.95,
+      "own": 71.94,
       "gp": 12
     },
     {
@@ -229,7 +229,7 @@
       "slot": "K",
       "team": "PIT",
       "inj": null,
-      "own": 64.89,
+      "own": 64.77,
       "gp": 12
     },
     {
@@ -239,7 +239,7 @@
       "slot": "QB",
       "team": "TB",
       "inj": null,
-      "own": 30.06,
+      "own": 30.05,
       "gp": 9
     },
     {
@@ -249,7 +249,7 @@
       "slot": "TE",
       "team": "NE",
       "inj": null,
-      "own": 47.59,
+      "own": 47.5,
       "gp": 12
     },
     {
@@ -259,7 +259,7 @@
       "slot": "Bench",
       "team": "CHI",
       "inj": null,
-      "own": 89.58,
+      "own": 89.5,
       "gp": 12
     },
     {
@@ -269,7 +269,7 @@
       "slot": "Bench",
       "team": "IND",
       "inj": null,
-      "own": 88.64,
+      "own": 88.59,
       "gp": 10
     },
     {
@@ -279,7 +279,7 @@
       "slot": "Bench",
       "team": "LAR",
       "inj": "Questionable",
-      "own": 78.59,
+      "own": 78.51,
       "gp": 12
     },
     {
@@ -289,7 +289,7 @@
       "slot": "Bench",
       "team": "KC",
       "inj": null,
-      "own": 73.5,
+      "own": 73.38,
       "gp": 13
     },
     {
@@ -299,7 +299,7 @@
       "slot": "Bench",
       "team": "FA",
       "inj": null,
-      "own": 20.53,
+      "own": 20.39,
       "gp": 0
     },
     {
@@ -309,7 +309,7 @@
       "slot": "Bench",
       "team": "LV",
       "inj": null,
-      "own": 28.36,
+      "own": 28.28,
       "gp": 6
     },
     {
@@ -319,7 +319,7 @@
       "slot": "Bench",
       "team": "PIT",
       "inj": null,
-      "own": 85.07,
+      "own": 84.97,
       "gp": 12
     },
     {
@@ -329,7 +329,7 @@
       "slot": "IR",
       "team": "WSH",
       "inj": "Out",
-      "own": 30.2,
+      "own": 30.09,
       "gp": 11
     }
   ],
@@ -342,7 +342,7 @@
       "team": "SEA",
       "inj": null,
       "own": 99.93,
-      "gp": 11
+      "gp": 12
     },
     {
       "id": "4567048",
@@ -361,7 +361,7 @@
       "slot": "FLEX",
       "team": "TB",
       "inj": null,
-      "own": 91.61,
+      "own": 91.57,
       "gp": 10
     },
     {
@@ -371,7 +371,7 @@
       "slot": "WR",
       "team": "CAR",
       "inj": null,
-      "own": 97.91,
+      "own": 97.89,
       "gp": 12
     },
     {
@@ -381,7 +381,7 @@
       "slot": "TE",
       "team": "DET",
       "inj": null,
-      "own": 96,
+      "own": 95.93,
       "gp": 12
     },
     {
@@ -391,7 +391,7 @@
       "slot": "K",
       "team": "HOU",
       "inj": null,
-      "own": 89.54,
+      "own": 89.46,
       "gp": 12
     },
     {
@@ -401,7 +401,7 @@
       "slot": "RB",
       "team": "PIT",
       "inj": null,
-      "own": 95.31,
+      "own": 95.22,
       "gp": 12
     },
     {
@@ -411,7 +411,7 @@
       "slot": "D/ST",
       "team": "DEN",
       "inj": null,
-      "own": 93.94,
+      "own": 93.91,
       "gp": 12
     },
     {
@@ -421,7 +421,7 @@
       "slot": "QB",
       "team": "PHI",
       "inj": null,
-      "own": 47.48,
+      "own": 47.41,
       "gp": 4
     },
     {
@@ -431,7 +431,7 @@
       "slot": "Bench",
       "team": "CHI",
       "inj": null,
-      "own": 74.79,
+      "own": 74.66,
       "gp": 7
     },
     {
@@ -441,7 +441,7 @@
       "slot": "Bench",
       "team": "PHI",
       "inj": "Out",
-      "own": 62.33,
+      "own": 62.24,
       "gp": 9
     },
     {
@@ -451,7 +451,7 @@
       "slot": "Bench",
       "team": "KC",
       "inj": null,
-      "own": 88.65,
+      "own": 88.48,
       "gp": 12
     },
     {
@@ -461,7 +461,7 @@
       "slot": "Bench",
       "team": "MIN",
       "inj": null,
-      "own": 90.02,
+      "own": 89.87,
       "gp": 12
     },
     {
@@ -471,7 +471,7 @@
       "slot": "Bench",
       "team": "NO",
       "inj": null,
-      "own": 58.37,
+      "own": 58.22,
       "gp": 5
     },
     {
@@ -481,7 +481,7 @@
       "slot": "Bench",
       "team": "HOU",
       "inj": null,
-      "own": 88.9,
+      "own": 88.72,
       "gp": 12
     },
     {
@@ -491,7 +491,7 @@
       "slot": "Bench",
       "team": "JAX",
       "inj": null,
-      "own": 67.99,
+      "own": 67.87,
       "gp": 12
     },
     {
@@ -501,7 +501,7 @@
       "slot": "IR",
       "team": "MIA",
       "inj": "IR",
-      "own": 25.23,
+      "own": 25.33,
       "gp": 3
     }
   ],
@@ -523,7 +523,7 @@
       "slot": "WR",
       "team": "NO",
       "inj": null,
-      "own": 99.27,
+      "own": 99.26,
       "gp": 12
     },
     {
@@ -533,7 +533,7 @@
       "slot": "TE",
       "team": "KC",
       "inj": null,
-      "own": 95.47,
+      "own": 95.37,
       "gp": 12
     },
     {
@@ -543,8 +543,8 @@
       "slot": "K",
       "team": "DAL",
       "inj": null,
-      "own": 97.89,
-      "gp": 12
+      "own": 97.88,
+      "gp": 13
     },
     {
       "id": "4426388",
@@ -553,7 +553,7 @@
       "slot": "FLEX",
       "team": "DET",
       "inj": null,
-      "own": 93.6,
+      "own": 93.53,
       "gp": 12
     },
     {
@@ -563,7 +563,7 @@
       "slot": "WR",
       "team": "GB",
       "inj": null,
-      "own": 97.48,
+      "own": 97.4,
       "gp": 12
     },
     {
@@ -573,7 +573,7 @@
       "slot": "RB",
       "team": "CIN",
       "inj": null,
-      "own": 97.76,
+      "own": 97.75,
       "gp": 12
     },
     {
@@ -583,7 +583,7 @@
       "slot": "D/ST",
       "team": "TB",
       "inj": null,
-      "own": 69.2,
+      "own": 69.07,
       "gp": 12
     },
     {
@@ -593,8 +593,8 @@
       "slot": "QB",
       "team": "SEA",
       "inj": null,
-      "own": 57.35,
-      "gp": 8
+      "own": 57.32,
+      "gp": 9
     },
     {
       "id": "3139477",
@@ -603,7 +603,7 @@
       "slot": "Bench",
       "team": "KC",
       "inj": null,
-      "own": 94.83,
+      "own": 94.74,
       "gp": 12
     },
     {
@@ -613,7 +613,7 @@
       "slot": "Bench",
       "team": "MIN",
       "inj": null,
-      "own": 91.92,
+      "own": 91.75,
       "gp": 11
     },
     {
@@ -623,7 +623,7 @@
       "slot": "Bench",
       "team": "SF",
       "inj": null,
-      "own": 32.88,
+      "own": 32.8,
       "gp": 12
     },
     {
@@ -633,7 +633,7 @@
       "slot": "Bench",
       "team": "KC",
       "inj": null,
-      "own": 59.83,
+      "own": 59.74,
       "gp": 12
     },
     {
@@ -643,7 +643,7 @@
       "slot": "Bench",
       "team": "WSH",
       "inj": null,
-      "own": 74.66,
+      "own": 74.53,
       "gp": 8
     },
     {
@@ -653,7 +653,7 @@
       "slot": "Bench",
       "team": "CIN",
       "inj": null,
-      "own": 32.57,
+      "own": 32.51,
       "gp": 12
     },
     {
@@ -663,8 +663,8 @@
       "slot": "Bench",
       "team": "SEA",
       "inj": null,
-      "own": 25.53,
-      "gp": 8
+      "own": 26.24,
+      "gp": 9
     },
     {
       "id": "4429205",
@@ -672,8 +672,8 @@
       "pos": "WR",
       "slot": "IR",
       "team": "MIN",
-      "inj": null,
-      "own": 65.45,
+      "inj": "Questionable",
+      "own": 65.36,
       "gp": 8
     }
   ],
@@ -695,7 +695,7 @@
       "slot": "WR",
       "team": "ATL",
       "inj": null,
-      "own": 99.27,
+      "own": 99.26,
       "gp": 12
     },
     {
@@ -705,8 +705,8 @@
       "slot": "FLEX",
       "team": "DAL",
       "inj": null,
-      "own": 99.48,
-      "gp": 12
+      "own": 99.46,
+      "gp": 13
     },
     {
       "id": "4569173",
@@ -715,7 +715,7 @@
       "slot": "RB",
       "team": "NE",
       "inj": null,
-      "own": 91.8,
+      "own": 91.69,
       "gp": 12
     },
     {
@@ -725,7 +725,7 @@
       "slot": "WR",
       "team": "WSH",
       "inj": null,
-      "own": 90.38,
+      "own": 90.24,
       "gp": 11
     },
     {
@@ -735,7 +735,7 @@
       "slot": "TE",
       "team": "BUF",
       "inj": null,
-      "own": 75.41,
+      "own": 75.3,
       "gp": 11
     },
     {
@@ -745,7 +745,7 @@
       "slot": "K",
       "team": "DET",
       "inj": null,
-      "own": 66.25,
+      "own": 66.18,
       "gp": 12
     },
     {
@@ -755,7 +755,7 @@
       "slot": "RB",
       "team": "ARI",
       "inj": null,
-      "own": 68.45,
+      "own": 68.32,
       "gp": 13
     },
     {
@@ -765,7 +765,7 @@
       "slot": "D/ST",
       "team": "GB",
       "inj": null,
-      "own": 53.11,
+      "own": 53.03,
       "gp": 12
     },
     {
@@ -775,7 +775,7 @@
       "slot": "Bench",
       "team": "BAL",
       "inj": null,
-      "own": 98.82,
+      "own": 98.81,
       "gp": 12
     },
     {
@@ -785,7 +785,7 @@
       "slot": "Bench",
       "team": "CIN",
       "inj": "Out",
-      "own": 98.67,
+      "own": 98.64,
       "gp": 10
     },
     {
@@ -795,7 +795,7 @@
       "slot": "Bench",
       "team": "DEN",
       "inj": null,
-      "own": 57.51,
+      "own": 57.46,
       "gp": 12
     },
     {
@@ -805,7 +805,7 @@
       "slot": "Bench",
       "team": "JAX",
       "inj": "Out",
-      "own": 96.04,
+      "own": 95.95,
       "gp": 10
     },
     {
@@ -815,7 +815,7 @@
       "slot": "Bench",
       "team": "PHI",
       "inj": null,
-      "own": 47.94,
+      "own": 47.87,
       "gp": 12
     },
     {
@@ -825,7 +825,7 @@
       "slot": "Bench",
       "team": "LV",
       "inj": null,
-      "own": 40.85,
+      "own": 40.69,
       "gp": 12
     },
     {
@@ -835,7 +835,7 @@
       "slot": "Bench",
       "team": "CIN",
       "inj": null,
-      "own": 41.23,
+      "own": 41.11,
       "gp": 12
     }
   ],
@@ -847,7 +847,7 @@
       "slot": "RB",
       "team": "LAC",
       "inj": null,
-      "own": 92.78,
+      "own": 92.75,
       "gp": 12
     },
     {
@@ -858,7 +858,7 @@
       "team": "DAL",
       "inj": null,
       "own": 99.92,
-      "gp": 12
+      "gp": 13
     },
     {
       "id": "4259545",
@@ -867,7 +867,7 @@
       "slot": "RB",
       "team": "CHI",
       "inj": null,
-      "own": 97.73,
+      "own": 97.68,
       "gp": 12
     },
     {
@@ -877,8 +877,8 @@
       "slot": "QB",
       "team": "DAL",
       "inj": null,
-      "own": 95.96,
-      "gp": 12
+      "own": 95.87,
+      "gp": 13
     },
     {
       "id": "4360248",
@@ -887,7 +887,7 @@
       "slot": "TE",
       "team": "ATL",
       "inj": null,
-      "own": 77.65,
+      "own": 77.61,
       "gp": 12
     },
     {
@@ -897,7 +897,7 @@
       "slot": "WR",
       "team": "NYG",
       "inj": null,
-      "own": 99.31,
+      "own": 99.3,
       "gp": 12
     },
     {
@@ -907,7 +907,7 @@
       "slot": "FLEX",
       "team": "PHI",
       "inj": null,
-      "own": 97.46,
+      "own": 97.43,
       "gp": 7
     },
     {
@@ -917,7 +917,7 @@
       "slot": "K",
       "team": "JAX",
       "inj": null,
-      "own": 94.52,
+      "own": 94.4,
       "gp": 12
     },
     {
@@ -927,7 +927,7 @@
       "slot": "D/ST",
       "team": "PHI",
       "inj": null,
-      "own": 59.2,
+      "own": 59.16,
       "gp": 12
     },
     {
@@ -937,7 +937,7 @@
       "slot": "Bench",
       "team": "HOU",
       "inj": null,
-      "own": 82.71,
+      "own": 82.63,
       "gp": 8
     },
     {
@@ -947,7 +947,7 @@
       "slot": "Bench",
       "team": "BAL",
       "inj": null,
-      "own": 49.14,
+      "own": 49.01,
       "gp": 12
     },
     {
@@ -957,7 +957,7 @@
       "slot": "Bench",
       "team": "HOU",
       "inj": null,
-      "own": 58.77,
+      "own": 58.65,
       "gp": 11
     },
     {
@@ -967,7 +967,7 @@
       "slot": "Bench",
       "team": "CLE",
       "inj": null,
-      "own": 92.14,
+      "own": 92.08,
       "gp": 11
     },
     {
@@ -977,7 +977,7 @@
       "slot": "Bench",
       "team": "CLE",
       "inj": null,
-      "own": 72.21,
+      "own": 72.07,
       "gp": 12
     },
     {
@@ -987,7 +987,7 @@
       "slot": "Bench",
       "team": "BUF",
       "inj": null,
-      "own": 68.49,
+      "own": 68.39,
       "gp": 12
     },
     {
@@ -997,7 +997,7 @@
       "slot": "Bench",
       "team": "NYJ",
       "inj": null,
-      "own": 59.5,
+      "own": 59.32,
       "gp": 12
     }
   ],
@@ -1009,7 +1009,7 @@
       "slot": "RB",
       "team": "TEN",
       "inj": null,
-      "own": 94.81,
+      "own": 94.68,
       "gp": 12
     },
     {
@@ -1019,7 +1019,7 @@
       "slot": "TE",
       "team": "NYG",
       "inj": null,
-      "own": 97.27,
+      "own": 97.16,
       "gp": 12
     },
     {
@@ -1029,7 +1029,7 @@
       "slot": "WR",
       "team": "GB",
       "inj": null,
-      "own": 97.41,
+      "own": 97.3,
       "gp": 12
     },
     {
@@ -1038,8 +1038,8 @@
       "pos": "RB",
       "slot": "FLEX",
       "team": "MIA",
-      "inj": null,
-      "own": 89.05,
+      "inj": "Questionable",
+      "own": 88.87,
       "gp": 12
     },
     {
@@ -1049,7 +1049,7 @@
       "slot": "RB",
       "team": "GB",
       "inj": null,
-      "own": 91.74,
+      "own": 91.65,
       "gp": 4
     },
     {
@@ -1059,7 +1059,7 @@
       "slot": "WR",
       "team": "BUF",
       "inj": null,
-      "own": 94.17,
+      "own": 94.1,
       "gp": 10
     },
     {
@@ -1069,7 +1069,7 @@
       "slot": "D/ST",
       "team": "BUF",
       "inj": null,
-      "own": 75.69,
+      "own": 75.56,
       "gp": 12
     },
     {
@@ -1079,7 +1079,7 @@
       "slot": "K",
       "team": "WSH",
       "inj": null,
-      "own": 55.89,
+      "own": 55.74,
       "gp": 12
     },
     {
@@ -1089,7 +1089,7 @@
       "slot": "QB",
       "team": "TEN",
       "inj": null,
-      "own": 40.63,
+      "own": 40.54,
       "gp": 12
     },
     {
@@ -1099,7 +1099,7 @@
       "slot": "Bench",
       "team": "SEA",
       "inj": "Out",
-      "own": 54.32,
+      "own": 53.58,
       "gp": 8
     },
     {
@@ -1109,7 +1109,7 @@
       "slot": "Bench",
       "team": "NE",
       "inj": "Out",
-      "own": 64.36,
+      "own": 64.4,
       "gp": 10
     },
     {
@@ -1119,7 +1119,7 @@
       "slot": "Bench",
       "team": "CLE",
       "inj": null,
-      "own": 92.48,
+      "own": 92.39,
       "gp": 12
     },
     {
@@ -1129,7 +1129,7 @@
       "slot": "Bench",
       "team": "CLE",
       "inj": null,
-      "own": 67.94,
+      "own": 67.79,
       "gp": 11
     },
     {
@@ -1139,7 +1139,7 @@
       "slot": "Bench",
       "team": "NYG",
       "inj": "Out",
-      "own": 93.27,
+      "own": 93.23,
       "gp": 10
     },
     {
@@ -1149,7 +1149,7 @@
       "slot": "Bench",
       "team": "DEN",
       "inj": null,
-      "own": 52.91,
+      "own": 52.85,
       "gp": 7
     },
     {
@@ -1159,7 +1159,7 @@
       "slot": "Bench",
       "team": "CAR",
       "inj": null,
-      "own": 69.19,
+      "own": 69.07,
       "gp": 12
     },
     {
@@ -1169,7 +1169,7 @@
       "slot": "IR",
       "team": "LAR",
       "inj": "IR",
-      "own": 69.66,
+      "own": 69.72,
       "gp": 7
     }
   ],
@@ -1181,7 +1181,7 @@
       "slot": "FLEX",
       "team": "PHI",
       "inj": null,
-      "own": 95.57,
+      "own": 95.56,
       "gp": 10
     },
     {
@@ -1191,7 +1191,7 @@
       "slot": "RB",
       "team": "TB",
       "inj": null,
-      "own": 99.17,
+      "own": 99.13,
       "gp": 12
     },
     {
@@ -1201,7 +1201,7 @@
       "slot": "TE",
       "team": "SF",
       "inj": null,
-      "own": 99.26,
+      "own": 99.21,
       "gp": 12
     },
     {
@@ -1211,7 +1211,7 @@
       "slot": "D/ST",
       "team": "SF",
       "inj": null,
-      "own": 72.63,
+      "own": 72.49,
       "gp": 12
     },
     {
@@ -1221,7 +1221,7 @@
       "slot": "QB",
       "team": "DET",
       "inj": null,
-      "own": 91.87,
+      "own": 91.73,
       "gp": 12
     },
     {
@@ -1231,7 +1231,7 @@
       "slot": "RB",
       "team": "LAR",
       "inj": null,
-      "own": 89.18,
+      "own": 89.02,
       "gp": 12
     },
     {
@@ -1241,8 +1241,8 @@
       "slot": "WR",
       "team": "DAL",
       "inj": null,
-      "own": 99.24,
-      "gp": 11
+      "own": 99.23,
+      "gp": 12
     },
     {
       "id": "3917232",
@@ -1251,7 +1251,7 @@
       "slot": "K",
       "team": "BUF",
       "inj": null,
-      "own": 91.43,
+      "own": 91.25,
       "gp": 12
     },
     {
@@ -1261,7 +1261,7 @@
       "slot": "WR",
       "team": "NYG",
       "inj": null,
-      "own": 52.32,
+      "own": 52.31,
       "gp": 12
     },
     {
@@ -1271,7 +1271,7 @@
       "slot": "Bench",
       "team": "BAL",
       "inj": null,
-      "own": 98.32,
+      "own": 98.29,
       "gp": 11
     },
     {
@@ -1281,7 +1281,7 @@
       "slot": "Bench",
       "team": "NYJ",
       "inj": null,
-      "own": 94.08,
+      "own": 94.02,
       "gp": 7
     },
     {
@@ -1291,7 +1291,7 @@
       "slot": "Bench",
       "team": "MIN",
       "inj": null,
-      "own": 83.87,
+      "own": 83.76,
       "gp": 12
     },
     {
@@ -1301,7 +1301,7 @@
       "slot": "Bench",
       "team": "SF",
       "inj": "Out",
-      "own": 82.79,
+      "own": 82.62,
       "gp": 8
     },
     {
@@ -1311,7 +1311,7 @@
       "slot": "Bench",
       "team": "NYJ",
       "inj": null,
-      "own": 96.59,
+      "own": 96.55,
       "gp": 11
     },
     {
@@ -1321,7 +1321,7 @@
       "slot": "Bench",
       "team": "WSH",
       "inj": null,
-      "own": 33.03,
+      "own": 32.94,
       "gp": 12
     },
     {
@@ -1331,7 +1331,7 @@
       "slot": "Bench",
       "team": "LAR",
       "inj": null,
-      "own": 21.21,
+      "own": 21.15,
       "gp": 12
     },
     {
@@ -1341,7 +1341,7 @@
       "slot": "IR",
       "team": "FA",
       "inj": "Questionable",
-      "own": 10.09,
+      "own": 10.04,
       "gp": 0
     }
   ],
@@ -1363,7 +1363,7 @@
       "slot": "WR",
       "team": "MIN",
       "inj": null,
-      "own": 99.86,
+      "own": 99.85,
       "gp": 11
     },
     {
@@ -1373,7 +1373,7 @@
       "slot": "WR",
       "team": "TEN",
       "inj": null,
-      "own": 88.12,
+      "own": 88.01,
       "gp": 10
     },
     {
@@ -1383,7 +1383,7 @@
       "slot": "QB",
       "team": "CIN",
       "inj": null,
-      "own": 99.63,
+      "own": 99.6,
       "gp": 12
     },
     {
@@ -1393,7 +1393,7 @@
       "slot": "TE",
       "team": "GB",
       "inj": null,
-      "own": 88.54,
+      "own": 88.43,
       "gp": 12
     },
     {
@@ -1403,7 +1403,7 @@
       "slot": "D/ST",
       "team": "HOU",
       "inj": null,
-      "own": 81.24,
+      "own": 81.23,
       "gp": 12
     },
     {
@@ -1413,7 +1413,7 @@
       "slot": "FLEX",
       "team": "CAR",
       "inj": null,
-      "own": 82.67,
+      "own": 82.54,
       "gp": 11
     },
     {
@@ -1423,7 +1423,7 @@
       "slot": "K",
       "team": "TB",
       "inj": null,
-      "own": 35.24,
+      "own": 35.2,
       "gp": 12
     },
     {
@@ -1433,7 +1433,7 @@
       "slot": "RB",
       "team": "CLE",
       "inj": null,
-      "own": 32.57,
+      "own": 32.5,
       "gp": 7
     },
     {
@@ -1453,7 +1453,7 @@
       "slot": "Bench",
       "team": "CHI",
       "inj": "Out",
-      "own": 87.88,
+      "own": 87.85,
       "gp": 11
     },
     {
@@ -1463,7 +1463,7 @@
       "slot": "Bench",
       "team": "PIT",
       "inj": "Questionable",
-      "own": 63.63,
+      "own": 63.54,
       "gp": 9
     },
     {
@@ -1473,7 +1473,7 @@
       "slot": "Bench",
       "team": "CHI",
       "inj": "Questionable",
-      "own": 90.79,
+      "own": 90.68,
       "gp": 9
     },
     {
@@ -1483,7 +1483,7 @@
       "slot": "Bench",
       "team": "IND",
       "inj": null,
-      "own": 51.57,
+      "own": 51.4,
       "gp": 12
     },
     {
@@ -1494,7 +1494,7 @@
       "team": "SEA",
       "inj": null,
       "own": 82.79,
-      "gp": 11
+      "gp": 12
     },
     {
       "id": "4686422",
@@ -1503,7 +1503,7 @@
       "slot": "Bench",
       "team": "HOU",
       "inj": null,
-      "own": 25.05,
+      "own": 24.98,
       "gp": 12
     },
     {
@@ -1513,7 +1513,7 @@
       "slot": "IR",
       "team": "DET",
       "inj": "IR",
-      "own": 13.01,
+      "own": 13,
       "gp": 0
     }
   ],
@@ -1535,7 +1535,7 @@
       "slot": "WR",
       "team": "KC",
       "inj": null,
-      "own": 94.58,
+      "own": 94.56,
       "gp": 10
     },
     {
@@ -1545,7 +1545,7 @@
       "slot": "WR",
       "team": "SF",
       "inj": null,
-      "own": 93.79,
+      "own": 93.68,
       "gp": 9
     },
     {
@@ -1555,7 +1555,7 @@
       "slot": "RB",
       "team": "CAR",
       "inj": null,
-      "own": 98.78,
+      "own": 98.69,
       "gp": 12
     },
     {
@@ -1565,7 +1565,7 @@
       "slot": "FLEX",
       "team": "JAX",
       "inj": null,
-      "own": 82.66,
+      "own": 82.53,
       "gp": 12
     },
     {
@@ -1575,7 +1575,7 @@
       "slot": "QB",
       "team": "SF",
       "inj": null,
-      "own": 98.52,
+      "own": 98.47,
       "gp": 11
     },
     {
@@ -1585,7 +1585,7 @@
       "slot": "K",
       "team": "NYG",
       "inj": null,
-      "own": 49.44,
+      "own": 49.37,
       "gp": 12
     },
     {
@@ -1595,7 +1595,7 @@
       "slot": "D/ST",
       "team": "DET",
       "inj": null,
-      "own": 46.83,
+      "own": 46.77,
       "gp": 12
     },
     {
@@ -1605,7 +1605,7 @@
       "slot": "RB",
       "team": "WSH",
       "inj": null,
-      "own": 18.31,
+      "own": 18.3,
       "gp": 9
     },
     {
@@ -1615,7 +1615,7 @@
       "slot": "Bench",
       "team": "LV",
       "inj": null,
-      "own": 98.34,
+      "own": 98.33,
       "gp": 12
     },
     {
@@ -1635,7 +1635,7 @@
       "slot": "Bench",
       "team": "DEN",
       "inj": null,
-      "own": 83.01,
+      "own": 82.97,
       "gp": 12
     },
     {
@@ -1645,7 +1645,7 @@
       "slot": "Bench",
       "team": "JAX",
       "inj": "Out",
-      "own": 94.64,
+      "own": 94.56,
       "gp": 10
     },
     {
@@ -1655,7 +1655,7 @@
       "slot": "Bench",
       "team": "LAC",
       "inj": null,
-      "own": 54.1,
+      "own": 54.15,
       "gp": 12
     },
     {
@@ -1665,7 +1665,7 @@
       "slot": "Bench",
       "team": "GB",
       "inj": null,
-      "own": 88.51,
+      "own": 88.37,
       "gp": 12
     },
     {
@@ -1675,7 +1675,7 @@
       "slot": "Bench",
       "team": "KC",
       "inj": null,
-      "own": 52.6,
+      "own": 52.53,
       "gp": 12
     },
     {
@@ -1685,7 +1685,7 @@
       "slot": "IR",
       "team": "NYG",
       "inj": "IR",
-      "own": 19.03,
+      "own": 19.07,
       "gp": 2
     }
   ]
