@@ -3,7 +3,7 @@
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "nonByeEspn": 130.2,
-  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, and Week 12 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 12 pregame projections and final points are the 2026-12-01 Tuesday pull. Week 13 projections and live scores are the 2026-12-07 Monday night pull at 11:55 PM ET. Every Week 13 lineup is done and each team's projection equals its current points. Week 13 is in progress and is not counted. ESPN still marks every winner UNDECIDED. Week 14 was not re-pulled.",
+  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, Week 12, and Week 13 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 13 pregame projections and final points are the 2026-12-08 Tuesday pull. Week 13 is final and counted. Week 14 projections are that same pull. Week 14 has not started and is not counted.",
   "biasNote": "Each other team's weekly mean is its ESPN projection plus half of its average Weeks 1–7 miss.",
   "presets": [
     {
@@ -28,81 +28,81 @@
       "id": 1,
       "bias": 2.05,
       "sd": 16.1,
-      "wins": 8,
+      "wins": 9,
       "losses": 4,
-      "pf": 1495.22
+      "pf": 1622.58
     },
     {
       "id": 2,
       "bias": 1.93,
       "sd": 27.4,
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "pf": 1566.32
+      "pf": 1670.88
     },
     {
       "id": 3,
       "bias": 5.48,
       "sd": 26.7,
       "wins": 7,
-      "losses": 5,
-      "pf": 1633.2
+      "losses": 6,
+      "pf": 1730.3
     },
     {
       "id": 4,
       "bias": -3.94,
       "sd": 17.3,
       "wins": 6,
-      "losses": 6,
-      "pf": 1427.04
+      "losses": 7,
+      "pf": 1515.42
     },
     {
       "id": 5,
       "bias": 3.64,
       "sd": 24.4,
-      "wins": 6,
+      "wins": 7,
       "losses": 6,
-      "pf": 1492.08
+      "pf": 1618.66
     },
     {
       "id": 6,
       "bias": -0.96,
       "sd": 18.3,
       "wins": 4,
-      "losses": 8,
-      "pf": 1440.6
+      "losses": 9,
+      "pf": 1516.82
     },
     {
       "id": 7,
       "bias": 0,
       "sd": 26,
       "wins": 4,
-      "losses": 8,
-      "pf": 1360.56
+      "losses": 9,
+      "pf": 1481.46
     },
     {
       "id": 8,
       "bias": -1.58,
       "sd": 19.1,
-      "wins": 7,
+      "wins": 8,
       "losses": 5,
-      "pf": 1409.4
+      "pf": 1520.82
     },
     {
       "id": 10,
       "bias": -3.78,
       "sd": 19.5,
       "wins": 6,
-      "losses": 6,
-      "pf": 1438.46
+      "losses": 7,
+      "pf": 1564.4
     },
     {
       "id": 11,
       "bias": -5.27,
       "sd": 19.4,
-      "wins": 5,
+      "wins": 6,
       "losses": 7,
-      "pf": 1359.4
+      "pf": 1471.42
     }
   ],
   "games": [
@@ -360,9 +360,9 @@
       "week": 13,
       "homeId": 5,
       "awayId": 10,
-      "homeProj": 126.58,
-      "awayProj": 125.94,
-      "counted": false,
+      "homeProj": 115.78,
+      "awayProj": 113.39,
+      "counted": true,
       "homeCurrent": 126.58,
       "awayCurrent": 125.94
     },
@@ -370,9 +370,9 @@
       "week": 13,
       "homeId": 3,
       "awayId": 2,
-      "homeProj": 97.1,
-      "awayProj": 104.56,
-      "counted": false,
+      "homeProj": 125.19,
+      "awayProj": 125.22,
+      "counted": true,
       "homeCurrent": 97.1,
       "awayCurrent": 104.56
     },
@@ -380,9 +380,9 @@
       "week": 13,
       "homeId": 6,
       "awayId": 8,
-      "homeProj": 76.22,
-      "awayProj": 111.42,
-      "counted": false,
+      "homeProj": 123.37,
+      "awayProj": 125.9,
+      "counted": true,
       "homeCurrent": 76.22,
       "awayCurrent": 111.42
     },
@@ -390,9 +390,9 @@
       "week": 13,
       "homeId": 1,
       "awayId": 7,
-      "homeProj": 127.36,
-      "awayProj": 120.9,
-      "counted": false,
+      "homeProj": 124.36,
+      "awayProj": 116.03,
+      "counted": true,
       "homeCurrent": 127.36,
       "awayCurrent": 120.9
     },
@@ -400,9 +400,9 @@
       "week": 13,
       "homeId": 11,
       "awayId": 4,
-      "homeProj": 112.02,
-      "awayProj": 88.38,
-      "counted": false,
+      "homeProj": 116.58,
+      "awayProj": 120.85,
+      "counted": true,
       "homeCurrent": 112.02,
       "awayCurrent": 88.38
     },
@@ -410,36 +410,41 @@
       "week": 14,
       "homeId": 10,
       "awayId": 3,
-      "homeProj": 120.9,
-      "awayProj": 133.7
+      "homeProj": 125.06,
+      "awayProj": 131.1,
+      "counted": false
     },
     {
       "week": 14,
       "homeId": 6,
       "awayId": 1,
-      "homeProj": 81.6,
-      "awayProj": 136
+      "homeProj": 85.13,
+      "awayProj": 130.83,
+      "counted": false
     },
     {
       "week": 14,
       "homeId": 5,
       "awayId": 7,
-      "homeProj": 110.4,
-      "awayProj": 130.1
+      "homeProj": 115.95,
+      "awayProj": 118.24,
+      "counted": false
     },
     {
       "week": 14,
       "homeId": 4,
       "awayId": 8,
-      "homeProj": 93.2,
-      "awayProj": 111.1
+      "homeProj": 108.22,
+      "awayProj": 127.13,
+      "counted": false
     },
     {
       "week": 14,
       "homeId": 2,
       "awayId": 11,
-      "homeProj": 127.9,
-      "awayProj": 88.6
+      "homeProj": 120.08,
+      "awayProj": 111.24,
+      "counted": false
     }
   ],
   "rootFor": [
@@ -459,6 +464,6 @@
       "loserId": 8
     }
   ],
-  "currentWeek": 13,
+  "currentWeek": 14,
   "currentWeekFinal": false
 }
