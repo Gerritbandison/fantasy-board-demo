@@ -1,8 +1,8 @@
 {
   "title": "Biggest regular-season wins (single week), all time",
   "league": "Chicken (ESPN 12115010)",
-  "generatedAt": "2026-12-07T23:55:00-05:00",
-  "method": "Largest margin of victory in a single regular-season matchup. Playoffs and consolation excluded (ESPN playoffTierType != NONE). Regular season = weeks 1-13 in 2020, 1-14 in 2021-2025; 2026 counts final weeks 1-12. The 89.90 Week 8 margin is the final score from the Nov 3 production scoreboard. Week 9 finals are in the Nov 10 pull. Week 10 is final as of 2026-11-17 (9:15 AM ET). Week 11 is final as of 2026-11-24 (9:15 AM ET). Week 12 is final as of 2026-12-01 (9:05 AM ET). The Week 12 margin 80.88 (Sandusky's Soldiers 151.74, Maye i give you a blowj0b 70.86) is above the previous 80.30 cutoff and is rank 10. The previous rank 10 (2025 week 7, margin 80.30) dropped out. The other four Week 12 finals are below the new cutoff. Pending stays empty. Week 13 is in progress as of 2026-12-03 11:49 PM ET. The largest live margin is 13 (Dimes McSorley 13, Smert Fellas 0), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-06: Week 13 is in progress (Sunday early slate, 4:37 PM ET). The largest live margin is 42.54 (Maye i give you a blowj0b 112.7, Bibi's Boys 70.16). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-06: Week 13 is in progress (Sunday late slate, 8:00 PM ET). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-07: Week 13 is in progress after Sunday night (12:01 AM ET Monday). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-07: Week 13 is still in progress at 11:55 PM ET, after Monday night. Every lineup is done. The largest live margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged.",
+  "generatedAt": "2026-12-08T09:08:30-05:00",
+  "method": "Largest margin of victory in a single regular-season matchup. Playoffs and consolation excluded (ESPN playoffTierType != NONE). Regular season = weeks 1-13 in 2020, 1-14 in 2021-2025; 2026 counts final weeks 1-12. The 89.90 Week 8 margin is the final score from the Nov 3 production scoreboard. Week 9 finals are in the Nov 10 pull. Week 10 is final as of 2026-11-17 (9:15 AM ET). Week 11 is final as of 2026-11-24 (9:15 AM ET). Week 12 is final as of 2026-12-01 (9:05 AM ET). The Week 12 margin 80.88 (Sandusky's Soldiers 151.74, Maye i give you a blowj0b 70.86) is above the previous 80.30 cutoff and is rank 10. The previous rank 10 (2025 week 7, margin 80.30) dropped out. The other four Week 12 finals are below the new cutoff. Pending stays empty. Week 13 is in progress as of 2026-12-03 11:49 PM ET. The largest live margin is 13 (Dimes McSorley 13, Smert Fellas 0), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-06: Week 13 is in progress (Sunday early slate, 4:37 PM ET). The largest live margin is 42.54 (Maye i give you a blowj0b 112.7, Bibi's Boys 70.16). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-06: Week 13 is in progress (Sunday late slate, 8:00 PM ET). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-07: Week 13 is in progress after Sunday night (12:01 AM ET Monday). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-07: Week 13 is still in progress at 11:55 PM ET, after Monday night. Every lineup is done. The largest live margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged. 2026-12-08: Week 13 is final. The largest margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so the ranking is unchanged and pending stays empty. The closest Week 13 final is 0.64 (Easy Peasy Lemon Squeezy 126.58, Sandusky's Soldiers 125.94), which does not enter the top 10.",
   "regularSeasonWeeks": {
     "2020": 13,
     "2021": 14,
@@ -10,7 +10,7 @@
     "2023": 14,
     "2024": 14,
     "2025": 14,
-    "2026": 12
+    "2026": 13
   },
   "seasonsCovered": [
     2020,
@@ -21,7 +21,7 @@
     2025,
     2026
   ],
-  "gamesConsidered": 475,
+  "gamesConsidered": 480,
   "boundary": {
     "tenthMargin": 80.88,
     "eleventh": {
@@ -55,7 +55,8 @@
     "2026-12-06: Week 13 is in progress (Sunday early slate, 4:37 PM ET). The largest live margin is 42.54 (Maye i give you a blowj0b 112.7, Bibi's Boys 70.16). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged.",
     "2026-12-06: Week 13 is in progress (Sunday late slate, 8:00 PM ET). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged.",
     "2026-12-07: Week 13 is in progress after Sunday night (12:01 AM ET Monday). The largest live margin is 58.62 (Dimes McSorley 106.12, Smert Fellas 47.5). No live margin is near the 80.88 cutoff, so pending stays empty and the ranking is unchanged.",
-    "2026-12-07: Week 13 is still in progress at 11:55 PM ET, after Monday night. Every lineup is done. The largest live margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged."
+    "2026-12-07: Week 13 is still in progress at 11:55 PM ET, after Monday night. Every lineup is done. The largest live margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so pending stays empty and the ranking is unchanged.",
+    "2026-12-08: Week 13 is final. The largest margin is 35.2 (Dimes McSorley 111.42, Smert Fellas 76.22), below the 80.88 cutoff, so the ranking is unchanged and pending stays empty. The closest Week 13 final is 0.64 (Easy Peasy Lemon Squeezy 126.58, Sandusky's Soldiers 125.94), which does not enter the top 10."
   ],
   "top10": [
     {
