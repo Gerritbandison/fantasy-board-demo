@@ -3,7 +3,7 @@
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "nonByeEspn": 130.2,
-  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, and Week 12 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 12 pregame projections and final points are the 2026-12-01 Tuesday pull. Week 13 projections and live scores are the 2026-12-07 Sunday night pull at 12:01 AM ET. Week 13 is in progress and is not counted. Week 14 was not re-pulled.",
+  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, and Week 12 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 12 pregame projections and final points are the 2026-12-01 Tuesday pull. Week 13 projections and live scores are the 2026-12-07 Monday night pull at 11:55 PM ET. Every Week 13 lineup is done and each team's projection equals its current points. Week 13 is in progress and is not counted. ESPN still marks every winner UNDECIDED. Week 14 was not re-pulled.",
   "biasNote": "Each other team's weekly mean is its ESPN projection plus half of its average Weeks 1–7 miss.",
   "presets": [
     {
@@ -360,51 +360,51 @@
       "week": 13,
       "homeId": 5,
       "awayId": 10,
-      "homeProj": 133.92,
+      "homeProj": 126.58,
       "awayProj": 125.94,
       "counted": false,
-      "homeCurrent": 118.98,
+      "homeCurrent": 126.58,
       "awayCurrent": 125.94
     },
     {
       "week": 13,
       "homeId": 3,
       "awayId": 2,
-      "homeProj": 116.77,
+      "homeProj": 97.1,
       "awayProj": 104.56,
       "counted": false,
-      "homeCurrent": 91.9,
+      "homeCurrent": 97.1,
       "awayCurrent": 104.56
     },
     {
       "week": 13,
       "homeId": 6,
       "awayId": 8,
-      "homeProj": 85.17,
-      "awayProj": 120.98,
+      "homeProj": 76.22,
+      "awayProj": 111.42,
       "counted": false,
-      "homeCurrent": 47.5,
-      "awayCurrent": 106.12
+      "homeCurrent": 76.22,
+      "awayCurrent": 111.42
     },
     {
       "week": 13,
       "homeId": 1,
       "awayId": 7,
-      "homeProj": 116.95,
-      "awayProj": 119.9,
+      "homeProj": 127.36,
+      "awayProj": 120.9,
       "counted": false,
-      "homeCurrent": 100.86,
-      "awayCurrent": 119.9
+      "homeCurrent": 127.36,
+      "awayCurrent": 120.9
     },
     {
       "week": 13,
       "homeId": 11,
       "awayId": 4,
       "homeProj": 112.02,
-      "awayProj": 105.92,
+      "awayProj": 88.38,
       "counted": false,
       "homeCurrent": 112.02,
-      "awayCurrent": 78.1
+      "awayCurrent": 88.38
     },
     {
       "week": 14,
