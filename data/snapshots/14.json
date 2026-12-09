@@ -1,6 +1,6 @@
 {
   "week": 14,
-  "asOf": "2026-12-08T09:08:30-05:00",
+  "asOf": "2026-12-09T10:04:44-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -11,25 +11,25 @@
     {
       "teamId": 2,
       "projectedRank": 2,
-      "playoffOdds": 0.976,
+      "playoffOdds": 0.979,
       "powerRank": 4
     },
     {
       "teamId": 8,
       "projectedRank": 3,
-      "playoffOdds": 0.9279,
+      "playoffOdds": 0.9276,
       "powerRank": 10
     },
     {
       "teamId": 3,
       "projectedRank": 4,
-      "playoffOdds": 0.8324,
+      "playoffOdds": 0.8079,
       "powerRank": 1
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.2638,
+      "playoffOdds": 0.2855,
       "powerRank": 2
     },
     {
@@ -51,16 +51,16 @@
       "powerRank": 8
     },
     {
-      "teamId": 7,
+      "teamId": 6,
       "projectedRank": 9,
       "playoffOdds": 0,
-      "powerRank": 5
+      "powerRank": 7
     },
     {
-      "teamId": 6,
+      "teamId": 7,
       "projectedRank": 10,
       "playoffOdds": 0,
-      "powerRank": 7
+      "powerRank": 5
     }
   ],
   "results": [
@@ -457,12 +457,96 @@
   ],
   "adds": [
     {
+      "teamId": 1,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "Shedeur Sanders (QB, CLE)"
+      ],
+      "dropped": [
+        "Devin Singletary (RB, NYG)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "Pat Bryant (WR, DEN)"
+      ],
+      "dropped": [
+        "Hunter Henry (TE, NE)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "Justice Hill (RB, BAL)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "Davante Adams (WR, LAR)"
+      ],
+      "dropped": [
+        "Sam Darnold (QB, SEA)"
+      ]
+    },
+    {
+      "teamId": 5,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "Bears D/ST (D/ST, CHI)"
+      ],
+      "dropped": [
+        "Packers D/ST (D/ST, GB)"
+      ]
+    },
+    {
+      "teamId": 6,
+      "date": "2026-12-09",
+      "type": "add",
+      "added": [
+        "Anthony Richardson Sr. (QB, IND)"
+      ],
+      "dropped": [
+        "Mark Andrews (TE, BAL)"
+      ]
+    },
+    {
+      "teamId": 11,
+      "date": "2026-12-09",
+      "type": "waiver",
+      "added": [
+        "AJ Barner (TE, SEA)"
+      ],
+      "dropped": [
+        "Xavier Worthy (WR, KC)"
+      ]
+    },
+    {
       "teamId": 3,
       "date": "2026-12-08",
       "type": "drop",
       "added": [],
       "dropped": [
         "Chris Rodriguez Jr. (RB, JAX)"
+      ]
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-08",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Emanuel Wilson (RB, SEA)"
       ]
     },
     {
