@@ -5,20 +5,21 @@ import { scenarioSetup } from "./scenarios.ts";
 import { canonicalSlot } from "./roster-board.ts";
 
 /**
- * Who has the best squad among the Week 14 contenders.
- * Every number is a fantasy point total already on the roster file or the
- * week-points file. Nothing here is a projection, an odds figure, or a guess.
+ * Who has the best squad among the Week 14 contenders, from recent form only.
+ * Season totals stay on the player row and never enter the rank.
+ * Nothing here is a projection, an odds figure, or a guess.
  */
 
 export const CONTENDER_IDS = [1, 2, 3, 5, 8] as const;
 
 export const SQUAD_METHOD =
-  "Rank is the best lineup's season points per game, plus the best lineup's weeks 9–13 average, plus the average season points per game of the best backup quarterback, running back, receiver, and tight end, with a missing backup counting as zero.";
+  "Rank is the best healthy lineup's recent form, plus the recent form of the best backup quarterback, running back, receiver, and tight end, with a missing backup counting as zero.";
 
 export const LINEUP_RULE =
-  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. The recent lineup only uses players who were on the roster for at least four of weeks 9–13. A zero in those weeks is a zero.";
+  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. Form counts the last three weeks twice and the last five weeks once, using only weeks the player was on that roster. A zero is a zero. Rising means the last three weeks beat the two weeks before them by at least 2 points a game.";
 
-const MIN_RECENT_WEEKS = 4;
+/** A last-3 average this far above or below the prior weeks is a trend. */
+export const TREND_GAP = 2;
 
 const RECENT_WEEKS = [9, 10, 11, 12, 13] as const;
 const SLOT_ORDER = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "K", "D/ST"] as const;
@@ -28,6 +29,7 @@ const UNSTARTABLE = new Set(["Out", "IR", "PUP", "Suspension", "Suspended"]);
 
 export type CompareKey = (typeof COMPARE_KEYS)[number];
 export type RosterGroup = "starters" | "bench" | "ir";
+export type Trend = "rising" | "steady" | "falling";
 
 export interface SquadPlayer {
   id: string;
@@ -71,16 +73,21 @@ export interface SquadSide {
   /** Wins-math label. Null when the team is not in the scenario file. */
   race?: string;
   players: SquadPlayer[];
-  seasonLineup: LineupSlot[];
-  recentLineup: LineupSlot[];
-  seasonTotal: number;
-  recentTotal: number;
+  /** Best healthy lineup by recent form. */
+  lineup: LineupSlot[];
+  /** Sum of last-3 averages for that lineup. A player with no such weeks adds zero. */
+  last3Total: number;
+  /** Sum of last-5 averages for that lineup. */
+  last5Total: number;
+  /** Sum of form rates for that lineup. */
+  formTotal: number;
   bench: BenchSpot[];
-  /** Mean of the four backup spots. A missing backup is zero. */
+  /** Mean of the four backup spots on recent form. A missing backup is zero. */
   benchAverage: number;
   benchCounted: number;
   score: number;
   rank: number;
+  trend: Trend | null;
   injured: SquadPlayer[];
   lineupInjured: SquadPlayer[];
   roast: string;
@@ -95,7 +102,9 @@ export interface SlotCompare {
     position: string | null;
     nflTeam?: string;
     rate: number | null;
-    recent: number | null;
+    last3: number | null;
+    last5: number | null;
+    trend: Trend | null;
     status?: string;
     leads: boolean;
   }[];
@@ -105,8 +114,13 @@ export interface SquadReport {
   method: string;
   lineupRule: string;
   recentWeeks: number[];
+  last3Weeks: number[];
+  last5Weeks: number[];
+  priorWeeks: number[];
   seasonAsOf: string;
   recentAsOf: string;
+  /** This pull has no per-player rest-of-season projections, so the page does not show any. */
+  projectionNote: string;
   squads: SquadSide[];
   compare: SlotCompare[];
 }
@@ -137,6 +151,39 @@ export function recentSample(weeks: Record<string, number> | undefined, window: 
   if (!found.length) return null;
   const total = found.reduce((sum, week) => sum + weeks[String(week)], 0);
   return { total, weeks: found.length, average: total / found.length };
+}
+
+export function formWindows(weeks: readonly number[]) {
+  const ordered = [...weeks].sort((left, right) => left - right);
+  const last5 = ordered.slice(-5);
+  const last3 = last5.slice(-3);
+  const prior = last5.slice(0, Math.max(0, last5.length - last3.length));
+  return { last5, last3, prior };
+}
+
+/** Last three weeks count twice, last five count once. A missing last-three window leaves the last five alone. */
+export function formRate(weeks: Record<string, number> | undefined, last3: readonly number[], last5: readonly number[]) {
+  const three = recentSample(weeks, last3);
+  const five = recentSample(weeks, last5);
+  if (three && five) return (three.average * 2 + five.average) / 3;
+  return five?.average ?? three?.average ?? null;
+}
+
+export function playerTrend(weeks: Record<string, number> | undefined, last3: readonly number[], prior: readonly number[]): Trend | null {
+  const three = recentSample(weeks, last3);
+  const before = recentSample(weeks, prior);
+  if (!three || !before) return null;
+  const gap = three.average - before.average;
+  if (gap >= TREND_GAP) return "rising";
+  if (gap <= -TREND_GAP) return "falling";
+  return "steady";
+}
+
+export function trendWord(trend: Trend | null) {
+  if (trend === "rising") return "rising";
+  if (trend === "falling") return "falling";
+  if (trend === "steady") return "steady";
+  return null;
 }
 
 function positionGroup(position: string) {
@@ -270,16 +317,6 @@ function benchSpots(players: SquadPlayer[], lineup: LineupSlot[], rateOf: (playe
   });
 }
 
-function seasonRate(player: SquadPlayer) {
-  return player.seasonAverage ?? null;
-}
-
-function recentRate(player: SquadPlayer, weeks: readonly number[]) {
-  const sample = recentSample(player.weeks, weeks);
-  if (!sample || sample.weeks < MIN_RECENT_WEEKS) return null;
-  return sample.average;
-}
-
 function compareKey(slot: string, indexAmong: number): CompareKey | null {
   if (slot === "RB") return indexAmong === 0 ? "RB1" : "RB2";
   if (slot === "WR") return indexAmong === 0 ? "WR1" : "WR2";
@@ -299,19 +336,25 @@ function slotMap(lineup: LineupSlot[]) {
   return out;
 }
 
-export function compareLineups(squads: { id: number; seasonLineup: LineupSlot[]; players: SquadPlayer[] }[], weeks: readonly number[]): SlotCompare[] {
+export function compareLineups(
+  squads: { id: number; lineup: LineupSlot[] }[],
+  last3: readonly number[],
+  last5: readonly number[],
+  prior: readonly number[],
+): SlotCompare[] {
   return COMPARE_KEYS.map((key) => {
     const cells = squads.map((squad) => {
-      const row = slotMap(squad.seasonLineup).get(key);
+      const row = slotMap(squad.lineup).get(key);
       const player = row?.player ?? null;
-      const recent = player ? recentRate(player, weeks) : null;
       return {
         teamId: squad.id,
         name: player?.name ?? null,
         position: player?.position ?? null,
         nflTeam: player?.nflTeam,
         rate: row?.rate ?? null,
-        recent,
+        last3: player ? (recentSample(player.weeks, last3)?.average ?? null) : null,
+        last5: player ? (recentSample(player.weeks, last5)?.average ?? null) : null,
+        trend: player ? playerTrend(player.weeks, last3, prior) : null,
         status: player?.status,
         leads: false,
       };
@@ -335,34 +378,55 @@ function injuredPlayers(players: SquadPlayer[]) {
   return players.filter((player) => player.status && player.status !== "Active");
 }
 
-export function squadRoast(row: Omit<SquadSide, "roast" | "rank"> & { rank: number }, field: { rank: number; benchAverage: number }[]): string {
+function lineupWindow(slots: LineupSlot[], window: readonly number[]) {
+  return slots.reduce((sum, slot) => sum + (slot.player ? (recentSample(slot.player.weeks, window)?.average ?? 0) : 0), 0);
+}
+
+function lineupTrend(slots: LineupSlot[], last3: readonly number[], prior: readonly number[]): Trend | null {
+  const comparable = slots.flatMap((slot) => (slot.player ? [slot.player] : [])).filter((player) => playerTrend(player.weeks, last3, prior));
+  if (!comparable.length) return null;
+  const recent = comparable.reduce((sum, player) => sum + (recentSample(player.weeks, last3)?.average ?? 0), 0);
+  const before = comparable.reduce((sum, player) => sum + (recentSample(player.weeks, prior)?.average ?? 0), 0);
+  const gap = (recent - before) / comparable.length;
+  if (gap >= TREND_GAP) return "rising";
+  if (gap <= -TREND_GAP) return "falling";
+  return "steady";
+}
+
+export function squadRoast(
+  row: Omit<SquadSide, "roast" | "rank"> & { rank: number },
+  field: { rank: number; benchAverage: number }[],
+  last3: readonly number[],
+  last5: readonly number[],
+): string {
   const record = row.record;
-  const season = squadPoints(row.seasonTotal);
-  const recent = squadPoints(row.recentTotal);
+  const form = squadPoints(row.formTotal);
+  const recent = squadPoints(row.last3Total);
+  const word = trendWord(row.trend);
   if (row.lineupInjured.length >= 2) {
     const names = row.lineupInjured
       .slice()
-      .sort((left, right) => (right.seasonAverage ?? 0) - (left.seasonAverage ?? 0))
+      .sort((left, right) => (formRate(right.weeks, last3, last5) ?? 0) - (formRate(left.weeks, last3, last5) ?? 0))
       .slice(0, 2)
       .map((player) => player.name);
     const named = names.length === 2 ? `${names[0]} and ${names[1]}` : names[0];
-    return `${record}. The best lineup is ${season} a game, with ${row.lineupInjured.length} of those starters hurt${named ? `, including ${named}` : ""}.`;
+    return `${record}. The recent lineup is ${form}, with ${row.lineupInjured.length} of those starters hurt${named ? `, including ${named}` : ""}.`;
   }
-  if (row.seasonTotal - row.recentTotal >= 4) {
-    return `${record}. The season lineup is ${season} a game. Weeks 9–13 are ${recent}. That is the colder number.`;
+  if (row.trend === "falling") {
+    return `${record}. Recent lineup is ${form}. Last three weeks are ${recent}. That lineup is falling.`;
   }
   const thinnest =
-    row.benchCounted > 0 && field.every((other) => other.benchAverage + 1e-9 >= row.benchAverage) && field.some((other) => other.benchAverage > row.benchAverage + 0.5);
+    field.every((other) => other.benchAverage + 1e-9 >= row.benchAverage) && field.some((other) => other.benchAverage > row.benchAverage + 0.5);
   if (thinnest && row.rank !== 1) {
-    return `${record}. Starters are ${season} a game. The best backups average ${squadPoints(row.benchAverage)}, the thinnest bench here.`;
+    return `${record}. Recent lineup is ${form}${word ? `, ${word}` : ""}. Backups average ${squadPoints(row.benchAverage)}, the thinnest bench here.`;
   }
   if (row.rank === 1) {
-    return `${record}. Best squad on these numbers: ${season} a game on the season, ${recent} over weeks 9–13.`;
+    return `${record}. Best squad on recent form: ${form}${word ? `, and the lineup is ${word}` : ""}.`;
   }
   if (row.rank === field.length) {
-    return `${record}. Last of these five. Season lineup ${season} a game, recent lineup ${recent}.`;
+    return `${record}. Last of these five. Recent lineup ${form}${word ? `, ${word}` : ""}.`;
   }
-  return `${record}. Best season lineup ${season} a game. Weeks 9–13 lineup ${recent}.`;
+  return `${record}. Recent lineup ${form}. Last three weeks ${recent}${word ? `, ${word}` : ""}.`;
 }
 
 export interface SquadSource {
@@ -376,36 +440,37 @@ export interface SquadSource {
 }
 
 export function rankSquads(sources: SquadSource[], weeks: readonly number[]): SquadSide[] {
+  const { last5, last3, prior } = formWindows(weeks);
+  const rateOf = (player: SquadPlayer) => formRate(player.weeks, last3, last5);
   const built = sources.map((source) => {
-    const seasonLineup = bestLineup(source.players, seasonRate);
-    const recentLineup = bestLineup(source.players, (player) => recentRate(player, weeks));
-    const bench = benchSpots(source.players, seasonLineup, seasonRate);
+    const lineup = bestLineup(source.players, rateOf);
+    const bench = benchSpots(source.players, lineup, rateOf);
     const counted = bench.filter((spot) => spot.rate != null);
     const benchAverage = bench.length ? bench.reduce((sum, spot) => sum + (spot.rate ?? 0), 0) / bench.length : 0;
-    const seasonTotal = lineupTotal(seasonLineup);
-    const recentTotal = lineupTotal(recentLineup);
-    const lineupIds = new Set(seasonLineup.flatMap((slot) => (slot.player ? [slot.player.id] : [])));
+    const formTotal = lineupTotal(lineup);
+    const lineupIds = new Set(lineup.flatMap((slot) => (slot.player ? [slot.player.id] : [])));
     const lineupInjured = source.players.filter((player) => lineupIds.has(player.id) && player.status && player.status !== "Active");
     return {
       ...source,
-      seasonLineup,
-      recentLineup,
-      seasonTotal,
-      recentTotal,
+      lineup,
+      last3Total: lineupWindow(lineup, last3),
+      last5Total: lineupWindow(lineup, last5),
+      formTotal,
       bench,
       benchAverage,
       benchCounted: counted.length,
-      score: seasonTotal + recentTotal + benchAverage,
+      score: formTotal + benchAverage,
       rank: 0,
+      trend: lineupTrend(lineup, last3, prior),
       injured: injuredPlayers(source.players),
       lineupInjured,
     };
   });
   built.sort(
-    (left, right) => right.score - left.score || right.seasonTotal - left.seasonTotal || right.recentTotal - left.recentTotal || left.name.localeCompare(right.name),
+    (left, right) => right.score - left.score || right.last3Total - left.last3Total || right.last5Total - left.last5Total || left.name.localeCompare(right.name),
   );
   const ranked = built.map((row, index) => ({ ...row, rank: index + 1 }));
-  return ranked.map((row) => ({ ...row, roast: squadRoast(row, ranked) }));
+  return ranked.map((row) => ({ ...row, roast: squadRoast(row, ranked, last3, last5) }));
 }
 
 function playerWeeks(teamId: number, playerId: string | undefined) {
@@ -453,15 +518,20 @@ export function squadReport(): SquadReport {
     return fromTeam(team, raceLabel(briefs.get(id)));
   });
   const weeks = weekFile.meta.weeks.length ? weekFile.meta.weeks : [...RECENT_WEEKS];
+  const { last5, last3, prior } = formWindows(weeks);
   const squads = rankSquads(sources, weeks);
   cached = {
     method: SQUAD_METHOD,
     lineupRule: LINEUP_RULE,
     recentWeeks: weeks,
+    last3Weeks: last3,
+    last5Weeks: last5,
+    priorWeeks: prior,
     seasonAsOf: LEAGUE.generatedAt,
     recentAsOf: weekFile.meta.pulledAt,
+    projectionNote: "This pull has no per-player projections for weeks 15–17.",
     squads,
-    compare: compareLineups(squads, weeks),
+    compare: compareLineups(squads, last3, last5, prior),
   };
   return cached;
 }

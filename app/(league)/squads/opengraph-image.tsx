@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { LEAGUE } from "@/lib/league";
-import { squadPoints, squadReport } from "@/lib/squads";
+import { squadPoints, squadReport, trendWord } from "@/lib/squads";
 
 const report = squadReport();
 const leader = report.squads[0];
@@ -31,10 +31,10 @@ export default function SquadImage() {
         <div style={{ display: "flex", marginTop: 18, fontSize: 68, fontWeight: 800, lineHeight: 1 }}>{leader?.name ?? "Five squads"}</div>
         <div style={{ display: "flex", marginTop: 24, fontSize: 32, lineHeight: 1.3 }}>
           {leader
-            ? `Season lineup ${squadPoints(leader.seasonTotal)} · Weeks 9–13 ${squadPoints(leader.recentTotal)}`
-            : "Five squads, real points per game."}
+            ? `Last 3 ${squadPoints(leader.last3Total)} · Last 5 ${squadPoints(leader.last5Total)} · ${trendWord(leader.trend) ?? "no read"}`
+            : "Five squads, recent form only."}
         </div>
-        <div style={{ display: "flex", marginTop: 16, fontSize: 26, color: "#e6b325" }}>Real points per game. No odds.</div>
+        <div style={{ display: "flex", marginTop: 16, fontSize: 26, color: "#e6b325" }}>Recent form only. No odds.</div>
       </div>
     </div>,
     { ...size },

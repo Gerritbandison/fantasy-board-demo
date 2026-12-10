@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ByeChip, SlotChip, StatusChip } from "@/components/league/bits";
 import { PlayerHeadshot } from "@/components/league/PlayerHeadshot";
 import { Card, Pill, RankBadge, TeamAvatar } from "@/components/league/ui";
-import { recentSample, squadPoints, type LineupSlot, type SquadPlayer, type SquadReport, type SquadSide } from "@/lib/squads";
+import { formRate, playerTrend, recentSample, squadPoints, trendWord, type LineupSlot, type SquadPlayer, type SquadReport, type SquadSide, type Trend } from "@/lib/squads";
 import { cn } from "@/lib/utils";
 
 const GROUP_ORDER = ["starters", "bench", "ir"] as const;
@@ -11,6 +11,18 @@ function recentText(player: SquadPlayer, weeks: number[]) {
   const sample = recentSample(player.weeks, weeks);
   if (!sample) return "—";
   return `${squadPoints(sample.average)} (${sample.weeks}w)`;
+}
+
+function TrendMark({ trend }: { trend: Trend | null }) {
+  const word = trendWord(trend);
+  if (!word || !trend) return <span className="text-xs font-bold text-slate-400">No read</span>;
+  const mark = trend === "rising" ? "↑" : trend === "falling" ? "↓" : "→";
+  const tone = trend === "rising" ? "text-turf-dark" : trend === "falling" ? "text-loss" : "text-slate-600";
+  return (
+    <span className={cn("text-xs font-bold tracking-wide uppercase", tone)}>
+      {mark} {word}
+    </span>
+  );
 }
 
 function pointsText(value: number | undefined) {
@@ -32,7 +44,8 @@ function Stat({ label, value, strong = false }: { label: string; value: string; 
   );
 }
 
-function PlayerLine({ player, slot, weeks }: { player: SquadPlayer; slot: string; weeks: number[] }) {
+function PlayerLine({ player, slot, report }: { player: SquadPlayer; slot: string; report: SquadReport }) {
+  const trend = playerTrend(player.weeks, report.last3Weeks, report.priorWeeks);
   return (
     <li className="rounded-xl bg-white p-3 ring-1 ring-line">
       <div className="flex items-start gap-2.5">
@@ -41,36 +54,40 @@ function PlayerLine({ player, slot, weeks }: { player: SquadPlayer; slot: string
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-1.5 leading-tight">
             <span className="font-semibold break-words text-navy">{player.name}</span>
+            <TrendMark trend={trend} />
             <StatusChip status={player.status} />
             <ByeChip onBye={player.onBye} />
           </p>
           <p className="mt-0.5 text-xs font-medium text-slate-600">{[player.position, player.nflTeam].filter(Boolean).join(" · ")}</p>
+          <p className="mt-0.5 text-[11px] font-medium text-slate-400 tabular-nums">Season {pointsText(player.seasonPoints)}</p>
         </div>
       </div>
       <dl className="mt-2.5 grid grid-cols-3 gap-2 text-center">
         <div>
-          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">FPTS</dt>
-          <dd className="font-display text-base font-bold text-navy tabular-nums">{pointsText(player.seasonPoints)}</dd>
+          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">Last 3</dt>
+          <dd className="font-display text-base font-bold text-navy tabular-nums">{recentText(player, report.last3Weeks)}</dd>
         </div>
         <div>
-          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">PPG</dt>
-          <dd className="font-display text-base font-bold text-navy tabular-nums">{pointsText(player.seasonAverage)}</dd>
+          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">Last 5</dt>
+          <dd className="font-display text-base font-bold text-navy tabular-nums">{recentText(player, report.last5Weeks)}</dd>
         </div>
         <div>
-          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">Wks 9–13</dt>
-          <dd className="font-display text-base font-bold text-navy tabular-nums">{recentText(player, weeks)}</dd>
+          <dt className="text-[10px] font-bold tracking-wide text-slate-500 uppercase">Form</dt>
+          <dd className="font-display text-base font-bold text-navy tabular-nums">
+            {pointsText(formRate(player.weeks, report.last3Weeks, report.last5Weeks) ?? undefined)}
+          </dd>
         </div>
       </dl>
     </li>
   );
 }
 
-function LineupList({ slots, weeks }: { slots: LineupSlot[]; weeks: number[] }) {
+function LineupList({ slots, report }: { slots: LineupSlot[]; report: SquadReport }) {
   return (
     <ol className="grid gap-2 sm:grid-cols-2">
       {slots.map((slot, index) =>
         slot.player ? (
-          <PlayerLine key={`${slot.slot}-${slot.player.id}-${index}`} player={slot.player} slot={slot.slot} weeks={weeks} />
+          <PlayerLine key={`${slot.slot}-${slot.player.id}-${index}`} player={slot.player} slot={slot.slot} report={report} />
         ) : (
           <li key={`${slot.slot}-empty-${index}`} className="flex items-center gap-2.5 rounded-xl bg-surface-subtle p-3 ring-1 ring-line">
             <SlotChip slot={slot.slot} />
@@ -82,8 +99,8 @@ function LineupList({ slots, weeks }: { slots: LineupSlot[]; weeks: number[] }) 
   );
 }
 
-function SquadCard({ squad, weeks }: { squad: SquadSide; weeks: number[] }) {
-  const used = new Set(squad.seasonLineup.flatMap((slot) => (slot.player ? [slot.player.id] : [])));
+function SquadCard({ squad, report }: { squad: SquadSide; report: SquadReport }) {
+  const used = new Set(squad.lineup.flatMap((slot) => (slot.player ? [slot.player.id] : [])));
   const rest = squad.players
     .filter((player) => !used.has(player.id))
     .sort((left, right) => GROUP_ORDER.indexOf(left.group) - GROUP_ORDER.indexOf(right.group) || left.name.localeCompare(right.name));
@@ -101,18 +118,21 @@ function SquadCard({ squad, weeks }: { squad: SquadSide; weeks: number[] }) {
               </Link>
               {squad.race ? <Pill tone={raceTone(squad.race)}>{squad.race}</Pill> : null}
             </div>
-            <p className="mt-1 font-display text-sm font-bold tracking-wide text-slate-600 uppercase">{squad.record}</p>
+            <p className="mt-1 flex flex-wrap items-center gap-2 font-display text-sm font-bold tracking-wide text-slate-600 uppercase">
+              <span>{squad.record}</span>
+              <TrendMark trend={squad.trend} />
+            </p>
           </div>
         </div>
         <p className="text-[15px] leading-relaxed text-slate-700">{squad.roast}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <Stat label="Season lineup" value={squadPoints(squad.seasonTotal)} />
-          <Stat label="Weeks 9–13" value={squadPoints(squad.recentTotal)} />
+          <Stat label="Last 3" value={squadPoints(squad.last3Total)} />
+          <Stat label="Last 5" value={squadPoints(squad.last5Total)} />
           <Stat label="Backups" value={squadPoints(squad.benchAverage)} />
-          <Stat label="Total" value={squadPoints(squad.score)} strong />
+          <Stat label="Form total" value={squadPoints(squad.score)} strong />
         </div>
         <p className="text-xs leading-relaxed text-slate-500">
-          Backups are the best leftover quarterback, running back, receiver, and tight end. An empty spot is zero, so the number is that average.
+          Form total is the lineup&apos;s recent form plus the backup average. Last 3 and last 5 are that same lineup. An empty backup counts as zero.
         </p>
         {squad.injured.length > 0 ? (
           <ul className="flex flex-wrap gap-1.5">
@@ -133,20 +153,15 @@ function SquadCard({ squad, weeks }: { squad: SquadSide; weeks: number[] }) {
         </summary>
         <div className="flex flex-col gap-5 border-t border-line/80 pt-4">
           <section>
-            <h3 className="font-display text-sm font-bold tracking-[0.08em] text-navy uppercase">Best season lineup</h3>
+            <h3 className="font-display text-sm font-bold tracking-[0.08em] text-navy uppercase">Best recent lineup</h3>
             <p className="mt-1 mb-3 text-xs leading-relaxed text-slate-500">The nine the rank uses. It can differ from the current starting slots. Out and IR stay off it.</p>
-            <LineupList slots={squad.seasonLineup} weeks={weeks} />
-          </section>
-          <section>
-            <h3 className="font-display text-sm font-bold tracking-[0.08em] text-navy uppercase">Best weeks 9–13 lineup</h3>
-            <p className="mt-1 mb-3 text-xs leading-relaxed text-slate-500">Same slots, using only players with at least four of those weeks on this roster.</p>
-            <LineupList slots={squad.recentLineup} weeks={weeks} />
+            <LineupList slots={squad.lineup} report={report} />
           </section>
           <section>
             <h3 className="font-display text-sm font-bold tracking-[0.08em] text-navy uppercase">Everyone else</h3>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {rest.map((player) => (
-                <PlayerLine key={player.id} player={player} slot={player.slot} weeks={weeks} />
+                <PlayerLine key={player.id} player={player} slot={player.slot} report={report} />
               ))}
             </ul>
           </section>
@@ -162,7 +177,7 @@ export function SquadBoard({ report }: { report: SquadReport }) {
       <ol className="flex flex-col gap-4">
         {report.squads.map((squad) => (
           <li key={squad.id}>
-            <SquadCard squad={squad} weeks={report.recentWeeks} />
+            <SquadCard squad={squad} report={report} />
           </li>
         ))}
       </ol>
@@ -173,7 +188,7 @@ export function SquadBoard({ report }: { report: SquadReport }) {
           Spot by spot
         </h2>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-          Each column is that team&apos;s best season lineup, in rank order. Gold is the highest season points per game at that spot. The smaller number is the same player&apos;s weeks 9–13 average, when they have four or more of those weeks. It is not a second winner.
+          Each column is that team&apos;s best recent lineup, in rank order. Gold is the highest form at that spot. The smaller numbers are that player&apos;s last three and last five weeks.
         </p>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {report.compare.map((row) => {
@@ -199,7 +214,7 @@ export function SquadBoard({ report }: { report: SquadReport }) {
         </ul>
         <div className="overflow-x-auto rounded-2xl bg-white ring-1 ring-line">
           <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
-            <caption className="sr-only">Best season lineup at each position for the five squads</caption>
+            <caption className="sr-only">Best recent lineup at each position for the five squads</caption>
             <thead>
               <tr className="border-b border-line bg-surface-subtle">
                 <th scope="col" className="sticky left-0 z-10 bg-surface-subtle px-3 py-2 font-display text-xs font-bold tracking-wide text-slate-500 uppercase">
@@ -225,8 +240,13 @@ export function SquadBoard({ report }: { report: SquadReport }) {
                         {cell.name ?? "—"}
                         <StatusChip status={cell.status} />
                       </p>
-                      <p className="text-xs font-semibold text-slate-600 tabular-nums">{cell.rate == null ? "—" : squadPoints(cell.rate)}</p>
-                      {cell.recent != null ? <p className="text-[11px] text-slate-500 tabular-nums">9–13 {squadPoints(cell.recent)}</p> : null}
+                      <p className="flex flex-wrap items-center gap-1 text-xs font-semibold text-slate-600 tabular-nums">
+                        {cell.rate == null ? "—" : squadPoints(cell.rate)}
+                        <TrendMark trend={cell.trend} />
+                      </p>
+                      <p className="text-[11px] text-slate-500 tabular-nums">
+                        3w {cell.last3 == null ? "—" : squadPoints(cell.last3)} · 5w {cell.last5 == null ? "—" : squadPoints(cell.last5)}
+                      </p>
                     </td>
                   ))}
                 </tr>
