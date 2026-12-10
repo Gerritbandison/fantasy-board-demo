@@ -61,6 +61,19 @@ function WireIcon({ className }: { className?: string }) {
   );
 }
 
+function DiceIcon({ className }: { className?: string }) {
+  return (
+    <NavIcon className={className}>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+    </NavIcon>
+  );
+}
+
 function ChartIcon({ className }: { className?: string }) {
   return (
     <NavIcon className={className}>
@@ -103,6 +116,7 @@ const NAV: { href: string; label: string; icon: typeof UsersIcon; phone: boolean
   { href: "/standings", label: "Standings", icon: ListIcon, phone: false },
   { href: "/moves", label: "Waivers", icon: WireIcon, phone: false },
   { href: "/insights", label: "Insights", icon: ChartIcon, phone: true },
+  { href: "/luck", label: "Luck", icon: DiceIcon, phone: true },
   { href: "/trades", label: "Trades", icon: SwapIcon, phone: false },
   { href: "/history", label: "History", icon: TrophyIcon, phone: true, phoneAlso: ["/trades"] },
 ];
@@ -138,7 +152,10 @@ export function TopBar({ week, season, live = false }: { week: number; season: n
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex lg:gap-1">
+        <nav
+          aria-label="Primary"
+          className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 overflow-x-auto md:flex lg:gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {NAV.map((item) => (
             <TopNavLink key={item.href} href={item.href} also={item.also}>
               <item.icon className="size-3.5 opacity-80 max-lg:hidden" aria-hidden />
@@ -162,7 +179,7 @@ export function BottomNav() {
       aria-label="Primary"
       className="app-chrome fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_rgba(12,25,44,0.06)] md:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-4 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
         {NAV.filter((item) => item.phone).map((item) => (
           <li key={item.href}>
             <BottomNavLink
