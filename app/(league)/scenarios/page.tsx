@@ -52,7 +52,7 @@ export default function ScenariosPage() {
           <Link href="/squads" className="font-semibold whitespace-nowrap text-navy underline decoration-gold decoration-2 underline-offset-4">
             Who&apos;s got the best squad
           </Link>{" "}
-          ranks five of these rosters on points already scored.
+          ranks five of these rosters on recent form.
         </p>
         {setup.statusLabel ? (
           <div className="mt-3">

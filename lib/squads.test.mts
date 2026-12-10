@@ -8,6 +8,8 @@ import {
   bestLineup,
   canStart,
   lineupTotal,
+  formRate,
+  playerTrend,
   rankSquads,
   recentSample,
   squadPoints,
@@ -116,28 +118,37 @@ test("rank adds the three real pieces and does not reward an injury tag", () => 
     weeks,
   )[0];
   assert.equal(first.score, other.score);
-  assert.equal(first.score, first.seasonTotal + first.recentTotal + first.benchAverage);
+  assert.equal(first.score, first.formTotal + first.benchAverage);
   assert.equal(ranked.name, "Alpha");
   assert.match(first.roast, /9-4/);
-  assert.match(first.roast, new RegExp(squadPoints(first.seasonTotal).replace(".", "\\.")));
+  assert.match(first.roast, new RegExp(squadPoints(first.formTotal).replace(".", "\\.")));
+  assert.doesNotMatch(first.roast, /season/i);
   assert.equal(other.lineupInjured.length, 1);
   assert.doesNotMatch(first.roast, /%|odds/);
 });
 
-test("a missing backup counts as zero, and a one-week sample stays out of the recent lineup", () => {
+test("form double-counts the last three weeks, and a one-week sample can start", () => {
+  const weeks = { "9": 10, "10": 10, "11": 14, "12": 16, "13": 18 };
+  assert.equal(formRate(weeks, [11, 12, 13], [9, 10, 11, 12, 13]), (16 * 2 + 13.6) / 3);
+  assert.equal(playerTrend(weeks, [11, 12, 13], [9, 10]), "rising");
+  assert.equal(playerTrend({ "9": 10, "10": 10, "11": 10, "12": 11, "13": 10 }, [11, 12, 13], [9, 10]), "steady");
+  assert.equal(playerTrend({ "9": 20, "10": 20, "11": 8, "12": 8, "13": 8 }, [11, 12, 13], [9, 10]), "falling");
+  assert.equal(playerTrend({ "13": 40 }, [11, 12, 13], [9, 10]), null);
+
   const players = [
-    player({ name: "Steady", position: "QB", seasonAverage: 10, weeks: { "9": 8, "10": 10, "11": 12, "12": 10 } }),
-    player({ name: "One week", position: "QB", seasonAverage: 30, weeks: { "13": 40 } }),
-    player({ name: "RB1", position: "RB", seasonAverage: 12, weeks: { "9": 10, "10": 10, "11": 10, "12": 10 } }),
-    player({ name: "RB2", position: "RB", seasonAverage: 9, weeks: { "9": 8, "10": 8, "11": 8, "12": 8 } }),
-    player({ name: "RB3", position: "RB", seasonAverage: 6, weeks: { "9": 6, "10": 6, "11": 6, "12": 6 } }),
-    player({ name: "RB4", position: "RB", seasonAverage: 4, weeks: { "9": 4, "10": 4, "11": 4, "12": 4 } }),
+    player({ name: "Steady", position: "QB", seasonAverage: 99, weeks: { "9": 8, "10": 10, "11": 12, "12": 10 } }),
+    player({ name: "One week", position: "QB", seasonAverage: 1, weeks: { "13": 40 } }),
+    player({ name: "RB1", position: "RB", seasonAverage: 99, weeks: { "9": 10, "10": 10, "11": 10, "12": 10 } }),
+    player({ name: "RB2", position: "RB", seasonAverage: 99, weeks: { "9": 8, "10": 8, "11": 8, "12": 8 } }),
+    player({ name: "RB3", position: "RB", seasonAverage: 99, weeks: { "9": 6, "10": 6, "11": 6, "12": 6 } }),
+    player({ name: "RB4", position: "RB", seasonAverage: 99, weeks: { "9": 4, "10": 4, "11": 4, "12": 4 } }),
   ];
   const [row] = rankSquads([source({ id: 1, name: "Solo", record: "4-0", players })], [9, 10, 11, 12, 13]);
+  assert.equal(row.lineup.find((slot) => slot.slot === "QB")?.player?.name, "One week");
+  assert.equal(row.bench.find((spot) => spot.position === "QB")?.player?.name, "Steady");
   assert.equal(row.bench.find((spot) => spot.position === "RB")?.player?.name, "RB4");
-  assert.equal(row.benchAverage, 3.5);
-  assert.equal(row.recentLineup.find((slot) => slot.slot === "QB")?.player?.name, "Steady");
-  assert.equal(row.seasonLineup.find((slot) => slot.slot === "QB")?.player?.name, "One week");
+  assert.equal(row.benchAverage, (formRate(players[0].weeks, [11, 12, 13], [9, 10, 11, 12, 13])! + 4) / 4);
+  assert.equal(row.score, row.formTotal + row.benchAverage);
 });
 
 test("the live report ranks the five contenders on roster facts only", () => {
@@ -154,8 +165,10 @@ test("the live report ranks the five contenders on roster facts only", () => {
     assert.ok(report.squads[index].score <= report.squads[index - 1].score);
   }
   assert.equal(report.recentWeeks.join(","), "9,10,11,12,13");
+  assert.match(report.method, /recent form/);
   assert.match(report.method, /missing backup counting as zero/);
-  assert.doesNotMatch(`${report.method} ${report.lineupRule}`, /odds|percent|probability/i);
+  assert.doesNotMatch(`${report.method} ${report.lineupRule} ${report.projectionNote}`, /season|odds|percent|probability/i);
+  assert.match(report.projectionNote, /no per-player projections/);
 
   for (const id of CONTENDER_IDS) {
     const franchise = team(id);
@@ -164,15 +177,18 @@ test("the live report ranks the five contenders on roster facts only", () => {
     const wanted = [...franchise.roster.starters, ...franchise.roster.bench, ...franchise.roster.ir];
     assert.equal(squad.players.length, wanted.length);
     for (const row of wanted) assert.ok(squad.players.some((player) => player.name === row.name && player.position === row.position));
-    for (const slot of squad.seasonLineup) {
+    for (const slot of squad.lineup) {
       if (!slot.player) continue;
       assert.equal(canStart(slot.player), true);
       assert.notEqual(slot.player.status, "Out");
       assert.notEqual(slot.player.slot, "IR");
+      assert.equal(slot.rate, formRate(slot.player.weeks, report.last3Weeks, report.last5Weeks));
     }
-    assert.equal(squad.score, squad.seasonTotal + squad.recentTotal + squad.benchAverage);
+    assert.equal(squad.score, squad.formTotal + squad.benchAverage);
     assert.match(squad.roast, new RegExp(squad.record.replace("-", "\\-")));
-    assert.match(squad.roast, new RegExp(squadPoints(squad.seasonTotal).replace(".", "\\.")));
+    assert.match(squad.roast, new RegExp(squadPoints(squad.formTotal).replace(".", "\\.")));
+    assert.doesNotMatch(squad.roast, /season/i);
+    assert.ok(squad.trend === null || squad.trend === "rising" || squad.trend === "steady" || squad.trend === "falling");
   }
 
   const chase = report.squads.find((squad) => squad.id === 1)?.players.find((row) => row.name === "Ja'Marr Chase");

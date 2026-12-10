@@ -8,7 +8,7 @@ import { squadReport } from "@/lib/squads";
 const report = squadReport();
 const title = "Who's got the best squad";
 const description =
-  "Bibi's Boys, Jahmyr I Go Again, Dimes McSorley, Chewy's Warriors, and Easy Peasy Lemon Squeezy, ranked on real lineup points per game going into Week 14. No odds.";
+  "Bibi's Boys, Jahmyr I Go Again, Dimes McSorley, Chewy's Warriors, and Easy Peasy Lemon Squeezy, ranked on recent form going into Week 14. Last three weeks count twice. No odds.";
 
 export const metadata: Metadata = {
   title,
@@ -52,12 +52,12 @@ export default function SquadsPage() {
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          {named.map((squad) => `${squad.name} (${squad.record})`).join(", ")}. Ranked on points those rosters have already scored. No odds and no win percentages.
+          {named.map((squad) => `${squad.name} (${squad.record})`).join(", ")}. Ranked on what these rosters have done lately. No odds and no win percentages.
         </p>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-navy">{report.method}</p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{report.lineupRule}</p>
         <p className="mt-2 text-xs font-medium text-slate-500">
-          Season totals from the {shortDate(report.seasonAsOf)} roster pull. Weeks {report.recentWeeks[0]}–{report.recentWeeks[report.recentWeeks.length - 1]} from the {shortDate(report.recentAsOf)} matchup pull. Week {LEAGUE.week} had not started.
+          Weeks {report.recentWeeks[0]}–{report.recentWeeks[report.recentWeeks.length - 1]} from the {shortDate(report.recentAsOf)} matchup pull. Rosters from the {shortDate(report.seasonAsOf)} pull. {report.projectionNote}
         </p>
       </PageHeader>
       <SquadBoard report={report} />
