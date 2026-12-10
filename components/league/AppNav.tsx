@@ -109,6 +109,15 @@ function BranchIcon({ className }: { className?: string }) {
   );
 }
 
+function ShieldIcon({ className }: { className?: string }) {
+  return (
+    <NavIcon className={className}>
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+      <path d="m9 12 2 2 4-4" />
+    </NavIcon>
+  );
+}
+
 function TrophyIcon({ className }: { className?: string }) {
   return (
     <NavIcon className={className}>
@@ -128,6 +137,7 @@ const NAV: { href: string; label: string; short?: string; icon: typeof UsersIcon
   { href: "/teams", label: "Teams", icon: UsersIcon, phone: true, phoneAlso: ["/standings", "/moves", "/playoffs"] },
   { href: "/standings", label: "Standings", icon: ListIcon, phone: false },
   { href: "/scenarios", label: "Scenarios", short: `Wk ${LEAGUE.week}`, icon: BranchIcon, phone: true },
+  { href: "/squads", label: "Squads", icon: ShieldIcon, phone: true },
   { href: "/moves", label: "Waivers", icon: WireIcon, phone: false },
   { href: "/insights", label: "Insights", icon: ChartIcon, phone: true },
   { href: "/luck", label: "Luck", icon: DiceIcon, phone: true },
