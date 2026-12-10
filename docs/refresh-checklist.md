@@ -35,6 +35,7 @@ Every one of those refreshes updates the files below **together**. A page that r
    - The team page lists each player's points-per-game rank from `player-points-w4-7.json`, labeled with that file's week span. Keep the label. The rest-of-season team letter is the ESPN team projection, not that file.
    - For every team, `league-rosters.json` and `roster` (starters, bench, and IR) list the same players for `meta.currentWeek`: the same name, position, and lineup slot.
    - Every name in `maye-byes.json` is still on the focus roster (team 7). Remove a name when that player is dropped.
+   - `data/squad-week-points.json` is the weeks 9–13 fantasy points for the five Week 14 contenders (teams 1, 2, 3, 5, and 8), from the same matchup pull. A missing week means the player was not on that roster. A stored 0 is a real zero. Refresh it when those weeks change. Store team ids and player ids only, never another franchise's raw ESPN name.
 
 5. `data/playoff-model.json` — projections for every remaining week (weeks 9–14 until those weeks are played). Mark a finished game `counted: true` and set `homeCurrent` / `awayCurrent`. Update team `wins`, `losses`, and `pf`. Update `biasNote` when the sample window moves (it is the sentence on the simulator). Update `presets` when a named window such as "Weeks 4–7" is no longer the one on the slider. `source` stays the long method note.
 

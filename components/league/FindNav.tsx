@@ -7,6 +7,7 @@ const LINKS: { href: string; label: string; phoneOnly?: boolean }[] = [
   { href: "/standings", label: "Standings", phoneOnly: true },
   { href: "/playoffs", label: "Playoff simulator" },
   { href: "/scenarios", label: `Week ${LEAGUE.week} scenarios` },
+  { href: "/squads", label: "Best squads" },
   { href: "/moves", label: "Waivers", phoneOnly: true },
   { href: "/insights#power", label: "Power rankings" },
   { href: "/luck", label: "Luck report" },

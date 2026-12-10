@@ -31,16 +31,28 @@ export default function ScenariosPage() {
         eyebrow={`${setup.season} season · Week ${setup.scenarioWeek}`}
         title="Playoff scenarios"
         action={
-          <Link
-            href="/playoffs"
-            className="inline-flex h-9 items-center rounded-lg bg-white px-3.5 text-xs font-bold tracking-wide text-navy uppercase ring-1 ring-line transition-colors hover:bg-surface-subtle"
-          >
-            Simulator →
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/squads"
+              className="inline-flex h-9 items-center rounded-lg bg-navy px-3.5 text-xs font-bold tracking-wide text-white uppercase transition-colors hover:bg-navy-2"
+            >
+              Squads →
+            </Link>
+            <Link
+              href="/playoffs"
+              className="inline-flex h-9 items-center rounded-lg bg-white px-3.5 text-xs font-bold tracking-wide text-navy uppercase ring-1 ring-line transition-colors hover:bg-surface-subtle"
+            >
+              Simulator →
+            </Link>
+          </div>
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Last week of the regular season. Four teams make the playoffs. Most wins gets in. If two teams finish with the same number of wins, the one that scored more points takes the spot.
+          Last week of the regular season. Four teams make the playoffs. Most wins gets in. If two teams finish with the same number of wins, the one that scored more points takes the spot.{" "}
+          <Link href="/squads" className="font-semibold whitespace-nowrap text-navy underline decoration-gold decoration-2 underline-offset-4">
+            Who&apos;s got the best squad
+          </Link>{" "}
+          ranks five of these rosters on points already scored.
         </p>
         {setup.statusLabel ? (
           <div className="mt-3">
