@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { ScenarioGrid } from "@/components/league/scenario-grid";
 import { ProvisionalNote } from "@/components/league/ProvisionalNote";
-import { ScenarioBoard } from "@/components/league/scenario-board";
 import { PageHeader } from "@/components/league/ui";
-import { decodePicks } from "@/lib/scenario-sim";
+import { scenarioSheet } from "@/lib/scenario-sim";
 import { scenarioDescription, scenarioSetup } from "@/lib/scenarios";
 
 const setup = scenarioSetup();
 const description = scenarioDescription(setup);
 const title = `Week ${setup.scenarioWeek} playoff scenarios`;
+const sheet = scenarioSheet(setup);
 
 export const metadata: Metadata = {
   title,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export default function ScenariosPage({ searchParams }: { searchParams: Promise<{ p?: string | string[] }> }) {
+export default function ScenariosPage() {
   return (
     <>
       <PageHeader
@@ -40,7 +40,7 @@ export default function ScenariosPage({ searchParams }: { searchParams: Promise<
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          The top {setup.playoffSpots} make it. Rank is wins, then points for. Pick a winner in each Week {setup.scenarioWeek} game, or leave it projected. The table recomputes in the browser from the league file.
+          The top {setup.playoffSpots} make it. Rank is wins, then points for. Two Week {setup.scenarioWeek} games decide the last spots. The other games only move seeds.
         </p>
         {setup.statusLabel ? (
           <div className="mt-3">
@@ -48,19 +48,7 @@ export default function ScenariosPage({ searchParams }: { searchParams: Promise<
           </div>
         ) : null}
       </PageHeader>
-      <Suspense
-        fallback={
-          <div className="rounded-2xl bg-white px-4 py-8 text-sm text-slate-600 ring-1 ring-line">Loading the Week {setup.scenarioWeek} bracket.</div>
-        }
-      >
-        <ScenarioFromUrl searchParams={searchParams} />
-      </Suspense>
+      {sheet ? <ScenarioGrid setup={setup} sheet={sheet} /> : null}
     </>
   );
-}
-
-async function ScenarioFromUrl({ searchParams }: { searchParams: Promise<{ p?: string | string[] }> }) {
-  const query = await searchParams;
-  const raw = Array.isArray(query.p) ? query.p[0] : (query.p ?? null);
-  return <ScenarioBoard setup={setup} initialPicks={decodePicks(setup, raw)} />;
 }

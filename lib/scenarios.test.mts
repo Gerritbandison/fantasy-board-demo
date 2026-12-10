@@ -3,14 +3,10 @@ import { test } from "node:test";
 import { hasOtherRawName } from "./names.ts";
 import { PLAYOFF_MODEL } from "./playoff-data.ts";
 import {
-  decodePicks,
-  encodePicks,
-  featuredCopy,
   featuredFacts,
   pfPassProbability,
-  rootForList,
   scenarioDescription,
-  scenarioRoast,
+  scenarioSheet,
   simulateField,
   standingsOrder,
   teamBriefs,
@@ -153,7 +149,7 @@ test("Chewy's is out on wins only when he loses and Easy Peasy wins", () => {
   assert.ok(pfPassProbability(leader, rival, "season") < 0.01);
 });
 
-test("a Chewy's loss tracks Maye's win probability, and a Chewy's win clinches", () => {
+test("the two-game sheet is the four results, with Chewy's odds from the league file", () => {
   const board = setup();
   const easyGame = board.games.findIndex((game) => game.homeId === EASY || game.awayId === EASY);
   const seasonMaye = winProb(board, easyGame, MAYE, "season");
@@ -161,169 +157,102 @@ test("a Chewy's loss tracks Maye's win probability, and a Chewy's win clinches",
   assert.ok(seasonMaye > 0.34 && seasonMaye < 0.46, `season Maye ${seasonMaye}`);
   assert.ok(espnMaye > 0.4 && espnMaye < 0.52, `espn Maye ${espnMaye}`);
 
-  const season = simulateField(board, { model: "season", n: 4000, seed: 7 });
-  const espn = simulateField(board, { model: "espn", n: 4000, seed: 7 });
-  const facts = featuredFacts(board);
-  assert.ok(facts);
-  const story = {
-    ...facts,
-    seasonIfLoss: season.games[facts.gameIndex].oddsIfWinner(CHEWY, SANDUSKY),
-    espnIfLoss: espn.games[facts.gameIndex].oddsIfWinner(CHEWY, SANDUSKY),
-    seasonIfWin: season.games[facts.gameIndex].oddsIfWinner(CHEWY, CHEWY),
-    espnIfWin: espn.games[facts.gameIndex].oddsIfWinner(CHEWY, CHEWY),
-  };
-  assert.ok(Math.abs(story.seasonIfLoss - seasonMaye) < 0.06, `season loss ${story.seasonIfLoss} vs ${seasonMaye}`);
-  assert.ok(Math.abs(story.espnIfLoss - espnMaye) < 0.06, `espn loss ${story.espnIfLoss} vs ${espnMaye}`);
-  assert.ok(story.seasonIfWin > 0.99, `season win ${story.seasonIfWin}`);
-  assert.ok(story.espnIfWin > 0.99, `espn win ${story.espnIfWin}`);
+  const sheet = scenarioSheet(board, { n: 8000, seed: 7 });
+  assert.ok(sheet);
+  assert.equal(sheet.leaderId, CHEWY);
+  assert.equal(sheet.opponentId, SANDUSKY);
+  assert.equal(sheet.rivalId, EASY);
+  assert.equal(sheet.spoilerId, MAYE);
+  assert.equal(sheet.playoffOddsLabel, "79%");
+  assert.ok(sheet.playoffOdds > 0.75 && sheet.playoffOdds < 0.85);
+  assert.equal(sheet.seasonIfLossLabel, "39.8%");
+  assert.equal(sheet.espnIfLossLabel, "45.5%");
+  assert.ok(Math.abs(sheet.seasonIfLoss - seasonMaye) < 0.06);
+  assert.ok(Math.abs(sheet.espnIfLoss - espnMaye) < 0.06);
+  assert.ok(sheet.seasonIfWin > 0.99);
+  assert.ok(sheet.espnIfWin > 0.99);
+  assert.match(sheet.seeding, /only move the seeds/i);
+  assert.match(sheet.seeding, /Bibi's Boys at Smert Fellas/);
+  assert.match(sheet.seeding, /Dimes McSorley at All Heart/);
+  assert.match(sheet.seeding, /Kabul FC at Jahmyr I Go Again/);
 
-  const copy = featuredCopy(board, story);
-  assert.match(copy.title, /Sandusky's Soldiers/);
-  assert.match(copy.title, /Chewy's Warriors/);
-  assert.match(copy.body.join(" "), /111\.64/);
-  assert.match(copy.body.join(" "), /Maye i give you a blowj0b/);
-  assert.match(copy.body.join(" "), /Easy Peasy Lemon Squeezy/);
-  assert.match(copy.body.join(" "), /clinches/i);
-
-  const bibi = season.teams.find((row) => row.id === BIBI)!;
-  const maye = season.teams.find((row) => row.id === MAYE)!;
-  const sandusky = season.teams.find((row) => row.id === SANDUSKY)!;
-  assert.ok(bibi.playoffOdds > 0.995, `Bibi ${bibi.playoffOdds}`);
-  assert.equal(bibi.seedOdds[0] > 0.5, true);
-  assert.ok(maye.playoffOdds < 0.01, `Maye ${maye.playoffOdds}`);
-  assert.ok(sandusky.playoffOdds < 0.02, `Sandusky ${sandusky.playoffOdds}`);
-  for (const row of season.teams) {
-    const sum = row.seedOdds.reduce((total, odds) => total + odds, 0);
-    assert.ok(Math.abs(sum - 1) < 1e-9, `${row.id} seeds ${sum}`);
-    const made = row.seedOdds.slice(0, board.playoffSpots).reduce((total, odds) => total + odds, 0);
-    assert.ok(Math.abs(made - row.playoffOdds) < 1e-9);
-  }
-
-  const again = simulateField(board, { model: "season", n: 400, seed: 3 });
-  const same = simulateField(board, { model: "season", n: 400, seed: 3 });
-  assert.equal(again.teams[0].playoffOdds, same.teams[0].playoffOdds);
-
-  const forcedLoss = board.games.map((game) => {
-    if (game.homeId === CHEWY || game.awayId === CHEWY) return SANDUSKY;
-    if (game.homeId === EASY || game.awayId === EASY) return EASY;
-    return game.homeId;
-  });
-  const knocked = simulateField(board, { model: "season", n: 300, seed: 2, forced: forcedLoss });
-  assert.equal(knocked.teams.find((row) => row.id === CHEWY)?.playoffOdds, 0);
-  assert.equal(knocked.teams.find((row) => row.id === CHEWY)?.expectedWins, 7);
-
-  const forcedLife = board.games.map((game) => {
-    if (game.homeId === CHEWY || game.awayId === CHEWY) return SANDUSKY;
-    if (game.homeId === EASY || game.awayId === EASY) return MAYE;
-    return game.homeId;
-  });
-  const alive = simulateField(board, { model: "season", n: 400, seed: 4, forced: forcedLife });
-  assert.ok((alive.teams.find((row) => row.id === CHEWY)?.playoffOdds ?? 0) > 0.98);
-});
-
-test("roasts use the ESPN name, the tiebreak gap, and no other raw franchise strings", () => {
-  const board = setup();
-  const season = simulateField(board, { model: "season", n: 1500, seed: 9 });
-  const espn = simulateField(board, { model: "espn", n: 1500, seed: 9 });
-  const facts = featuredFacts(board);
-  assert.ok(facts);
-  const story = {
-    ...facts,
-    seasonIfLoss: season.games[facts.gameIndex].oddsIfWinner(CHEWY, SANDUSKY),
-    espnIfLoss: espn.games[facts.gameIndex].oddsIfWinner(CHEWY, SANDUSKY),
-    seasonIfWin: season.games[facts.gameIndex].oddsIfWinner(CHEWY, CHEWY),
-    espnIfWin: espn.games[facts.gameIndex].oddsIfWinner(CHEWY, CHEWY),
-  };
-  const briefs = teamBriefs(board);
-  const order = standingsOrder(board);
-  const roasts = board.teams.map((team) =>
-    scenarioRoast(board, team.id, {
-      brief: briefs.find((row) => row.id === team.id)!,
-      field: season,
-      featured: story,
-      pfRank: [...board.teams].sort((a, b) => b.pf - a.pf).findIndex((row) => row.id === team.id) + 1,
-    }),
+  assert.equal(sheet.cells.length, 4);
+  const [bothSpoil, bothWin, lossSpoil, lossRival] = sheet.cells;
+  assert.deepEqual(
+    sheet.cells.map((cell) => [cell.leaderWins, cell.spoilerWins]),
+    [
+      [true, true],
+      [true, false],
+      [false, true],
+      [false, false],
+    ],
   );
-  const leader = roasts[board.teams.findIndex((row) => row.id === CHEWY)];
-  assert.match(leader, /1,730\.30|1730\.30/);
-  assert.match(leader, /111\.64/);
-  assert.match(leader, /4-9/);
-  assert.match(leader, /Maye i give you a blowj0b/);
-  assert.match(leader, /favor/);
-  assert.doesNotMatch(leader, /Gerrit/);
-  const maye = roasts[board.teams.findIndex((row) => row.id === MAYE)];
-  assert.match(maye, /Maye i give you a blowj0b/);
-  assert.match(maye, /4-9/);
-  assert.doesNotMatch(maye, /Gerrit/);
-  for (const text of [...roasts, featuredCopy(board, story).title, ...featuredCopy(board, story).body, scenarioDescription(board)]) {
+
+  const row = (cell: (typeof sheet.cells)[number], id: number) => cell.rows.find((item) => item.id === id)!;
+  assert.match(bothSpoil.roast, /clinches/i);
+  assert.match(bothSpoil.roast, /7-7 and out/);
+  assert.equal(row(bothSpoil, CHEWY).standing, "in");
+  assert.equal(row(bothSpoil, CHEWY).record, "8-6");
+  assert.equal(row(bothSpoil, EASY).standing, "out");
+  assert.equal(row(bothSpoil, EASY).record, "7-7");
+  assert.equal(row(bothSpoil, MAYE).standing, "out");
+  assert.equal(row(bothSpoil, MAYE).record, "5-9");
+
+  assert.match(bothWin.roast, /clinches/i);
+  assert.match(bothWin.roast, /leads the league in points for/);
+  assert.match(bothWin.roast, /fighting on points for the last spot/);
+  assert.equal(row(bothWin, CHEWY).standing, "in");
+  assert.equal(row(bothWin, CHEWY).record, "8-6");
+  assert.equal(row(bothWin, EASY).standing, "live");
+  assert.equal(row(bothWin, EASY).record, "8-6");
+  assert.ok(row(bothWin, EASY).detail.includes("111.64"));
+  assert.equal(row(bothWin, MAYE).standing, "out");
+  assert.equal(row(bothWin, MAYE).record, "4-10");
+
+  assert.match(lossSpoil.roast, /7-7 on the points tiebreak/);
+  assert.match(lossSpoil.roast, /99\.98%/);
+  assert.match(lossSpoil.roast, /111\.64 behind/);
+  assert.match(lossSpoil.roast, /4-9/);
+  assert.match(lossSpoil.roast, /favor/);
+  assert.match(lossSpoil.roast, /Maye i give you a blowj0b/);
+  assert.equal(row(lossSpoil, CHEWY).standing, "in");
+  assert.equal(row(lossSpoil, CHEWY).record, "7-7");
+  assert.equal(row(lossSpoil, CHEWY).seedLabel, "4th seed");
+  assert.equal(row(lossSpoil, EASY).standing, "out");
+  assert.equal(row(lossSpoil, MAYE).standing, "out");
+  assert.equal(row(lossSpoil, MAYE).record, "5-9");
+
+  assert.match(lossRival.roast, /is out/);
+  assert.match(lossRival.roast, /8-6 and in/);
+  assert.equal(row(lossRival, CHEWY).standing, "out");
+  assert.equal(row(lossRival, CHEWY).record, "7-7");
+  assert.equal(row(lossRival, EASY).standing, "in");
+  assert.equal(row(lossRival, EASY).record, "8-6");
+  assert.match(row(lossRival, EASY).seedLabel ?? "", /3rd or 4th seed/);
+  assert.equal(row(lossRival, MAYE).standing, "out");
+  assert.match(row(lossRival, CHEWY).detail, /at least 4 teams finish with more wins/i);
+
+  const description = scenarioDescription(board);
+  assert.match(description, /Week 14/);
+  assert.match(description, /points for/i);
+  assert.match(description, /Those two games decide who is in/);
+  assert.doesNotMatch(description, /Pick each winner/);
+  const texts = [description, sheet.seeding, ...sheet.cells.flatMap((cell) => [cell.title, cell.roast, ...cell.rows.flatMap((item) => [item.detail, item.name])])];
+  for (const text of texts) {
     assert.equal(hasOtherRawName(text), false, text);
+    assert.doesNotMatch(text, /Gerrit/);
   }
-  assert.match(scenarioDescription(board), /Week 14/);
-  assert.match(scenarioDescription(board), /points for/i);
-  assert.ok(order[0].id === BIBI);
-  const roots = rootForList(board, season, briefs);
-  assert.ok(roots.some((row) => row.teamId === CHEWY && row.winnerId === MAYE && row.loserId === EASY));
-  assert.ok(roots.some((row) => row.teamId === EASY && row.winnerId === SANDUSKY));
+  assert.ok(standingsOrder(board)[0].id === BIBI);
 
-  const sanduskyWins = board.games.map((game) => (game.homeId === CHEWY || game.awayId === CHEWY ? SANDUSKY : null));
-  const lockedField = simulateField(board, { model: "season", n: 400, seed: 5, forced: sanduskyWins });
-  const lockedLeader = scenarioRoast(board, CHEWY, {
-    brief: briefs.find((row) => row.id === CHEWY)!,
-    field: lockedField,
-    featured: story,
-    pfRank: 1,
-    picks: sanduskyWins,
+  const knocked = simulateField(board, {
+    model: "season",
+    n: 200,
+    seed: 2,
+    forced: board.games.map((game) => {
+      if (game.homeId === CHEWY || game.awayId === CHEWY) return SANDUSKY;
+      if (game.homeId === EASY || game.awayId === EASY) return EASY;
+      return null;
+    }),
   });
-  assert.match(lockedLeader, /7-7 and 1730\.30 points/);
-  assert.match(lockedLeader, /The loss to Sandusky's Soldiers leaves one path/);
-  assert.match(lockedLeader, /favor/);
-  assert.doesNotMatch(lockedLeader, /A loss/);
-  const lockedRival = scenarioRoast(board, EASY, {
-    brief: briefs.find((row) => row.id === EASY)!,
-    field: lockedField,
-    featured: story,
-    pfRank: 4,
-    picks: sanduskyWins,
-  });
-  assert.match(lockedRival, /A win over Maye i give you a blowj0b is the season\./);
-  assert.doesNotMatch(lockedRival, /if Sandusky/);
-
-  const savedPicks = board.games.map((game) => {
-    if (game.homeId === CHEWY || game.awayId === CHEWY) return SANDUSKY;
-    if (game.homeId === EASY || game.awayId === EASY) return MAYE;
-    return null;
-  });
-  const savedField = simulateField(board, { model: "season", n: 200, seed: 6, forced: savedPicks });
-  const savedLeader = scenarioRoast(board, CHEWY, {
-    brief: briefs.find((row) => row.id === CHEWY)!,
-    field: savedField,
-    featured: story,
-    pfRank: 1,
-    picks: savedPicks,
-  });
-  assert.match(savedLeader, /already beat Easy Peasy Lemon Squeezy/);
-  assert.match(savedLeader, /That path is in/);
-  assert.match(savedLeader, /favor/);
-  assert.doesNotMatch(savedLeader, /leaves one path/);
-
-  const buriedPicks = board.games.map((game) => {
-    if (game.homeId === CHEWY || game.awayId === CHEWY) return SANDUSKY;
-    if (game.homeId === EASY || game.awayId === EASY) return EASY;
-    return null;
-  });
-  const buriedLeader = scenarioRoast(board, CHEWY, {
-    brief: briefs.find((row) => row.id === CHEWY)!,
-    field: savedField,
-    featured: story,
-    pfRank: 1,
-    picks: buriedPicks,
-  });
-  assert.match(buriedLeader, /Out/);
-  assert.match(buriedLeader, /at least 4 teams finish with more wins/);
-
-  const encoded = encodePicks([SANDUSKY, null, MAYE, null, null]);
-  assert.equal(encoded, "10.-.7.-.-");
-  assert.deepEqual(decodePicks(board, encoded), [SANDUSKY, null, MAYE, null, null]);
-  assert.equal(decodePicks(board, "1.2.3"), null);
-  assert.equal(encodePicks([null, null, null, null, null]), null);
+  assert.equal(knocked.teams.find((item) => item.id === CHEWY)?.playoffOdds, 0);
 });
