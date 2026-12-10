@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { LEAGUE } from "@/lib/league";
 import { BottomNavLink, TopNavLink } from "./NavLink";
 
 /** Crisp inline strokes so the icon library stays off the client bundle. */
@@ -96,6 +97,18 @@ function SwapIcon({ className }: { className?: string }) {
   );
 }
 
+function BranchIcon({ className }: { className?: string }) {
+  return (
+    <NavIcon className={className}>
+      <circle cx="6" cy="5" r="2" />
+      <circle cx="6" cy="19" r="2" />
+      <circle cx="18" cy="12" r="2" />
+      <path d="M6 7v10" />
+      <path d="M8 12h8" />
+    </NavIcon>
+  );
+}
+
 function TrophyIcon({ className }: { className?: string }) {
   return (
     <NavIcon className={className}>
@@ -110,10 +123,11 @@ function TrophyIcon({ className }: { className?: string }) {
 }
 
 /** `also`: extra paths that light up the item; `phoneAlso` only applies in the bottom bar. */
-const NAV: { href: string; label: string; icon: typeof UsersIcon; phone: boolean; also?: string[]; phoneAlso?: string[] }[] = [
+const NAV: { href: string; label: string; short?: string; icon: typeof UsersIcon; phone: boolean; also?: string[]; phoneAlso?: string[] }[] = [
   { href: "/matchups", label: "Scores", icon: SwordsIcon, phone: true },
   { href: "/teams", label: "Teams", icon: UsersIcon, phone: true, phoneAlso: ["/standings", "/moves", "/playoffs"] },
   { href: "/standings", label: "Standings", icon: ListIcon, phone: false },
+  { href: "/scenarios", label: "Scenarios", short: `Wk ${LEAGUE.week}`, icon: BranchIcon, phone: true },
   { href: "/moves", label: "Waivers", icon: WireIcon, phone: false },
   { href: "/insights", label: "Insights", icon: ChartIcon, phone: true },
   { href: "/luck", label: "Luck", icon: DiceIcon, phone: true },
@@ -179,13 +193,16 @@ export function BottomNav() {
       aria-label="Primary"
       className="app-chrome fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_rgba(12,25,44,0.06)] md:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+      <ul
+        className="mx-auto grid max-w-lg pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
+        style={{ gridTemplateColumns: `repeat(${NAV.filter((item) => item.phone).length}, minmax(0, 1fr))` }}
+      >
         {NAV.filter((item) => item.phone).map((item) => (
-          <li key={item.href}>
+          <li key={item.href} className="min-w-0">
             <BottomNavLink
               href={item.href}
               also={[...(item.also ?? []), ...(item.phoneAlso ?? [])]}
-              label={item.label}
+              label={item.short ?? item.label}
               icon={<item.icon className="size-5" aria-hidden />}
             />
           </li>

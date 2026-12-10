@@ -66,6 +66,9 @@ export default function StandingsPage() {
           Default order is wins, then points for. {LEAGUE.provisionalLabel ? `${LEAGUE.provisionalLabel}.` : `Week ${LEAGUE.week} is final.`}
         </span>
         <div className="flex flex-wrap items-center gap-4">
+          <Link href="/scenarios" className="font-semibold text-turf hover:underline">
+            Week {LEAGUE.week} scenarios →
+          </Link>
           <Link href="/playoffs" className="font-semibold text-turf hover:underline">
             Playoff simulator →
           </Link>
