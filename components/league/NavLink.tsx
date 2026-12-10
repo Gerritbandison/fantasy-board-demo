@@ -40,14 +40,14 @@ export function BottomNavLink({ href, also = [], label, icon }: { href: string; 
       href={href}
       aria-current={on ? "page" : undefined}
       className={cx(
-        "relative flex h-15 flex-col items-center justify-center gap-0.5 text-[11px] font-bold tracking-wide transition-colors",
+        "relative flex h-15 w-full min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-bold tracking-wide transition-colors",
         on ? "text-turf-dark [&_svg]:stroke-[2.25]" : "text-slate-600 hover:text-navy active:text-navy",
       )}
     >
       <span className={cx("flex h-7 w-12 items-center justify-center rounded-full transition-colors", on ? "bg-turf-light text-turf-dark" : "text-slate-600")}>
         {icon}
       </span>
-      <span>{label}</span>
+      <span className="max-w-full truncate px-0.5">{label}</span>
     </Link>
   );
 }

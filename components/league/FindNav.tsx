@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { LEAGUE } from "@/lib/league";
 import { cn } from "@/lib/utils";
 
 /** Links that are not already a primary phone tab. `phoneOnly` items live in the desktop bar, so the strip hides them from `md` up. */
 const LINKS: { href: string; label: string; phoneOnly?: boolean }[] = [
   { href: "/standings", label: "Standings", phoneOnly: true },
   { href: "/playoffs", label: "Playoff simulator" },
+  { href: "/scenarios", label: `Week ${LEAGUE.week} scenarios` },
   { href: "/moves", label: "Waivers", phoneOnly: true },
   { href: "/insights#power", label: "Power rankings" },
   { href: "/luck", label: "Luck report" },

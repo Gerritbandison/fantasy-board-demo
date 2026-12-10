@@ -32,7 +32,11 @@ export default function PlayoffsPage() {
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Projected standings show the 8,000-run ESPN baseline. Pick any franchise in the simulator below to test weekly scoring shifts, win-out paths, and locked matchups.
+          Projected standings show the 8,000-run ESPN baseline. Pick any franchise in the simulator below to test weekly scoring shifts, win-out paths, and locked matchups. For the last week, game by game, open the{" "}
+          <Link href="/scenarios" className="font-semibold text-turf hover:underline">
+            Week {LEAGUE.week} scenarios
+          </Link>
+          .
           {oddsDelta != null && ` Badges show odds movement since Week ${diff.week}.`}
         </p>
         {LEAGUE.provisionalLabel && (
