@@ -5,6 +5,7 @@ import { PLAYOFF_MODEL } from "./playoff-data.ts";
 import {
   featuredFacts,
   pfPassProbability,
+  plainScenarios,
   scenarioDescription,
   scenarioSheet,
   simulateField,
@@ -234,8 +235,9 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
 
   const description = scenarioDescription(board);
   assert.match(description, /Week 14/);
-  assert.match(description, /points for/i);
-  assert.match(description, /Those two games decide who is in/);
+  assert.match(description, /scored more points/);
+  assert.match(description, /Who is already in, who is sweating, and who is done/);
+  assert.doesNotMatch(description, /Those two games decide who is in/);
   assert.doesNotMatch(description, /Pick each winner/);
   const texts = [description, sheet.seeding, ...sheet.cells.flatMap((cell) => [cell.title, cell.roast, ...cell.rows.flatMap((item) => [item.detail, item.name])])];
   for (const text of texts) {
@@ -255,4 +257,75 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
     }),
   });
   assert.equal(knocked.teams.find((item) => item.id === CHEWY)?.playoffOdds, 0);
+});
+
+test("every team gets a plain card, ordered by how close the week still is", () => {
+  const board = setup();
+  const plain = plainScenarios(board, { n: 8000, seed: 7 });
+  assert.deepEqual(
+    plain.cards.map((card) => card.id),
+    [EASY, CHEWY, DIMES, JAHMYR, BIBI],
+  );
+  assert.deepEqual(plain.inNames, ["Bibi's Boys", "Jahmyr I Go Again"]);
+  assert.deepEqual(plain.sweatingNames, ["Easy Peasy Lemon Squeezy", "Chewy's Warriors", "Dimes McSorley"]);
+  assert.deepEqual(plain.doneNames, ["Sandusky's Soldiers", "All Heart", "Kabul FC", "Smert Fellas", "Maye i give you a blowj0b"]);
+
+  const card = (id: number) => [...plain.cards, ...plain.done].find((item) => item.id === id)!;
+  const bibi = card(BIBI);
+  assert.equal(bibi.headline, "Already in");
+  assert.equal(bibi.chanceLabel, "100%");
+  assert.match(bibi.checklist.join(" "), /cannot knock them out/);
+  assert.match(bibi.checklist.join(" "), /Jahmyr I Go Again/);
+
+  const jahmyr = card(JAHMYR);
+  assert.equal(jahmyr.headline, "All but in");
+  assert.equal(jahmyr.chanceLabel, "99%");
+  assert.match(jahmyr.checklist.join(" "), /Beat Kabul FC/);
+  assert.match(jahmyr.roast, /second-most points/);
+
+  const dimes = card(DIMES);
+  assert.equal(dimes.headline, "In if they win");
+  assert.equal(dimes.chanceLabel, "80%");
+  assert.match(dimes.checklist.join(" "), /Beat All Heart\. That locks up a playoff spot/);
+  assert.match(dimes.checklist.join(" "), /Chewy's Warriors or Easy Peasy Lemon Squeezy to lose/);
+
+  const chewy = card(CHEWY);
+  assert.equal(chewy.headline, "In if they win");
+  assert.equal(chewy.chanceLabel, "79%");
+  assert.equal(chewy.record, "7-6");
+  assert.match(chewy.checklist.join(" "), /Beat Sandusky's Soldiers\. That locks up a playoff spot/);
+  assert.match(chewy.checklist.join(" "), /Maye i give you a blowj0b to beat Easy Peasy Lemon Squeezy/);
+  assert.match(chewy.checklist.join(" "), /win the points tiebreaker/);
+  assert.match(chewy.checklist.join(" "), /they're out/);
+  assert.match(chewy.roast, /4-9/);
+  assert.match(chewy.roast, /favor/);
+  assert.match(chewy.roast, /Maye i give you a blowj0b/);
+
+  const easy = card(EASY);
+  assert.equal(easy.headline, "Needs a win and some help");
+  assert.equal(easy.chanceLabel, "42%");
+  assert.match(easy.checklist.join(" "), /Beat Maye i give you a blowj0b\. A loss ends it/);
+  assert.match(easy.checklist.join(" "), /Chewy's Warriors or Dimes McSorley to lose/);
+  assert.match(easy.checklist.join(" "), /One of those is enough/);
+  assert.match(easy.checklist.join(" "), /almost certainly out/);
+
+  for (const id of [SANDUSKY, ALL_HEART, KABUL, SMERT, MAYE]) {
+    const row = card(id);
+    assert.equal(row.group, "done");
+    assert.equal(row.chanceLabel, "0%");
+    assert.equal(row.headline, "Done");
+  }
+  assert.match(card(MAYE).roast, /knock Easy Peasy Lemon Squeezy off the board/);
+  assert.match(card(KABUL).roast, /fewest points/);
+
+  const texts = [
+    scenarioDescription(board),
+    ...plain.cards.flatMap((item) => [item.headline, item.roast, item.name, ...item.checklist]),
+    ...plain.done.flatMap((item) => [item.headline, item.roast, item.name, ...item.checklist]),
+  ];
+  for (const text of texts) {
+    assert.equal(hasOtherRawName(text), false, text);
+    assert.doesNotMatch(text, /Gerrit/);
+    assert.doesNotMatch(text, /\bPF\b|tiebreak sim|ESPN|seed 7|standard deviation/i);
+  }
 });

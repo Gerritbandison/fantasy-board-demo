@@ -393,13 +393,10 @@ export function withFeaturedOdds(facts: FeaturedFacts, season: FieldSim, espn: F
 
 export function scenarioDescription(setup: ScenarioSetup) {
   const facts = featuredFacts(setup);
-  const base = `Week ${setup.scenarioWeek} is the last week of the ${setup.season} Chicken League regular season. The top ${setup.playoffSpots} make the playoffs, ranked by wins then points for.`;
+  const spots = setup.playoffSpots === 4 ? "Four" : String(setup.playoffSpots);
+  const base = `Week ${setup.scenarioWeek} is the last week of the ${setup.season} Chicken League regular season. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot.`;
   if (!facts) return base;
-  const leader = teamOf(setup, facts.leaderId);
-  const opponent = teamOf(setup, facts.opponentId);
-  const spoiler = teamOf(setup, facts.spoilerId);
-  const rival = teamOf(setup, facts.rivalId);
-  return `${base} ${leader.name} leads the league in points at ${pointsOf(leader.pf)} and plays ${opponent.name}. ${rival.name} plays ${spoiler.name}. Those two games decide who is in.`;
+  return `${base} Who is already in, who is sweating, and who is done.`;
 }
 
 function shiftedRecord(team: ScenarioTeam, won: boolean) {
@@ -583,6 +580,215 @@ export function scenarioSheet(setup: ScenarioSetup, opts?: { n?: number; seed?: 
     opponentId: facts.opponentId,
     rivalId: facts.rivalId,
     spoilerId: facts.spoilerId,
+  };
+}
+
+export interface PlainCard {
+  id: number;
+  name: string;
+  record: string;
+  opponentName: string;
+  chance: number;
+  chanceLabel: string;
+  group: "in" | "sweating" | "done";
+  headline: string;
+  checklist: string[];
+  roast: string;
+}
+
+export interface PlainScenarios {
+  runs: number;
+  cards: PlainCard[];
+  done: PlainCard[];
+  inNames: string[];
+  sweatingNames: string[];
+  doneNames: string[];
+}
+
+function ownOdds(setup: ScenarioSetup, field: FieldSim, teamId: number) {
+  const game = field.games[gameIndexOf(setup, teamId)];
+  return {
+    win: game.oddsIfWinner(teamId, teamId),
+    loss: game.oddsIfWinner(teamId, opponentId(setup, teamId)),
+  };
+}
+
+/** Other teams whose loss makes every remaining week-14 result safe, once our result is fixed. */
+function lossesThatMakeSafe(setup: ScenarioSetup, teamId: number, weWon: boolean) {
+  const gameIndex = gameIndexOf(setup, teamId);
+  const ourWinner = weWon ? teamId : opponentId(setup, teamId);
+  const names: string[] = [];
+  setup.games.forEach((game, index) => {
+    if (index === gameIndex) return;
+    for (const loserId of [game.homeId, game.awayId]) {
+      const winnerId = loserId === game.homeId ? game.awayId : game.homeId;
+      const masks = winnerMasks(setup).filter((winners) => winners[gameIndex] === ourWinner && winners[index] === winnerId);
+      if (masks.length > 0 && masks.every((winners) => winsFate(setup, teamId, winners) === "safe")) names.push(teamOf(setup, loserId).name);
+    }
+  });
+  return [...new Set(names)];
+}
+
+function oddsWhen(setup: ScenarioSetup, teamId: number, winners: number[], losers: number[]) {
+  const wanted = new Map<number, number>();
+  for (const loserId of losers) wanted.set(loserId, opponentId(setup, loserId));
+  for (const winnerId of winners) wanted.set(winnerId, winnerId);
+  wanted.set(teamId, teamId);
+  const forced = setup.games.map((game) => {
+    const winner = wanted.get(game.homeId) ?? wanted.get(game.awayId);
+    return winner ?? null;
+  });
+  const field = simulateField(setup, { model: "season", n: 4000, seed: 7, forced });
+  return field.teams[setup.teams.findIndex((row) => row.id === teamId)]?.playoffOdds ?? 0;
+}
+
+/** Losses that lock a spot on points once this team has won, beyond the wins-only locks. */
+function pointLocks(setup: ScenarioSetup, teamId: number, already: Set<string>) {
+  const floor = teamOf(setup, teamId).wins;
+  const names: string[] = [];
+  for (const other of setup.teams) {
+    if (other.id === teamId || other.id === opponentId(setup, teamId) || already.has(other.name)) continue;
+    if (other.wins < floor) continue;
+    if (oddsWhen(setup, teamId, [], [other.id]) >= 0.97) names.push(other.name);
+  }
+  return names;
+}
+
+function oddsIfTheseWin(setup: ScenarioSetup, teamId: number, names: string[]) {
+  const winners = names.map((name) => setup.teams.find((row) => row.name === name)?.id).filter((id): id is number => id != null);
+  return oddsWhen(setup, teamId, winners, []);
+}
+
+/** Winners who keep a loss from being a clean elimination. */
+function lossRescuers(setup: ScenarioSetup, teamId: number) {
+  const gameIndex = gameIndexOf(setup, teamId);
+  const ourLoss = opponentId(setup, teamId);
+  const found: { winner: string; loser: string }[] = [];
+  setup.games.forEach((game, index) => {
+    if (index === gameIndex) return;
+    for (const winnerId of [game.homeId, game.awayId]) {
+      const loserId = winnerId === game.homeId ? game.awayId : game.homeId;
+      const masks = winnerMasks(setup).filter((winners) => winners[gameIndex] === ourLoss && winners[index] === winnerId);
+      const alive = masks.length > 0 && masks.every((winners) => winsFate(setup, teamId, winners) !== "out");
+      const other = winnerMasks(setup).filter((winners) => winners[gameIndex] === ourLoss && winners[index] === loserId);
+      const otherDies = other.some((winners) => winsFate(setup, teamId, winners) === "out");
+      if (alive && otherDies) found.push({ winner: teamOf(setup, winnerId).name, loser: teamOf(setup, loserId).name });
+    }
+  });
+  return found;
+}
+
+function plainRoast(setup: ScenarioSetup, team: ScenarioTeam, group: PlainCard["group"], headline: string) {
+  const facts = featuredFacts(setup);
+  const record = recordOf(team);
+  const place = pfRank(setup, team.id);
+  if (facts && team.id === facts.leaderId) {
+    const spoiler = teamOf(setup, facts.spoilerId);
+    return `${record}, and the most points in the league. They can still need a favor from ${spoiler.name}, who are ${recordOf(spoiler)}.`;
+  }
+  if (facts && team.id === facts.rivalId) return `${record}. The whole season is this week, and a win still might not be enough.`;
+  if (facts && team.id === facts.spoilerId) {
+    const rival = teamOf(setup, facts.rivalId);
+    return `${team.name} is ${record}. Out. The only thing left is whether they knock ${rival.name} off the board.`;
+  }
+  if (group === "done" && team.wins + 1 < 7) return `${record}. That season ended a while ago.`;
+  if (group === "done" && place === setup.teams.length) return `${record}, fewest points in the league. This week cannot dig them out.`;
+  if (group === "done") return `${record}. Beating ${teamOf(setup, opponentId(setup, team.id)).name} still does not get them in.`;
+  if (headline === "Already in" && team.wins === Math.max(...setup.teams.map((row) => row.wins))) {
+    return `${record}. Already in. The only thing left to lose is the top spot.`;
+  }
+  if (headline === "All but in") return `${record}, with the second-most points in the league. A loss is not the disaster it looks like.`;
+  return `${record}. The points are thin for a team this high. Win and the sweating stops.`;
+}
+
+function plainChecklist(setup: ScenarioSetup, team: ScenarioTeam, headline: string, opponentName: string) {
+  if (headline === "Done") return ["Nothing this week changes it."];
+  if (headline === "Already in") {
+    const richer = setup.teams
+      .filter((row) => row.id !== team.id && row.pf > team.pf && row.wins + 1 >= team.wins)
+      .sort((a, b) => b.pf - a.pf)[0];
+    return richer
+      ? [`The game against ${opponentName} cannot knock them out.`, `A loss, plus a ${richer.name} win, can hand ${richer.name} the top spot. They have scored more points.`]
+      : [`The game against ${opponentName} cannot knock them out.`];
+  }
+  const lines = [`Beat ${opponentName}. That locks up a playoff spot.`];
+  if (headline === "All but in") {
+    lines.push("A loss still leaves them in almost every time. Only one team has scored more points.");
+    return lines;
+  }
+  if (headline === "Needs a win and some help") {
+    lines[0] = `Beat ${opponentName}. A loss ends it.`;
+    const winsSafe = lossesThatMakeSafe(setup, team.id, true);
+    const saves = [...winsSafe, ...pointLocks(setup, team.id, new Set(winsSafe))];
+    if (saves.length >= 2) {
+      lines.push(`They also need ${saves[0]} or ${saves[1]} to lose. One of those is enough.`);
+      const both = oddsIfTheseWin(setup, team.id, saves.slice(0, 2));
+      if (both < 0.15) lines.push("If both of those teams win, they're almost certainly out.");
+    } else if (saves.length === 1) lines.push(`They also need ${saves[0]} to lose. That locks it.`);
+    return lines;
+  }
+  const rescuers = lossRescuers(setup, team.id);
+  if (rescuers.length) {
+    const rescue = rescuers[0];
+    const points = pfRank(setup, team.id) === 1 ? " Then they'd win the points tiebreaker." : "";
+    lines.push(`If they lose, they need ${rescue.winner} to beat ${rescue.loser}.${points}`);
+    lines.push(`If they lose and ${rescue.loser} wins, they're out.`);
+    return lines;
+  }
+  const saves = lossesThatMakeSafe(setup, team.id, false);
+  if (saves.length >= 2) lines.push(`If they lose, they need ${saves[0]} or ${saves[1]} to lose. If both of those teams win, the teams with more points take the spots.`);
+  else if (saves.length === 1) lines.push(`If they lose, they need ${saves[0]} to lose. Otherwise the teams with more points take the spots.`);
+  else lines.push("A loss leaves them fighting teams that have scored more points.");
+  return lines;
+}
+
+/** One plain card per team, ordered so the uncertain teams come first. */
+export function plainScenarios(setup: ScenarioSetup, opts?: { n?: number; seed?: number }): PlainScenarios {
+  const n = opts?.n ?? 8000;
+  const seed = opts?.seed ?? 7;
+  const field = simulateField(setup, { model: "season", n, seed });
+  const cards = setup.teams.map((team) => {
+    const odds = ownOdds(setup, field, team.id);
+    const row = field.teams[setup.teams.findIndex((item) => item.id === team.id)];
+    const chance = row?.playoffOdds ?? 0;
+    const group: PlainCard["group"] = chance < 0.02 ? "done" : chance >= 0.97 || odds.loss >= 0.995 ? "in" : "sweating";
+    const headline =
+      group === "done"
+        ? "Done"
+        : odds.loss >= 0.995
+          ? "Already in"
+          : group === "in"
+            ? "All but in"
+            : odds.win >= 0.995
+              ? "In if they win"
+              : "Needs a win and some help";
+    const opponentName = teamOf(setup, opponentId(setup, team.id)).name;
+    return {
+      id: team.id,
+      name: team.name,
+      record: recordOf(team),
+      opponentName,
+      chance,
+      chanceLabel: formatPct(chance),
+      group,
+      headline,
+      checklist: plainChecklist(setup, team, headline, opponentName),
+      roast: plainRoast(setup, team, group, headline),
+    };
+  });
+  const drama = (card: PlainCard) => Math.min(card.chance, 1 - card.chance);
+  const alive = cards.filter((card) => card.group !== "done").sort((a, b) => drama(b) - drama(a) || a.chance - b.chance || a.id - b.id);
+  const done = cards.filter((card) => card.group === "done").sort((a, b) => teamOf(setup, b.id).wins - teamOf(setup, a.id).wins || teamOf(setup, b.id).pf - teamOf(setup, a.id).pf);
+  return {
+    runs: n,
+    cards: alive,
+    done,
+    inNames: alive
+      .filter((card) => card.group === "in")
+      .sort((a, b) => b.chance - a.chance || a.id - b.id)
+      .map((card) => card.name),
+    sweatingNames: alive.filter((card) => card.group === "sweating").map((card) => card.name),
+    doneNames: done.map((card) => card.name),
   };
 }
 
