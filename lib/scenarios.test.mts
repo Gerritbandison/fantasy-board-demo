@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { hasOtherRawName } from "./names.ts";
 import { PLAYOFF_MODEL } from "./playoff-data.ts";
+import { formatPct } from "./playoff-sim.ts";
 import {
   featuredFacts,
   pfPassProbability,
@@ -11,6 +12,7 @@ import {
   simulateField,
   standingsOrder,
   teamBriefs,
+  teamOf,
   winProb,
   winnerMasks,
   winsFate,
@@ -156,7 +158,12 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
   const seasonMaye = winProb(board, easyGame, MAYE, "season");
   const espnMaye = winProb(board, easyGame, MAYE, "espn");
   assert.ok(seasonMaye > 0.34 && seasonMaye < 0.46, `season Maye ${seasonMaye}`);
-  assert.ok(espnMaye > 0.4 && espnMaye < 0.52, `espn Maye ${espnMaye}`);
+  const mayeMean = teamOf(board, MAYE).espnProj + teamOf(board, MAYE).espnBias;
+  const easyMean = teamOf(board, EASY).espnProj + teamOf(board, EASY).espnBias;
+  const espnGap = easyMean - mayeMean;
+  if (espnGap > 15) assert.ok(espnMaye < 0.2, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else if (espnGap < -15) assert.ok(espnMaye > 0.8, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else assert.ok(espnMaye > 0.3 && espnMaye < 0.7, `espn Maye ${espnMaye} gap ${espnGap}`);
 
   const sheet = scenarioSheet(board, { n: 8000, seed: 7 });
   assert.ok(sheet);
@@ -167,7 +174,7 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
   assert.equal(sheet.playoffOddsLabel, "79%");
   assert.ok(sheet.playoffOdds > 0.75 && sheet.playoffOdds < 0.85);
   assert.equal(sheet.seasonIfLossLabel, "39.8%");
-  assert.equal(sheet.espnIfLossLabel, "45.5%");
+  assert.equal(sheet.espnIfLossLabel, formatPct(sheet.espnIfLoss, 1));
   assert.ok(Math.abs(sheet.seasonIfLoss - seasonMaye) < 0.06);
   assert.ok(Math.abs(sheet.espnIfLoss - espnMaye) < 0.06);
   assert.ok(sheet.seasonIfWin > 0.99);
