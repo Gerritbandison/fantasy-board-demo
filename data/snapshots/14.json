@@ -1,6 +1,6 @@
 {
   "week": 14,
-  "asOf": "2026-12-09T10:04:44-05:00",
+  "asOf": "2026-12-10T23:51:17-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -11,25 +11,25 @@
     {
       "teamId": 2,
       "projectedRank": 2,
-      "playoffOdds": 0.979,
+      "playoffOdds": 0.9844,
       "powerRank": 4
     },
     {
       "teamId": 8,
       "projectedRank": 3,
-      "playoffOdds": 0.9276,
+      "playoffOdds": 0.7646,
       "powerRank": 10
     },
     {
       "teamId": 3,
       "projectedRank": 4,
-      "playoffOdds": 0.8079,
+      "playoffOdds": 0.7604,
       "powerRank": 1
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.2855,
+      "playoffOdds": 0.4906,
       "powerRank": 2
     },
     {
@@ -457,6 +457,17 @@
   ],
   "adds": [
     {
+      "teamId": 4,
+      "date": "2026-12-10",
+      "type": "add",
+      "added": [
+        "Geno Smith (QB, NYJ)"
+      ],
+      "dropped": [
+        "Samaje Perine (RB, CIN)"
+      ]
+    },
+    {
       "teamId": 1,
       "date": "2026-12-09",
       "type": "waiver",
@@ -465,6 +476,17 @@
       ],
       "dropped": [
         "Devin Singletary (RB, NYG)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-09",
+      "type": "add",
+      "added": [
+        "Raiders D/ST (D/ST, LV)"
+      ],
+      "dropped": [
+        "Baker Mayfield (QB, TB)"
       ]
     },
     {
@@ -484,6 +506,15 @@
       "type": "waiver",
       "added": [
         "Justice Hill (RB, BAL)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-09",
+      "type": "add",
+      "added": [
+        "Jason Sanders (K, NYJ)"
       ],
       "dropped": []
     },
