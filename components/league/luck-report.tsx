@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { Card, PageHeader, Pill, RankBadge, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { team, teamPath } from "@/lib/league";
+import { formatInjuryPoints, type TaggedScore } from "@/lib/injury-luck";
 import { formatSigned, formatWl, type MatchupHighlight, type ScheduleResult } from "@/lib/luck";
 import { type SeasonLuckReport, type SeasonLuckTeam } from "@/lib/luck-report";
 import { assetLabel, COMPLETED, CURRENT, POINTS_THROUGH, possessive, TRADE_SEASON, type Trade } from "@/lib/trades";
 import { cn } from "@/lib/utils";
 
 const JUMPS = [
-  { href: "#leaderboard", label: "Leaderboard" },
+  { href: "#combined", label: "Combined" },
+  { href: "#leaderboard", label: "Results" },
   { href: "#schedule", label: "Schedule" },
+  { href: "#injuries", label: "Injuries" },
   { href: "#matchups", label: "Matchups" },
   { href: "#trades", label: "Trades" },
   { href: "#draft", label: "Draft" },
@@ -18,6 +21,7 @@ export function LuckReport({ report }: { report: SeasonLuckReport }) {
   const luckiest = report.teams[0];
   const unluckiest = report.teams.at(-1);
   const maxLuck = Math.max(...report.teams.map((row) => Math.abs(row.luck)), 0.01);
+  const maxCombined = Math.max(...report.combined.map((row) => Math.abs(row.combined)), 0.01);
   const bySchedule = [...report.teams].sort((a, b) => b.schedule.delta - a.schedule.delta || a.teamId - b.teamId);
   const swaps = COMPLETED.filter((trade) => trade.season === TRADE_SEASON && trade.playersMoved === 0);
 
@@ -25,8 +29,11 @@ export function LuckReport({ report }: { report: SeasonLuckReport }) {
     <>
       <PageHeader eyebrow={`${report.season} season · through week ${report.throughWeek}`} title="Luck report">
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Actual wins minus expected wins through week {report.throughWeek}. Expected wins are the weekly score rank against every other team: a top score counts as a full win, a bottom score counts as none, and a tie in that list counts half. All-play is the same list kept as a record.
+          Result luck is actual wins minus expected wins through week {report.throughWeek}. Expected wins are the weekly score rank against the other nine teams, with half a win for a tied score.
           {report.inProgress ? ` Week ${report.currentWeek} is in progress and is left out.` : ""}
+        </p>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+          Schedule luck is those wins minus the average wins the same scores would have on the other schedules. Injury luck, for weeks {report.injuryWeeks.join(", ")} only, is the season average of each rostered player tagged IR, Out, or Doubtful who scored 0. Combined luck adds the z-score of schedule luck to the z-score of injury luck, and fewer injury points is the lucky direction. The sum ranks the two factors. It is not a count of extra wins.
         </p>
         <nav aria-label="Luck report sections" className="mt-4 flex flex-wrap items-center gap-1.5">
           {JUMPS.map((item) => (
@@ -43,12 +50,53 @@ export function LuckReport({ report }: { report: SeasonLuckReport }) {
 
       {luckiest && unluckiest && (
         <section className="overflow-hidden rounded-2xl bg-navy text-white shadow-[0_6px_20px_rgba(12,25,44,0.16)] ring-1 ring-navy-3 yard-lines">
+          <p className="px-5 pt-4 text-[11px] font-bold tracking-[0.14em] text-white/60 uppercase sm:px-6">Result luck · wins minus expected</p>
           <div className="grid lg:grid-cols-2">
             <Extreme row={luckiest} label="Luckiest" tone="hot" />
             <Extreme row={unluckiest} label="Unluckiest" tone="cold" />
           </div>
         </section>
       )}
+
+      <SectionHeading id="combined" title="Combined luck" action="Schedule plus injury" />
+      <Card>
+        <ol className="divide-y divide-line">
+          {report.combined.map((row) => {
+            const teamRow = report.teams.find((entry) => entry.teamId === row.teamId);
+            if (!teamRow) return null;
+            return (
+              <li key={row.teamId} className="py-3.5 first:pt-0 last:pb-0">
+                <div className="flex items-start gap-3">
+                  <RankBadge rank={row.rank} highlight={row.rank === 1 ? "gold" : "plain"} className="mt-0.5" />
+                  <TeamAvatar teamId={row.teamId} size="sm" className="mt-0.5" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <Link href={teamPath(row.teamId)} className="min-w-0 truncate text-sm font-semibold text-navy hover:underline sm:text-[15px]">
+                        {teamRow.name}
+                      </Link>
+                      <span
+                        className={cn(
+                          "shrink-0 font-display text-xl leading-none font-extrabold tabular-nums",
+                          row.combined > 0 ? "text-gold-ink" : row.combined < 0 ? "text-sky-700" : "text-slate-500",
+                        )}
+                      >
+                        {formatSigned(row.combined)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                      Schedule {formatSigned(row.scheduleDelta)} wins · Injury {formatInjuryPoints(row.injuryPoints)} pts
+                    </p>
+                    <LuckBar value={row.combined} max={maxCombined} label={`${teamRow.name} combined luck ${formatSigned(row.combined)}`} />
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-slate-600">
+          Each number is a z-score against the ten teams. Gold is luckier than the league on the two factors together. Blue is unluckier. Injury points are the valued zeros only.
+        </p>
+      </Card>
 
       <SectionHeading id="leaderboard" title="Luck leaderboard" action="Wins minus expected" />
       <Card>
@@ -118,6 +166,51 @@ export function LuckReport({ report }: { report: SeasonLuckReport }) {
         </p>
       </Card>
 
+      <SectionHeading id="injuries" title="Injury luck" action="Fewest points lost" />
+      <Card bodyClassName="px-0 py-0 sm:px-0 sm:py-0">
+        <ol className="divide-y divide-line">
+          {[...report.teams].sort((a, b) => a.injury.rank - b.injury.rank).map((row) => (
+            <li key={row.teamId} className="px-4 py-4 sm:px-5">
+              <div className="flex items-start gap-3">
+                <RankBadge rank={row.injury.rank} highlight={row.injury.rank === 1 ? "gold" : "plain"} className="mt-0.5" />
+                <TeamAvatar teamId={row.teamId} size="sm" className="mt-0.5" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <Link href={teamPath(row.teamId)} className="min-w-0 truncate text-sm font-semibold text-navy hover:underline">
+                      {row.name}
+                    </Link>
+                    <span className="shrink-0 font-display text-xl leading-none font-extrabold text-navy tabular-nums">{formatInjuryPoints(row.injury.pointsLost)}</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                    {row.injury.games} {row.injury.games === 1 ? "game" : "games"} · {row.injury.starts} {row.injury.starts === 1 ? "start" : "starts"}
+                    {row.injury.unvaluedGames > 0 ? ` · ${row.injury.unvaluedGames} not priced` : ""}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{injuryPlayers(row)}</p>
+                  {row.injuryLine && <p className="mt-1 text-sm leading-relaxed text-slate-600">{row.injuryLine}</p>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {report.playedWhileTagged.length > 0 && (
+          <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-slate-600 sm:px-5">
+            Scored while tagged, so not charged: {playedLine(report.playedWhileTagged)}. The snapshots do not say whether the injury happened in the game.
+          </p>
+        )}
+        <div className="border-t border-line px-4 py-3 text-xs leading-relaxed text-slate-600 sm:px-5">
+          <p>
+            A start is an IR, Out, or Doubtful player left in a starting slot. A game is the same tag on any roster spot, including the bench and IR. Bye weeks are skipped. Questionable and suspended players are not counted. The per-game rate is the week 13 roster average, or the current roster average when that player was not on the week 13 snapshot.
+          </p>
+          <ul className="mt-2 grid gap-1">
+            {report.injuryGaps.map((gap) => (
+              <li key={gap.weeks}>
+                <span className="font-semibold text-navy">{gap.weeks.includes("–") ? "Weeks" : "Week"} {gap.weeks}.</span> {gap.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
+
       <SectionHeading id="matchups" title="Matchup highlights" action={`Weeks 1–${report.throughWeek}`} />
       <div className="grid gap-6 lg:grid-cols-3">
         <HighlightCard title="Heists" action="Lowest winning score" games={report.highlights.heists} emphasize="winner" />
@@ -183,6 +276,7 @@ function Extreme({ row, label, tone }: { row: SeasonLuckTeam; label: string; ton
         <span className="rounded-md bg-white/10 px-2 py-1 tabular-nums">All-play {formatWl(row.allPlayWins, row.allPlayLosses, row.allPlayTies)}</span>
       </p>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">{row.roast}</p>
+      {row.injuryLine && <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">{row.injuryLine}</p>}
     </article>
   );
 }
@@ -210,6 +304,22 @@ function Mini({ label, value, sub }: { label: string; value: string; sub?: strin
       {sub && <dd className="text-[11px] text-slate-500">{sub}</dd>}
     </div>
   );
+}
+
+function injuryPlayers(row: SeasonLuckTeam) {
+  const priced = row.injury.players.filter((player) => player.points > 0).slice(0, 3);
+  const unvalued = row.injury.players.filter((player) => player.unvaluedGames > 0).map((player) => player.name);
+  const bits = priced.map(
+    (player) => `${player.name} ${formatInjuryPoints(player.points)} (${player.statuses.join("/")}, ${player.weeks.map((week) => `W${week}`).join(" ")})`,
+  );
+  if (unvalued.length) bits.push(`No rate: ${unvalued.join(", ")}`);
+  return bits.join(" · ") || "No tagged zero on the weeks with scores.";
+}
+
+function playedLine(rows: TaggedScore[]) {
+  return rows
+    .map((row) => `${team(row.teamId).name}, ${row.name}, week ${row.week}, ${row.score.toFixed(2)} while ${row.status}`)
+    .join(". ");
 }
 
 function scheduleLine(row: SeasonLuckTeam, weeks: number) {

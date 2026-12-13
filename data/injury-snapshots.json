@@ -1,0 +1,1596 @@
+{
+  "season": 2026,
+  "description": "Roster rows tagged IR, Out, or Doubtful on the last Monday pull of weeks 10, 11, and 13. Rates are season averages from the week 13 Monday roster. Weeks 1-7 were never snapshotted. Week 8 has tags and no player scores. Week 9 is Thursday only. Week 12 is Wednesday, before kickoff, with every score still 0. Week 14 is not included.",
+  "weeks": [
+    {
+      "week": 10,
+      "asOf": "2026-11-16T23:58:00-05:00",
+      "note": "Monday night, week still in progress. Games were done and ESPN had not posted a winner.",
+      "players": [
+        {
+          "teamId": 2,
+          "playerId": "4360078",
+          "name": "Alec Pierce",
+          "position": "WR",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 13,
+          "projection": 0
+        },
+        {
+          "teamId": 2,
+          "playerId": "4360438",
+          "name": "Brandon Aiyuk",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": null,
+          "projection": null
+        },
+        {
+          "teamId": 2,
+          "playerId": "4612826",
+          "name": "Ladd McConkey",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 7,
+          "projection": 0
+        },
+        {
+          "teamId": 2,
+          "playerId": "4432708",
+          "name": "Marvin Harrison Jr.",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4429160",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4567048",
+          "name": "Kenneth Walker III",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 5,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4608686",
+          "name": "Kyle Monangai",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 4,
+          "playerId": "4429205",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "slot": "IR",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 4,
+          "playerId": "4036133",
+          "name": "T.J. Hockenson",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4241478",
+          "name": "DeVonta Smith",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4429059",
+          "name": "Woody Marks",
+          "position": "RB",
+          "slot": "RB",
+          "status": "Doubtful",
+          "score": 7.5,
+          "byeWeek": 8,
+          "projection": 14.19
+        },
+        {
+          "teamId": 7,
+          "playerId": "4431452",
+          "name": "Drake Maye",
+          "position": "QB",
+          "slot": "QB",
+          "status": "Doubtful",
+          "score": 3.02,
+          "byeWeek": 11,
+          "projection": 21.97
+        },
+        {
+          "teamId": 7,
+          "playerId": "4047365",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "slot": "IR",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4426515",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4871023",
+          "name": "Carnell Tate",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 9,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "16800",
+          "name": "Davante Adams",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4361529",
+          "name": "Isiah Pacheco",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4360761",
+          "name": "Michael Wilson",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4689114",
+          "name": "Jaxson Dart",
+          "position": "QB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4870808",
+          "name": "Jeremiyah Love",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "16737",
+          "name": "Mike Evans",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "asOf": "2026-11-23T23:58:00-05:00",
+      "note": "Monday night, week still in progress. Games were done and ESPN had not posted a winner.",
+      "players": [
+        {
+          "teamId": 1,
+          "playerId": "4432665",
+          "name": "Brock Bowers",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 13,
+          "projection": 0
+        },
+        {
+          "teamId": 2,
+          "playerId": "4432708",
+          "name": "Marvin Harrison Jr.",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4429160",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4567048",
+          "name": "Kenneth Walker III",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 5,
+          "projection": 0
+        },
+        {
+          "teamId": 4,
+          "playerId": "4429205",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "slot": "IR",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 5,
+          "playerId": "4385690",
+          "name": "Dalton Kincaid",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 7,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4429059",
+          "name": "Woody Marks",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4047646",
+          "name": "A.J. Brown",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Doubtful",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4431452",
+          "name": "Drake Maye",
+          "position": "QB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4047365",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4426515",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "16800",
+          "name": "Davante Adams",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4361529",
+          "name": "Isiah Pacheco",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4360761",
+          "name": "Michael Wilson",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4689114",
+          "name": "Jaxson Dart",
+          "position": "QB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4870808",
+          "name": "Jeremiyah Love",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "asOf": "2026-12-07T23:55:00-05:00",
+      "note": "Monday night, week still in progress. Games were done and ESPN had not posted a winner.",
+      "players": [
+        {
+          "teamId": 1,
+          "playerId": "4432665",
+          "name": "Brock Bowers",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 13,
+          "projection": 0
+        },
+        {
+          "teamId": 2,
+          "playerId": "5081432",
+          "name": "Antonio Williams",
+          "position": "WR",
+          "slot": "IR",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": null,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "3121023",
+          "name": "Dallas Goedert",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4429160",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 5,
+          "playerId": "4432620",
+          "name": "Parker Washington",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 7,
+          "projection": 0
+        },
+        {
+          "teamId": 5,
+          "playerId": "4239993",
+          "name": "Tee Higgins",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4696981",
+          "name": "Cam Skattebo",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4431452",
+          "name": "Drake Maye",
+          "position": "QB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4685512",
+          "name": "Jadarian Price",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4426515",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 8,
+          "playerId": "3126486",
+          "name": "Deebo Samuel Sr.",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4723086",
+          "name": "Colston Loveland",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4361529",
+          "name": "Isiah Pacheco",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4882093",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 7,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4689114",
+          "name": "Jaxson Dart",
+          "position": "QB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4870808",
+          "name": "Jeremiyah Love",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        }
+      ]
+    }
+  ],
+  "rates": [
+    {
+      "playerId": "-16002",
+      "name": "Bills D/ST",
+      "seasonAverage": 6,
+      "seasonPoints": 72
+    },
+    {
+      "playerId": "-16007",
+      "name": "Broncos D/ST",
+      "seasonAverage": 7.17,
+      "seasonPoints": 86
+    },
+    {
+      "playerId": "-16008",
+      "name": "Lions D/ST",
+      "seasonAverage": 5.58,
+      "seasonPoints": 67
+    },
+    {
+      "playerId": "-16009",
+      "name": "Packers D/ST",
+      "seasonAverage": 6.92,
+      "seasonPoints": 83
+    },
+    {
+      "playerId": "-16012",
+      "name": "Chiefs D/ST",
+      "seasonAverage": 7.17,
+      "seasonPoints": 86
+    },
+    {
+      "playerId": "-16014",
+      "name": "Rams D/ST",
+      "seasonAverage": 6.67,
+      "seasonPoints": 80
+    },
+    {
+      "playerId": "-16016",
+      "name": "Vikings D/ST",
+      "seasonAverage": 10.75,
+      "seasonPoints": 129
+    },
+    {
+      "playerId": "-16021",
+      "name": "Eagles D/ST",
+      "seasonAverage": 3.58,
+      "seasonPoints": 43
+    },
+    {
+      "playerId": "-16023",
+      "name": "Steelers D/ST",
+      "seasonAverage": 8.92,
+      "seasonPoints": 107
+    },
+    {
+      "playerId": "-16025",
+      "name": "49ers D/ST",
+      "seasonAverage": 8.67,
+      "seasonPoints": 104
+    },
+    {
+      "playerId": "-16026",
+      "name": "Seahawks D/ST",
+      "seasonAverage": 8.75,
+      "seasonPoints": 105
+    },
+    {
+      "playerId": "-16027",
+      "name": "Buccaneers D/ST",
+      "seasonAverage": 8.25,
+      "seasonPoints": 99
+    },
+    {
+      "playerId": "-16028",
+      "name": "Commanders D/ST",
+      "seasonAverage": 5.75,
+      "seasonPoints": 69
+    },
+    {
+      "playerId": "-16034",
+      "name": "Texans D/ST",
+      "seasonAverage": 5.5,
+      "seasonPoints": 66
+    },
+    {
+      "playerId": "12483",
+      "name": "Matthew Stafford",
+      "seasonAverage": 14.71,
+      "seasonPoints": 176.46
+    },
+    {
+      "playerId": "15818",
+      "name": "Keenan Allen",
+      "seasonAverage": 10.43,
+      "seasonPoints": 125.2
+    },
+    {
+      "playerId": "15847",
+      "name": "Travis Kelce",
+      "seasonAverage": 12.27,
+      "seasonPoints": 147.2
+    },
+    {
+      "playerId": "16737",
+      "name": "Mike Evans",
+      "seasonAverage": 14.13,
+      "seasonPoints": 127.2
+    },
+    {
+      "playerId": "17372",
+      "name": "Chris Boswell",
+      "seasonAverage": 9.33,
+      "seasonPoints": 112
+    },
+    {
+      "playerId": "2577417",
+      "name": "Dak Prescott",
+      "seasonAverage": 20.86,
+      "seasonPoints": 271.12
+    },
+    {
+      "playerId": "2971573",
+      "name": "Ka'imi Fairbairn",
+      "seasonAverage": 10.42,
+      "seasonPoints": 125
+    },
+    {
+      "playerId": "2976212",
+      "name": "Stefon Diggs",
+      "seasonAverage": 12.61,
+      "seasonPoints": 138.7
+    },
+    {
+      "playerId": "3040151",
+      "name": "George Kittle",
+      "seasonAverage": 14.53,
+      "seasonPoints": 174.4
+    },
+    {
+      "playerId": "3042519",
+      "name": "Aaron Jones Sr.",
+      "seasonAverage": 11.46,
+      "seasonPoints": 137.5
+    },
+    {
+      "playerId": "3043078",
+      "name": "Derrick Henry",
+      "seasonAverage": 15.83,
+      "seasonPoints": 189.98
+    },
+    {
+      "playerId": "3046439",
+      "name": "Hunter Henry",
+      "seasonAverage": 8.7,
+      "seasonPoints": 104.4
+    },
+    {
+      "playerId": "3046779",
+      "name": "Jared Goff",
+      "seasonAverage": 18.27,
+      "seasonPoints": 219.28
+    },
+    {
+      "playerId": "3052587",
+      "name": "Baker Mayfield",
+      "seasonAverage": 11.58,
+      "seasonPoints": 104.24
+    },
+    {
+      "playerId": "3068267",
+      "name": "Austin Ekeler",
+      "seasonAverage": 5.31,
+      "seasonPoints": 47.8
+    },
+    {
+      "playerId": "3116164",
+      "name": "Mike Gesicki",
+      "seasonAverage": 8.26,
+      "seasonPoints": 99.1
+    },
+    {
+      "playerId": "3116365",
+      "name": "Mark Andrews",
+      "seasonAverage": 6.86,
+      "seasonPoints": 82.3
+    },
+    {
+      "playerId": "3116389",
+      "name": "Samaje Perine",
+      "seasonAverage": 7.05,
+      "seasonPoints": 84.6
+    },
+    {
+      "playerId": "3117251",
+      "name": "Christian McCaffrey",
+      "seasonAverage": 22.59,
+      "seasonPoints": 271.1
+    },
+    {
+      "playerId": "3121023",
+      "name": "Dallas Goedert",
+      "seasonAverage": 8.97,
+      "seasonPoints": 80.7
+    },
+    {
+      "playerId": "3126486",
+      "name": "Deebo Samuel Sr.",
+      "seasonAverage": 13.86,
+      "seasonPoints": 110.9
+    },
+    {
+      "playerId": "3128429",
+      "name": "Courtland Sutton",
+      "seasonAverage": 5.42,
+      "seasonPoints": 65
+    },
+    {
+      "playerId": "3139477",
+      "name": "Patrick Mahomes",
+      "seasonAverage": 18.56,
+      "seasonPoints": 222.72
+    },
+    {
+      "playerId": "3150744",
+      "name": "Chase McLaughlin",
+      "seasonAverage": 9.33,
+      "seasonPoints": 112
+    },
+    {
+      "playerId": "3912547",
+      "name": "Sam Darnold",
+      "seasonAverage": 12.63,
+      "seasonPoints": 113.64
+    },
+    {
+      "playerId": "3915416",
+      "name": "DJ Moore",
+      "seasonAverage": 11.3,
+      "seasonPoints": 113
+    },
+    {
+      "playerId": "3915511",
+      "name": "Joe Burrow",
+      "seasonAverage": 23.47,
+      "seasonPoints": 281.58
+    },
+    {
+      "playerId": "3916148",
+      "name": "Tony Pollard",
+      "seasonAverage": 14.78,
+      "seasonPoints": 177.3
+    },
+    {
+      "playerId": "3916433",
+      "name": "Jakobi Meyers",
+      "seasonAverage": 10.32,
+      "seasonPoints": 123.8
+    },
+    {
+      "playerId": "3917232",
+      "name": "Tyler Bass",
+      "seasonAverage": 11.08,
+      "seasonPoints": 133
+    },
+    {
+      "playerId": "3918298",
+      "name": "Josh Allen",
+      "seasonAverage": 21.7,
+      "seasonPoints": 260.4
+    },
+    {
+      "playerId": "3929630",
+      "name": "Saquon Barkley",
+      "seasonAverage": 9.67,
+      "seasonPoints": 96.7
+    },
+    {
+      "playerId": "3953687",
+      "name": "Brandon Aubrey",
+      "seasonAverage": 8.85,
+      "seasonPoints": 115
+    },
+    {
+      "playerId": "4035538",
+      "name": "David Montgomery",
+      "seasonAverage": 9.46,
+      "seasonPoints": 75.7
+    },
+    {
+      "playerId": "4036133",
+      "name": "T.J. Hockenson",
+      "seasonAverage": 11.49,
+      "seasonPoints": 126.4
+    },
+    {
+      "playerId": "4036378",
+      "name": "Jordan Love",
+      "seasonAverage": 19.02,
+      "seasonPoints": 228.2
+    },
+    {
+      "playerId": "4038815",
+      "name": "Rico Dowdle",
+      "seasonAverage": 7.12,
+      "seasonPoints": 64.1
+    },
+    {
+      "playerId": "4040761",
+      "name": "Devin Singletary",
+      "seasonAverage": 6.2,
+      "seasonPoints": 55.8
+    },
+    {
+      "playerId": "4047365",
+      "name": "Josh Jacobs",
+      "seasonAverage": 13.63,
+      "seasonPoints": 54.5
+    },
+    {
+      "playerId": "4047650",
+      "name": "DK Metcalf",
+      "seasonAverage": 9.75,
+      "seasonPoints": 117
+    },
+    {
+      "playerId": "4239993",
+      "name": "Tee Higgins",
+      "seasonAverage": 18.37,
+      "seasonPoints": 183.7
+    },
+    {
+      "playerId": "4239996",
+      "name": "Travis Etienne Jr.",
+      "seasonAverage": 10.03,
+      "seasonPoints": 70.2
+    },
+    {
+      "playerId": "4241389",
+      "name": "CeeDee Lamb",
+      "seasonAverage": 22.58,
+      "seasonPoints": 293.5
+    },
+    {
+      "playerId": "4241416",
+      "name": "Chuba Hubbard",
+      "seasonAverage": 22,
+      "seasonPoints": 264
+    },
+    {
+      "playerId": "4241478",
+      "name": "DeVonta Smith",
+      "seasonAverage": 19.59,
+      "seasonPoints": 137.1
+    },
+    {
+      "playerId": "4242335",
+      "name": "Jonathan Taylor",
+      "seasonAverage": 17.13,
+      "seasonPoints": 205.5
+    },
+    {
+      "playerId": "4248528",
+      "name": "Christian Watson",
+      "seasonAverage": 18.37,
+      "seasonPoints": 220.4
+    },
+    {
+      "playerId": "4258173",
+      "name": "Nico Collins",
+      "seasonAverage": 15.15,
+      "seasonPoints": 151.5
+    },
+    {
+      "playerId": "4259545",
+      "name": "D'Andre Swift",
+      "seasonAverage": 16.53,
+      "seasonPoints": 198.4
+    },
+    {
+      "playerId": "4262921",
+      "name": "Justin Jefferson",
+      "seasonAverage": 16.51,
+      "seasonPoints": 181.6
+    },
+    {
+      "playerId": "4360248",
+      "name": "Kyle Pitts Sr.",
+      "seasonAverage": 7.53,
+      "seasonPoints": 90.3
+    },
+    {
+      "playerId": "4360310",
+      "name": "Trevor Lawrence",
+      "seasonAverage": 17.81,
+      "seasonPoints": 213.68
+    },
+    {
+      "playerId": "4360569",
+      "name": "Jordan Mason",
+      "seasonAverage": 7.81,
+      "seasonPoints": 62.5
+    },
+    {
+      "playerId": "4360635",
+      "name": "Chig Okonkwo",
+      "seasonAverage": 7.19,
+      "seasonPoints": 71.9
+    },
+    {
+      "playerId": "4360698",
+      "name": "Joe Milton III",
+      "seasonAverage": 15.01,
+      "seasonPoints": 60.04
+    },
+    {
+      "playerId": "4361050",
+      "name": "Isaiah Likely",
+      "seasonAverage": 15.31,
+      "seasonPoints": 183.7
+    },
+    {
+      "playerId": "4361307",
+      "name": "Trey McBride",
+      "seasonAverage": 16.8,
+      "seasonPoints": 218.4
+    },
+    {
+      "playerId": "4361370",
+      "name": "Chris Olave",
+      "seasonAverage": 15.7,
+      "seasonPoints": 188.4
+    },
+    {
+      "playerId": "4361579",
+      "name": "Javonte Williams",
+      "seasonAverage": 17.87,
+      "seasonPoints": 232.3
+    },
+    {
+      "playerId": "4361741",
+      "name": "Brock Purdy",
+      "seasonAverage": 23.13,
+      "seasonPoints": 254.48
+    },
+    {
+      "playerId": "4362081",
+      "name": "Cameron Dicker",
+      "seasonAverage": 8.17,
+      "seasonPoints": 98
+    },
+    {
+      "playerId": "4362238",
+      "name": "Chase Brown",
+      "seasonAverage": 12.72,
+      "seasonPoints": 152.6
+    },
+    {
+      "playerId": "4362619",
+      "name": "Chris Rodriguez Jr.",
+      "seasonAverage": 7.08,
+      "seasonPoints": 85
+    },
+    {
+      "playerId": "4362628",
+      "name": "Ja'Marr Chase",
+      "seasonAverage": 19.47,
+      "seasonPoints": 233.6
+    },
+    {
+      "playerId": "4366031",
+      "name": "Tank Dell",
+      "seasonAverage": 8.95,
+      "seasonPoints": 53.7
+    },
+    {
+      "playerId": "4372016",
+      "name": "Jaylen Waddle",
+      "seasonAverage": 9.33,
+      "seasonPoints": 112
+    },
+    {
+      "playerId": "4373626",
+      "name": "Tyler Allgeier",
+      "seasonAverage": 10.22,
+      "seasonPoints": 132.8
+    },
+    {
+      "playerId": "4373678",
+      "name": "Khalil Shakir",
+      "seasonAverage": 10.44,
+      "seasonPoints": 125.3
+    },
+    {
+      "playerId": "4374302",
+      "name": "Amon-Ra St. Brown",
+      "seasonAverage": 19.32,
+      "seasonPoints": 231.8
+    },
+    {
+      "playerId": "4379399",
+      "name": "James Cook III",
+      "seasonAverage": 18.43,
+      "seasonPoints": 221.1
+    },
+    {
+      "playerId": "4385690",
+      "name": "Dalton Kincaid",
+      "seasonAverage": 10.01,
+      "seasonPoints": 110.1
+    },
+    {
+      "playerId": "4426348",
+      "name": "Jayden Daniels",
+      "seasonAverage": 16.05,
+      "seasonPoints": 160.52
+    },
+    {
+      "playerId": "4426354",
+      "name": "George Pickens",
+      "seasonAverage": 15.72,
+      "seasonPoints": 188.6
+    },
+    {
+      "playerId": "4426385",
+      "name": "Zach Charbonnet",
+      "seasonAverage": 12.28,
+      "seasonPoints": 61.4
+    },
+    {
+      "playerId": "4426388",
+      "name": "Jameson Williams",
+      "seasonAverage": 12.62,
+      "seasonPoints": 151.4
+    },
+    {
+      "playerId": "4426502",
+      "name": "Drake London",
+      "seasonAverage": 14.84,
+      "seasonPoints": 178.1
+    },
+    {
+      "playerId": "4426515",
+      "name": "Puka Nacua",
+      "seasonAverage": 24.8,
+      "seasonPoints": 173.6
+    },
+    {
+      "playerId": "4427366",
+      "name": "Breece Hall",
+      "seasonAverage": 12.9,
+      "seasonPoints": 90.3
+    },
+    {
+      "playerId": "4428331",
+      "name": "Rashee Rice",
+      "seasonAverage": 10.38,
+      "seasonPoints": 103.8
+    },
+    {
+      "playerId": "4428718",
+      "name": "Tre Tucker",
+      "seasonAverage": 10.13,
+      "seasonPoints": 121.6
+    },
+    {
+      "playerId": "4429059",
+      "name": "Woody Marks",
+      "seasonAverage": 8.65,
+      "seasonPoints": 95.1
+    },
+    {
+      "playerId": "4429096",
+      "name": "Blake Corum",
+      "seasonAverage": 13.08,
+      "seasonPoints": 157
+    },
+    {
+      "playerId": "4429160",
+      "name": "De'Von Achane",
+      "seasonAverage": 8.2,
+      "seasonPoints": 24.6
+    },
+    {
+      "playerId": "4429205",
+      "name": "Jordan Addison",
+      "seasonAverage": 7.5,
+      "seasonPoints": 60
+    },
+    {
+      "playerId": "4429615",
+      "name": "Zay Flowers",
+      "seasonAverage": 16.12,
+      "seasonPoints": 177.3
+    },
+    {
+      "playerId": "4429795",
+      "name": "Jahmyr Gibbs",
+      "seasonAverage": 29.41,
+      "seasonPoints": 352.9
+    },
+    {
+      "playerId": "4430027",
+      "name": "Sam LaPorta",
+      "seasonAverage": 10.38,
+      "seasonPoints": 124.6
+    },
+    {
+      "playerId": "4430737",
+      "name": "Kyren Williams",
+      "seasonAverage": 15.28,
+      "seasonPoints": 183.3
+    },
+    {
+      "playerId": "4430807",
+      "name": "Bijan Robinson",
+      "seasonAverage": 19.93,
+      "seasonPoints": 239.2
+    },
+    {
+      "playerId": "4430878",
+      "name": "Jaxon Smith-Njigba",
+      "seasonAverage": 24.6,
+      "seasonPoints": 295.16
+    },
+    {
+      "playerId": "4431299",
+      "name": "Rome Odunze",
+      "seasonAverage": 12.83,
+      "seasonPoints": 153.9
+    },
+    {
+      "playerId": "4431452",
+      "name": "Drake Maye",
+      "seasonAverage": 18.22,
+      "seasonPoints": 182.2
+    },
+    {
+      "playerId": "4431459",
+      "name": "Tyler Warren",
+      "seasonAverage": 10.2,
+      "seasonPoints": 102
+    },
+    {
+      "playerId": "4431611",
+      "name": "Caleb Williams",
+      "seasonAverage": 19.02,
+      "seasonPoints": 171.14
+    },
+    {
+      "playerId": "4432577",
+      "name": "C.J. Stroud",
+      "seasonAverage": 20.11,
+      "seasonPoints": 241.3
+    },
+    {
+      "playerId": "4432620",
+      "name": "Parker Washington",
+      "seasonAverage": 15.61,
+      "seasonPoints": 156.1
+    },
+    {
+      "playerId": "4432665",
+      "name": "Brock Bowers",
+      "seasonAverage": 18.73,
+      "seasonPoints": 149.8
+    },
+    {
+      "playerId": "4567048",
+      "name": "Kenneth Walker III",
+      "seasonAverage": 23.93,
+      "seasonPoints": 215.4
+    },
+    {
+      "playerId": "4567104",
+      "name": "Will Reichard",
+      "seasonAverage": 10.08,
+      "seasonPoints": 121
+    },
+    {
+      "playerId": "4567750",
+      "name": "Emeka Egbuka",
+      "seasonAverage": 11.29,
+      "seasonPoints": 112.9
+    },
+    {
+      "playerId": "4568490",
+      "name": "RJ Harvey",
+      "seasonAverage": 12.14,
+      "seasonPoints": 85
+    },
+    {
+      "playerId": "4569173",
+      "name": "Rhamondre Stevenson",
+      "seasonAverage": 14.4,
+      "seasonPoints": 172.8
+    },
+    {
+      "playerId": "4569618",
+      "name": "Garrett Wilson",
+      "seasonAverage": 13.42,
+      "seasonPoints": 147.6
+    },
+    {
+      "playerId": "4569987",
+      "name": "Jaylen Warren",
+      "seasonAverage": 14.34,
+      "seasonPoints": 172.1
+    },
+    {
+      "playerId": "4571557",
+      "name": "Spencer Shrader",
+      "seasonAverage": 10.58,
+      "seasonPoints": 127
+    },
+    {
+      "playerId": "4572680",
+      "name": "Tucker Kraft",
+      "seasonAverage": 8.37,
+      "seasonPoints": 100.4
+    },
+    {
+      "playerId": "4575131",
+      "name": "Jacory Croskey-Merritt",
+      "seasonAverage": 11.03,
+      "seasonPoints": 88.2
+    },
+    {
+      "playerId": "4595348",
+      "name": "Malik Nabers",
+      "seasonAverage": 14.34,
+      "seasonPoints": 172.1
+    },
+    {
+      "playerId": "4596448",
+      "name": "Bucky Irving",
+      "seasonAverage": 19.05,
+      "seasonPoints": 228.6
+    },
+    {
+      "playerId": "4608686",
+      "name": "Kyle Monangai",
+      "seasonAverage": 12.11,
+      "seasonPoints": 84.8
+    },
+    {
+      "playerId": "4612826",
+      "name": "Ladd McConkey",
+      "seasonAverage": 10.59,
+      "seasonPoints": 95.3
+    },
+    {
+      "playerId": "4682648",
+      "name": "Malachi Fields",
+      "seasonAverage": 7.99,
+      "seasonPoints": 95.9
+    },
+    {
+      "playerId": "4683062",
+      "name": "Xavier Worthy",
+      "seasonAverage": 7.26,
+      "seasonPoints": 87.1
+    },
+    {
+      "playerId": "4685247",
+      "name": "Braelon Allen",
+      "seasonAverage": 10.7,
+      "seasonPoints": 128.4
+    },
+    {
+      "playerId": "4685278",
+      "name": "Luther Burden III",
+      "seasonAverage": 12.97,
+      "seasonPoints": 155.6
+    },
+    {
+      "playerId": "4685382",
+      "name": "Omarion Hampton",
+      "seasonAverage": 10.07,
+      "seasonPoints": 120.8
+    },
+    {
+      "playerId": "4685472",
+      "name": "Tetairoa McMillan",
+      "seasonAverage": 15.52,
+      "seasonPoints": 186.2
+    },
+    {
+      "playerId": "4685512",
+      "name": "Jadarian Price",
+      "seasonAverage": 5.91,
+      "seasonPoints": 47.3
+    },
+    {
+      "playerId": "4685702",
+      "name": "Quinshon Judkins",
+      "seasonAverage": 11.56,
+      "seasonPoints": 127.2
+    },
+    {
+      "playerId": "4685720",
+      "name": "Bryce Young",
+      "seasonAverage": 17.58,
+      "seasonPoints": 211
+    },
+    {
+      "playerId": "4686361",
+      "name": "Cam Little",
+      "seasonAverage": 10.75,
+      "seasonPoints": 129
+    },
+    {
+      "playerId": "4686422",
+      "name": "Xavier Hutchinson",
+      "seasonAverage": 8.32,
+      "seasonPoints": 99.8
+    },
+    {
+      "playerId": "4688380",
+      "name": "Cam Ward",
+      "seasonAverage": 16.03,
+      "seasonPoints": 192.4
+    },
+    {
+      "playerId": "4688813",
+      "name": "Josh Downs",
+      "seasonAverage": 9.17,
+      "seasonPoints": 119.2
+    },
+    {
+      "playerId": "4689114",
+      "name": "Jaxson Dart",
+      "seasonAverage": 13.7,
+      "seasonPoints": 27.4
+    },
+    {
+      "playerId": "4689936",
+      "name": "Jake Bates",
+      "seasonAverage": 9.08,
+      "seasonPoints": 109
+    },
+    {
+      "playerId": "4695883",
+      "name": "Jalen Coker",
+      "seasonAverage": 11.38,
+      "seasonPoints": 125.2
+    },
+    {
+      "playerId": "4696044",
+      "name": "Kaelon Black",
+      "seasonAverage": 4.96,
+      "seasonPoints": 59.5
+    },
+    {
+      "playerId": "4696981",
+      "name": "Cam Skattebo",
+      "seasonAverage": 11.07,
+      "seasonPoints": 110.7
+    },
+    {
+      "playerId": "4701936",
+      "name": "Matthew Golden",
+      "seasonAverage": 17.2,
+      "seasonPoints": 206.4
+    },
+    {
+      "playerId": "4702555",
+      "name": "Jonah Coleman",
+      "seasonAverage": 16.16,
+      "seasonPoints": 129.3
+    },
+    {
+      "playerId": "4710855",
+      "name": "Konata Mumpfield",
+      "seasonAverage": 5.13,
+      "seasonPoints": 61.5
+    },
+    {
+      "playerId": "4711533",
+      "name": "Ollie Gordon II",
+      "seasonAverage": 10.64,
+      "seasonPoints": 127.7
+    },
+    {
+      "playerId": "4723086",
+      "name": "Colston Loveland",
+      "seasonAverage": 8.61,
+      "seasonPoints": 94.7
+    },
+    {
+      "playerId": "4832800",
+      "name": "Denzel Boston",
+      "seasonAverage": 9.84,
+      "seasonPoints": 108.2
+    },
+    {
+      "playerId": "4832955",
+      "name": "Emmett Johnson",
+      "seasonAverage": 12.15,
+      "seasonPoints": 145.8
+    },
+    {
+      "playerId": "4837248",
+      "name": "Fernando Mendoza",
+      "seasonAverage": 8.5,
+      "seasonPoints": 50.98
+    },
+    {
+      "playerId": "4870653",
+      "name": "KC Concepcion",
+      "seasonAverage": 10.73,
+      "seasonPoints": 128.8
+    },
+    {
+      "playerId": "4870795",
+      "name": "Makai Lemon",
+      "seasonAverage": 8.02,
+      "seasonPoints": 96.2
+    },
+    {
+      "playerId": "4870808",
+      "name": "Jeremiyah Love",
+      "seasonAverage": 8.9,
+      "seasonPoints": 53.4
+    },
+    {
+      "playerId": "4871023",
+      "name": "Carnell Tate",
+      "seasonAverage": 14.39,
+      "seasonPoints": 143.9
+    },
+    {
+      "playerId": "4880281",
+      "name": "Jordyn Tyson",
+      "seasonAverage": 7.72,
+      "seasonPoints": 38.6
+    },
+    {
+      "playerId": "4882093",
+      "name": "Bhayshul Tuten",
+      "seasonAverage": 15.58,
+      "seasonPoints": 155.8
+    },
+    {
+      "playerId": "4887558",
+      "name": "Emanuel Wilson",
+      "seasonAverage": 9.56,
+      "seasonPoints": 86
+    },
+    {
+      "playerId": "4890973",
+      "name": "Ashton Jeanty",
+      "seasonAverage": 15.95,
+      "seasonPoints": 191.4
+    },
+    {
+      "playerId": "5081335",
+      "name": "Drew Stevens",
+      "seasonAverage": 9.67,
+      "seasonPoints": 116
+    },
+    {
+      "playerId": "5081397",
+      "name": "Dylan Sampson",
+      "seasonAverage": 7.9,
+      "seasonPoints": 55.3
+    },
+    {
+      "playerId": "5081432",
+      "name": "Antonio Williams",
+      "seasonAverage": 9.18,
+      "seasonPoints": 101
+    },
+    {
+      "playerId": "5082424",
+      "name": "Dominic Zvada",
+      "seasonAverage": 8.83,
+      "seasonPoints": 106
+    },
+    {
+      "playerId": "5083076",
+      "name": "Harold Fannin Jr.",
+      "seasonAverage": 11.7,
+      "seasonPoints": 140.4
+    }
+  ]
+}

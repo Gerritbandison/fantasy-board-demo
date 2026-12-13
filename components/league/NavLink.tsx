@@ -22,7 +22,7 @@ export function TopNavLink({ href, also = [], children }: { href: string; also?:
       href={href}
       aria-current={on ? "page" : undefined}
       className={cx(
-        "flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition-colors lg:px-3",
+        "flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-2.5",
         on ? "bg-white text-navy shadow-xs" : "text-white/80 hover:bg-white/10 hover:text-white",
       )}
     >
