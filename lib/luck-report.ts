@@ -1,12 +1,13 @@
 import { buildInjuryLuck, combineLuck, injuryGaps, injuryRoast, INJURY_ARCHIVE, type CombinedRow, type InjuryGap, type InjuryTeam, type TaggedScore } from "./injury-luck.ts";
 import { GAMES, LEAGUE, TEAMS, team } from "./league.ts";
-import { buildLuck, luckRoast, type LuckTeam, type MatchupHighlight, type WeekScore } from "./luck.ts";
+import { LUCK_GAPS, LUCK_STORIES, type LuckStory } from "./luck-stories.ts";
+import { buildLuck, formatSigned, formatWl, luckRoast, type LuckTeam, type MatchupHighlight, type WeekScore } from "./luck.ts";
 
-/** Full draft slots and points-since-add are not in the files, and the league draft is not public. */
+/** The board is graded in the stories. What is still missing is named in LUCK_GAPS. */
 export const DRAFT_GAP = {
-  available: false as const,
+  available: true as const,
   reason:
-    "The 2026 draft board is not in the league files. ESPN's draft view for this league is private without a login cookie, so picks, keepers, and injured early selections are not graded.",
+    "The 2026 ESPN draft, including keeper flags, is graded in the write-ups. Weeks without a roster snapshot, dropped-player totals, and opponent injuries are named at the bottom of the page.",
 };
 
 export const WAIVER_GAP = {
@@ -24,12 +25,21 @@ export interface SeasonLuckTeam extends LuckTeam {
   combined: CombinedRow;
 }
 
+export interface SeasonStory extends LuckStory {
+  name: string;
+  abbrev: string;
+  /** Record, then schedule, as supporting facts. The paragraphs are the ranking. */
+  facts: string[];
+}
+
 export interface SeasonLuckReport {
   season: number;
   throughWeek: number;
   currentWeek: number;
   inProgress: boolean;
   weeks: number[];
+  stories: SeasonStory[];
+  gaps: string[];
   teams: SeasonLuckTeam[];
   highlights: {
     heists: MatchupHighlight[];
@@ -99,12 +109,26 @@ export function seasonLuckReport(): SeasonLuckReport {
     })),
   );
   const combinedById = new Map(combined.map((row) => [row.teamId, row]));
+  const luckById = new Map(built.teams.map((row) => [row.teamId, row]));
+  const stories: SeasonStory[] = LUCK_STORIES.map((story) => {
+    const row = luckById.get(story.teamId);
+    const franchise = team(story.teamId);
+    const facts = row
+      ? [
+          formatWl(row.wins, row.losses, row.ties),
+          `Schedule ${formatSigned(row.schedule.delta)} wins versus the other slates`,
+        ]
+      : [];
+    return { ...story, name: franchise.name, abbrev: franchise.abbrev, facts };
+  });
   return {
     season: LEAGUE.season,
     throughWeek,
     currentWeek: LEAGUE.week,
     inProgress,
     weeks,
+    stories,
+    gaps: LUCK_GAPS,
     teams: built.teams.map((row) => {
       const injuryRow = injuryById.get(row.teamId)!;
       return {

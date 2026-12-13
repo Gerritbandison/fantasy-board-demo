@@ -211,6 +211,30 @@ test("the season report uses final weeks only and public team names", () => {
   const maye = report.teams.find((row) => row.teamId === 7);
   assert.equal(maye?.name, "Maye i give you a blowj0b");
   assert.equal(report.teams[0].luck >= report.teams.at(-1)!.luck, true);
-  assert.equal(report.draft.available, false);
+  assert.equal(report.draft.available, true);
   assert.equal(report.waivers.available, false);
+
+  assert.equal(report.stories.length, TEAMS.length);
+  assert.deepEqual(
+    report.stories.map((row) => row.rank),
+    report.stories.map((_, index) => index + 1),
+  );
+  assert.deepEqual(
+    [...report.stories.map((row) => row.teamId)].sort((a, b) => a - b),
+    TEAMS.map((entry) => entry.id).sort((a, b) => a - b),
+  );
+  const story = report.stories.find((row) => row.teamId === 7);
+  assert.equal(story?.rank, 10);
+  assert.match(story?.paragraphs.join(" ") ?? "", /A\.J\. Brown/);
+  assert.match(story?.paragraphs.join(" ") ?? "", /Jadarian Price/);
+  assert.match(story?.paragraphs.join(" ") ?? "", /Drake Maye/);
+  assert.match(story?.paragraphs.join(" ") ?? "", /dropped on Nov 29/);
+  assert.equal(story?.facts[0], "4-9");
+  for (const row of report.stories) {
+    assert.equal(hasOtherRawName(row.name), false);
+    assert.equal(row.paragraphs.join(" ").includes("z-score"), false);
+    const prose = row.paragraphs.join(" ").replaceAll("A.J. ", "AJ ").replaceAll("St. ", "St ").replaceAll("Jr. ", "Jr ");
+    const sentences = prose.split(/(?<=[A-Za-z0-9])\.(?=\s+[A-Z])/);
+    assert.ok(sentences.length >= 2 && sentences.length <= 4, `${row.name} has ${sentences.length} sentences`);
+  }
 });
