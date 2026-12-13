@@ -1,6 +1,6 @@
 {
   "week": 14,
-  "asOf": "2026-12-10T23:51:17-05:00",
+  "asOf": "2026-12-13T16:38:00-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -11,25 +11,25 @@
     {
       "teamId": 2,
       "projectedRank": 2,
-      "playoffOdds": 0.9844,
+      "playoffOdds": 1,
       "powerRank": 4
     },
     {
       "teamId": 8,
       "projectedRank": 3,
-      "playoffOdds": 0.7646,
+      "playoffOdds": 0.9966,
       "powerRank": 10
     },
     {
       "teamId": 3,
       "projectedRank": 4,
-      "playoffOdds": 0.7604,
+      "playoffOdds": 0.9674,
       "powerRank": 1
     },
     {
       "teamId": 5,
       "projectedRank": 5,
-      "playoffOdds": 0.4906,
+      "playoffOdds": 0.036,
       "powerRank": 2
     },
     {
@@ -51,16 +51,16 @@
       "powerRank": 8
     },
     {
-      "teamId": 6,
+      "teamId": 7,
       "projectedRank": 9,
       "playoffOdds": 0,
-      "powerRank": 7
+      "powerRank": 5
     },
     {
-      "teamId": 7,
+      "teamId": 6,
       "projectedRank": 10,
       "playoffOdds": 0,
-      "powerRank": 5
+      "powerRank": 7
     }
   ],
   "results": [
@@ -456,6 +456,48 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 2,
+      "date": "2026-12-13",
+      "type": "add",
+      "added": [
+        "Jaguars D/ST (D/ST, JAX)"
+      ],
+      "dropped": [
+        "Raiders D/ST (D/ST, LV)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-13",
+      "type": "add",
+      "added": [
+        "Sione Vaki (RB, DET)"
+      ],
+      "dropped": [
+        "Dallas Goedert (TE, PHI)"
+      ]
+    },
+    {
+      "teamId": 8,
+      "date": "2026-12-13",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Tyreek Hill (WR, FA)"
+      ]
+    },
+    {
+      "teamId": 7,
+      "date": "2026-12-11",
+      "type": "add",
+      "added": [
+        "Browns D/ST (D/ST, CLE)"
+      ],
+      "dropped": [
+        "Jadarian Price (RB, SEA)"
+      ]
+    },
     {
       "teamId": 4,
       "date": "2026-12-10",
