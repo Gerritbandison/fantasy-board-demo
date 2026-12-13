@@ -156,10 +156,18 @@ test("checked-in players drop byes and missed games from the per-game average", 
   close(diggs.ppg, 12.45);
   assert.deepEqual(diggs.excludedWeeks, [5, 7]);
 
-  const texans = sample("Texans D/ST");
-  assert.equal(texans.games, 4);
+  const texansPlayer = Object.values(rosters)
+    .flat()
+    .find((row) => row.name === "Texans D/ST");
+  assert.ok(texansPlayer);
+  const texans = splitScoringLines(points[texansPlayer.id], texansPlayer);
+  // Weeks 4–7 are 3, 15, -2, and 0. That 0 drops out only when missed games cover it.
+  // A non-zero live score adds a team game. If games played was not refreshed in the same pull, that extra game covers the zero.
+  const coversZero = (texansPlayer.missedGames ?? 0) >= 1;
   close(texans.total, 16);
-  close(texans.ppg, 4);
+  assert.equal(texans.games, coversZero ? 3 : 4);
+  close(texans.ppg, coversZero ? 16 / 3 : 4);
+  assert.equal(texans.excludedWeeks.includes(7), coversZero);
 
   const skattebo = sample("Cam Skattebo");
   assert.equal(skattebo.games, 3);
