@@ -163,7 +163,7 @@ test("checked-in players drop byes and missed games from the per-game average", 
   const texans = splitScoringLines(points[texansPlayer.id], texansPlayer);
   // Weeks 4–7 are 3, 15, -2, and 0. That 0 drops out only when missed games cover it.
   // A non-zero live score adds a team game. If games played was not refreshed in the same pull, that extra game covers the zero.
-  const coversZero = texansPlayer.missedGames >= 1;
+  const coversZero = (texansPlayer.missedGames ?? 0) >= 1;
   close(texans.total, 16);
   assert.equal(texans.games, coversZero ? 3 : 4);
   close(texans.ppg, coversZero ? 16 / 3 : 4);
