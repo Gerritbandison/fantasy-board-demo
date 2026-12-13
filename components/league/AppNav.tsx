@@ -178,14 +178,16 @@ export function TopBar({ week, season, live = false }: { week: number; season: n
 
         <nav
           aria-label="Primary"
-          className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 overflow-x-auto md:flex lg:gap-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="hidden min-w-0 flex-1 overflow-x-auto md:block [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {NAV.map((item) => (
-            <TopNavLink key={item.href} href={item.href} also={item.also}>
-              <item.icon className="size-3.5 opacity-80 max-lg:hidden" aria-hidden />
-              {item.label}
-            </TopNavLink>
-          ))}
+          <div className="ml-auto flex w-max items-center gap-0.5 lg:gap-1">
+            {NAV.map((item) => (
+              <TopNavLink key={item.href} href={item.href} also={item.also}>
+                <item.icon className="size-3.5 opacity-80 max-lg:hidden" aria-hidden />
+                {item.label}
+              </TopNavLink>
+            ))}
+          </div>
         </nav>
 
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-navy-2 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-white uppercase ring-1 ring-white/15 md:hidden">
