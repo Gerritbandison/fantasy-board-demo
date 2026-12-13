@@ -5,7 +5,7 @@ import { seasonLuckReport } from "@/lib/luck-report";
 export const metadata: Metadata = {
   title: "Luck report",
   description:
-    "Chicken league luck through the last final week: actual wins against expected wins from the weekly score rank, all-play, schedule, matchup heists, and 2026 trades.",
+    "Chicken league luck through the last final week: a judgment on the draft, keepers, injuries, bad starts, and the schedule.",
 };
 
 export default function LuckPage() {
