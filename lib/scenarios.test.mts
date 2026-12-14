@@ -161,9 +161,15 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
   const mayeMean = teamOf(board, MAYE).espnProj + teamOf(board, MAYE).espnBias;
   const easyMean = teamOf(board, EASY).espnProj + teamOf(board, EASY).espnBias;
   const espnGap = easyMean - mayeMean;
-  if (espnGap > 15) assert.ok(espnMaye < 0.2, `espn Maye ${espnMaye} gap ${espnGap}`);
-  else if (espnGap < -15) assert.ok(espnMaye > 0.8, `espn Maye ${espnMaye} gap ${espnGap}`);
-  else assert.ok(espnMaye > 0.3 && espnMaye < 0.7, `espn Maye ${espnMaye} gap ${espnGap}`);
+  // Weekly noise is about 25 points, so a 15-point projection edge is not an 80% lock.
+  // 80% needs about 0.84 combined standard deviations. Anything smaller only has to pick the right side.
+  const noise = Math.hypot(teamOf(board, MAYE).espnSd, teamOf(board, EASY).espnSd);
+  const z80 = 0.8416212335729143;
+  if (espnGap > z80 * noise) assert.ok(espnMaye < 0.2, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else if (espnGap < -z80 * noise) assert.ok(espnMaye > 0.8, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else if (espnGap > 0) assert.ok(espnMaye < 0.5, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else if (espnGap < 0) assert.ok(espnMaye > 0.5, `espn Maye ${espnMaye} gap ${espnGap}`);
+  else assert.ok(Math.abs(espnMaye - 0.5) < 1e-6, `espn Maye ${espnMaye} gap ${espnGap}`);
 
   const sheet = scenarioSheet(board, { n: 8000, seed: 7 });
   assert.ok(sheet);
