@@ -558,7 +558,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "KC",
-      "inj": null,
+      "inj": "Questionable",
       "own": 94.59,
       "gp": 12
     },
@@ -1094,7 +1094,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "GB",
-      "inj": "Questionable",
+      "inj": null,
       "own": 91.98,
       "gp": 4
     },
