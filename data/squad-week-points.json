@@ -9,7 +9,7 @@
       12,
       13
     ],
-    "note": "Fantasy points while the player was on that franchise roster. A missing week means the player was not on the roster. A stored 0 is a real zero. Weeks 9-13 were not re-pulled on 2026-12-13. Week 14 Sunday points are not in this file. Season totals on data/league-all-teams.json were not in this pull and stay at the 2026-12-10 11:51 PM ET file, which includes Thursday points for players who scored. The 2026-12-13 8:00 PM ET pull also did not include weeks 9-13. Week 14 live points are not in this file."
+    "note": "Fantasy points while the player was on that franchise roster. A missing week means the player was not on the roster. A stored 0 is a real zero. Weeks 9-13 were not re-pulled on 2026-12-13. Week 14 Sunday points are not in this file. Season totals on data/league-all-teams.json were not in this pull and stay at the 2026-12-10 11:51 PM ET file, which includes Thursday points for players who scored. The 2026-12-13 8:00 PM ET pull also did not include weeks 9-13. Week 14 live points are not in this file. The 2026-12-13 11:58 PM ET pull also did not include weeks 9-13. Week 14 live points are not in this file."
   },
   "teams": {
     "1": {

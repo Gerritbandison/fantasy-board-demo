@@ -1416,7 +1416,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "GB",
-      "inj": null,
+      "inj": "Out",
       "own": 86.08,
       "gp": 12
     },
