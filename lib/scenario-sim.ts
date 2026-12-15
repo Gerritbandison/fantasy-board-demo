@@ -260,6 +260,11 @@ export function finalWins(setup: ScenarioSetup, winners: number[]) {
 }
 
 export function winsFate(setup: ScenarioSetup, teamId: number, winners: number[]): WinsFate {
+  if (setup.games.length === 0) {
+    const rank = standingsOrder(setup).findIndex((team) => team.id === teamId) + 1;
+    if (rank <= 0) throw new Error(`Unknown team ${teamId}`);
+    return rank <= setup.playoffSpots ? "safe" : "out";
+  }
   const wins = finalWins(setup, winners);
   const mine = wins.get(teamId);
   if (mine == null) throw new Error(`Unknown team ${teamId}`);
@@ -392,6 +397,10 @@ export function withFeaturedOdds(facts: FeaturedFacts, season: FieldSim, espn: F
 }
 
 export function scenarioDescription(setup: ScenarioSetup) {
+  if (setup.games.length === 0) {
+    const spots = setup.playoffSpots === 4 ? "Four" : String(setup.playoffSpots);
+    return `The ${setup.season} regular season is over. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot. Week ${setup.scenarioWeek} is the first playoff round.`;
+  }
   const facts = featuredFacts(setup);
   const spots = setup.playoffSpots === 4 ? "Four" : String(setup.playoffSpots);
   const base = `Week ${setup.scenarioWeek} is the last week of the ${setup.season} Chicken League regular season. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot.`;
@@ -691,6 +700,7 @@ function plainRoast(setup: ScenarioSetup, team: ScenarioTeam, group: PlainCard["
     const rival = teamOf(setup, facts.rivalId);
     return `${team.name} is ${record}. Out. The only thing left is whether they knock ${rival.name} off the board.`;
   }
+  if (group === "done" && gameIndexOf(setup, team.id) < 0) return `${record}. Out. The regular season is over.`;
   if (group === "done" && team.wins + 1 < 7) return `${record}. That season ended a while ago.`;
   if (group === "done" && place === setup.teams.length) return `${record}, fewest points in the league. This week cannot dig them out.`;
   if (group === "done") return `${record}. Beating ${teamOf(setup, opponentId(setup, team.id)).name} still does not get them in.`;
@@ -742,8 +752,42 @@ function plainChecklist(setup: ScenarioSetup, team: ScenarioTeam, headline: stri
   return lines;
 }
 
+function finishedSeason(setup: ScenarioSetup): PlainScenarios {
+  const order = standingsOrder(setup);
+  const cards = order.map((team, index) => {
+    const made = index < setup.playoffSpots;
+    const record = recordOf(team);
+    const seed = index + 1;
+    return {
+      id: team.id,
+      name: team.name,
+      record,
+      opponentName: "",
+      chance: made ? 1 : 0,
+      chanceLabel: made ? "100%" : "0%",
+      group: made ? ("in" as const) : ("done" as const),
+      headline: made ? "Already in" : "Done",
+      checklist: made
+        ? [`The regular season is over. ${record} is the ${seed} seed.`]
+        : ["The regular season is over. This team is out of the winners bracket."],
+      roast: made ? `${record}. In. The regular season is over.` : `${record}. Out. The regular season is over.`,
+    };
+  });
+  const alive = cards.filter((card) => card.group !== "done");
+  const done = cards.filter((card) => card.group === "done");
+  return {
+    runs: 0,
+    cards: alive,
+    done,
+    inNames: alive.map((card) => card.name),
+    sweatingNames: [],
+    doneNames: done.map((card) => card.name),
+  };
+}
+
 /** One plain card per team, ordered so the uncertain teams come first. */
 export function plainScenarios(setup: ScenarioSetup, opts?: { n?: number; seed?: number }): PlainScenarios {
+  if (setup.games.length === 0) return finishedSeason(setup);
   const n = opts?.n ?? 8000;
   const seed = opts?.seed ?? 7;
   const field = simulateField(setup, { model: "season", n, seed });
