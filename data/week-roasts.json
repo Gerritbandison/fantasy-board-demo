@@ -1,77 +1,77 @@
 {
-  "week": 13,
-  "dataPulledAt": "2026-12-08T09:08:30-05:00",
-  "note": "Week 13 roasts from the final scoreboard. Numbers match schedule.week13. Written in the commentary voice. Week 14 is in progress as of 2026-12-13 11:58 PM ET and is not roasted here.",
+  "week": 14,
+  "dataPulledAt": "2026-12-15T09:15:00-05:00",
+  "note": "Week 14 roasts from the final scoreboard. Numbers match schedule.week14. Written in the commentary voice. Week 15 has not started and is not roasted here.",
   "matchups": [
     {
-      "matchupId": "2026-mp13-5v10",
-      "homeTeamId": 5,
-      "awayTeamId": 10,
-      "homePoints": 126.58,
-      "awayPoints": 125.94,
-      "headline": "Easy Peasy Lemon Squeezy 126.58 – Sandusky's Soldiers 125.94",
-      "roast": "126.58–125.94, a margin of 0.64.\nEasy Peasy Lemon Squeezy was favored by 2.39, 115.78 to 113.39, and won by 0.64. Easy Peasy Lemon Squeezy scored 10.8 over 115.78. Sandusky's Soldiers scored 12.55 over 113.39. Justin Jefferson scored 40.9 against an 18.34 projection. Carnell Tate scored 30.7 against a 12.78 projection. Seahawks D/ST scored 13 on the bench. Texans D/ST scored 4. Easy Peasy Lemon Squeezy is 7-6. Sandusky's Soldiers is 6-7.",
+      "matchupId": "2026-mp14-10v3",
+      "homeTeamId": 10,
+      "awayTeamId": 3,
+      "homePoints": 153.08,
+      "awayPoints": 140.36,
+      "headline": "Sandusky's Soldiers 153.08 – Chewy's Warriors 140.36",
+      "roast": "153.08–140.36, a margin of 12.72.\nChewy's Warriors was favored by 14.66, 139.84 to 125.18, and lost by 12.72. Chewy's Warriors scored 0.52 over 139.84. Sandusky's Soldiers scored 27.90 over 125.18. Jaxon Smith-Njigba scored 42.1 against a 19.81 projection, and Chewy's Warriors still lost. Kenneth Walker III scored 10.5 against a 21.98 projection. Sione Vaki scored 6.4 against a 16.78 projection. James Cook III scored 26.7 against a 17.5 projection. Seahawks D/ST scored 17 against an 8.02 projection. Chewy's Warriors is 7-7 with 1870.66 points, the 4 seed. Sandusky's Soldiers is 7-7 with 1717.48 points, the 6 seed, and out.",
       "projection": {
-        "home": 115.78,
-        "away": 113.39
+        "home": 125.18,
+        "away": 139.84
       },
-      "tag": "TOSS-UP: Easy Peasy Lemon Squeezy was favored by 2.39 and won by 0.64."
+      "tag": "UPSET ALERT: Chewy's Warriors was favored by 14.66 and lost by 12.72."
     },
     {
-      "matchupId": "2026-mp13-3v2",
-      "homeTeamId": 3,
-      "awayTeamId": 2,
-      "homePoints": 97.1,
-      "awayPoints": 104.56,
-      "headline": "Chewy's Warriors 97.1 – Jahmyr I Go Again 104.56",
-      "roast": "104.56 to 97.1.\nJahmyr I Go Again was favored by 0.03, 125.22 to 125.19, and won by 7.46. That is a fourth straight win. Jahmyr I Go Again scored 20.66 under 125.22. Chewy's Warriors scored 28.09 under 125.19. Jaxon Smith-Njigba scored 5.2 against a 24.87 projection. Kyren Williams scored 2.5 against a 16.05 projection. Rome Odunze scored 29.9 on the Jahmyr I Go Again bench. Jahmyr I Go Again is 8-5. Chewy's Warriors is 7-6.",
-      "projection": {
-        "home": 125.19,
-        "away": 125.22
-      },
-      "tag": "NOTE: Jahmyr I Go Again was favored by 0.03 and won by 7.46."
-    },
-    {
-      "matchupId": "2026-mp13-6v8",
+      "matchupId": "2026-mp14-6v1",
       "homeTeamId": 6,
-      "awayTeamId": 8,
-      "homePoints": 76.22,
-      "awayPoints": 111.42,
-      "headline": "Smert Fellas 76.22 – Dimes McSorley 111.42",
-      "roast": "4-9 and 76.22 points.\nDimes McSorley was favored by 2.53, 125.9 to 123.37, and won by 35.2. Smert Fellas scored 47.15 under 123.37. 76.22 is the Smert Fellas season low. Dak Prescott scored 7.82 against a 17.27 projection. Malik Nabers scored 4.7 against a 15.5 projection. D'Andre Swift scored 3.5 against a 14.02 projection. Omarion Hampton scored 4.9 against a 14.15 projection. Khalil Shakir scored 20 on the bench. Dimes McSorley is 8-5.",
+      "awayTeamId": 1,
+      "homePoints": 97.2,
+      "awayPoints": 116.3,
+      "headline": "Smert Fellas 97.20 – Bibi's Boys 116.30",
+      "roast": "116.30–97.20, a margin of 19.10.\nBibi's Boys was favored by 29.19, 137.96 to 108.77, and won by 19.10. Bibi's Boys scored 21.66 under 137.96. Smert Fellas scored 11.57 under 108.77. DeVonta Smith had 0 against a 17.90 projection. Ja'Marr Chase scored 15 against a 20.37 projection. Anthony Richardson Sr. scored 26.5 against a 16.49 projection and it did not matter. Bibi's Boys is 10-4, the 1 seed. Smert Fellas is 4-10.",
       "projection": {
-        "home": 123.37,
-        "away": 125.9
+        "home": 108.77,
+        "away": 137.96
       },
-      "tag": "LOCK: Dimes McSorley was favored by 2.53 and won by 35.2."
+      "tag": "NOTE: Bibi's Boys was favored by 29.19 and won by 19.10."
     },
     {
-      "matchupId": "2026-mp13-1v7",
-      "homeTeamId": 1,
+      "matchupId": "2026-mp14-5v7",
+      "homeTeamId": 5,
       "awayTeamId": 7,
-      "homePoints": 127.36,
-      "awayPoints": 120.9,
-      "headline": "Bibi's Boys 127.36 – Maye i give you a blowj0b 120.9",
-      "roast": "9-4 and 127.36 points.\nBibi's Boys was favored by 8.33, 124.36 to 116.03, and won by 6.46. 127.36 is the high score of the week. Bibi's Boys had lost three straight. Maye i give you a blowj0b has lost 4 straight and is 4-9. Zach Charbonnet scored 26.5 against a 16.09 projection. Ja'Marr Chase scored 29.2 against a 20.54 projection. Cam Ward scored 26.1 against a 14.93 projection. Bryce Young scored 20.2 on the bench.",
+      "homePoints": 120.94,
+      "awayPoints": 150.54,
+      "headline": "Easy Peasy Lemon Squeezy 120.94 – Maye i give you a blowj0b 150.54",
+      "roast": "150.54 to 120.94.\nMaye i give you a blowj0b was favored by 0.06, 114.25 to 114.19, and won by 29.60. Maye i give you a blowj0b scored 36.29 over 114.25. Easy Peasy Lemon Squeezy scored 6.75 over 114.19. Josh Allen scored 35.14 against a 19.26 projection. Drake London scored 26.6 against a 13.45 projection. Bears D/ST scored -1 against an 8.24 projection. Tony Pollard scored 24.8 against a 16.99 projection. Matthew Golden scored 25.4 against a 16.66 projection. Easy Peasy Lemon Squeezy is 7-7 with 1739.60 points, 131.06 behind Chewy's Warriors, and out. Maye i give you a blowj0b is 5-9.",
       "projection": {
-        "home": 124.36,
-        "away": 116.03
+        "home": 114.19,
+        "away": 114.25
       },
-      "tag": "LOCK: Bibi's Boys was favored by 8.33 and won by 6.46."
+      "tag": "NOTE: Maye i give you a blowj0b was favored by 0.06 and won by 29.60."
     },
     {
-      "matchupId": "2026-mp13-11v4",
-      "homeTeamId": 11,
-      "awayTeamId": 4,
-      "homePoints": 112.02,
-      "awayPoints": 88.38,
-      "headline": "Kabul FC 112.02 – All Heart 88.38",
-      "roast": "6-7 and 88.38 points.\nAll Heart was favored by 4.27, 120.85 to 116.58. They scored 88.38, 32.47 under the projection, and lost by 23.64. That is a third straight loss. 88.38 is the All Heart season low. Chris Olave scored 1.9 against a 14.01 projection. Sam Darnold scored 6.28 against a 17.86 projection. Jameson Williams scored 3.4 against a 12.77 projection. Brock Purdy scored 29.32 against a 20.43 projection for Kabul FC. Kabul FC is 6-7.",
+      "matchupId": "2026-mp14-4v8",
+      "homeTeamId": 4,
+      "awayTeamId": 8,
+      "homePoints": 161.22,
+      "awayPoints": 108.24,
+      "headline": "All Heart 161.22 – Dimes McSorley 108.24",
+      "roast": "161.22–108.24, a margin of 52.98.\nDimes McSorley was favored by 9.61, 129.22 to 119.61, and scored 20.98 under 129.22. All Heart scored 41.61 over 119.61. Jameson Williams scored 31.5 against a 14.58 projection. Chris Olave scored 27.6 against a 13.99 projection. Chase Brown scored 21 against a 12.36 projection. Bucky Irving scored 9.8 against a 20.28 projection. Saquon Barkley scored 6.1 against a 13.32 projection. Dimes McSorley is 8-6, the 3 seed. All Heart is 7-7 with 1676.64 points and out.",
       "projection": {
-        "home": 116.58,
-        "away": 120.85
+        "home": 119.61,
+        "away": 129.22
       },
-      "tag": "UPSET ALERT: All Heart was favored by 4.27 and lost by 23.64."
+      "tag": "UPSET ALERT: Dimes McSorley was favored by 9.61 and lost by 52.98."
+    },
+    {
+      "matchupId": "2026-mp14-2v11",
+      "homeTeamId": 2,
+      "awayTeamId": 11,
+      "homePoints": 99.24,
+      "awayPoints": 114.58,
+      "headline": "Jahmyr I Go Again 99.24 – Kabul FC 114.58",
+      "roast": "114.58–99.24, a margin of 15.34.\nKabul FC was favored by 8.60, 120.33 to 111.73, and won by 15.34. Jahmyr I Go Again scored 12.49 under 111.73. Kabul FC scored 5.75 under 120.33. Kyren Williams scored 3.5 against a 12.18 projection. Chuba Hubbard scored 39.5 against a 22.57 projection. Mike Evans scored 2.8 against a 14.42 projection. Jahmyr I Go Again is 8-6, the 2 seed. The four-game win streak is over. Kabul FC is 7-7 with 1586.00 points, the lowest points total among the 7-7 teams, and out.",
+      "projection": {
+        "home": 111.73,
+        "away": 120.33
+      },
+      "tag": "NOTE: Kabul FC was favored by 8.60 and won by 15.34."
     }
   ]
 }
