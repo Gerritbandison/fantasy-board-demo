@@ -229,7 +229,9 @@ test("the season report uses final weeks only and public team names", () => {
   assert.match(story?.paragraphs.join(" ") ?? "", /Jadarian Price/);
   assert.match(story?.paragraphs.join(" ") ?? "", /Drake Maye/);
   assert.match(story?.paragraphs.join(" ") ?? "", /dropped on Nov 29/);
-  assert.equal(story?.facts[0], "4-9");
+  const mayePlayed = team(7).weekly.filter((week) => finalWeeks.includes(week.week) && !week.provisional);
+  const mayeRecord = `${mayePlayed.filter((week) => week.result === "W").length}-${mayePlayed.filter((week) => week.result === "L").length}`;
+  assert.equal(story?.facts[0], mayeRecord);
   for (const row of report.stories) {
     assert.equal(hasOtherRawName(row.name), false);
     assert.equal(row.paragraphs.join(" ").includes("z-score"), false);

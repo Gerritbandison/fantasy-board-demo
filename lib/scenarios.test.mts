@@ -37,6 +37,26 @@ function setup(): ScenarioSetup {
 
 test("the board uses the league file for records, points, names, and the Week 14 games", () => {
   const board = setup();
+  if (board.games.length === 0) {
+    assert.equal(board.season, 2026);
+    assert.equal(board.throughWeek, board.scenarioWeek - 1);
+    assert.ok(board.scenarioWeek > board.regularSeasonWeeks);
+    for (const row of board.teams) {
+      assert.equal(row.scores.length, board.throughWeek);
+      const sum = row.scores.reduce((total, score) => total + score, 0);
+      assert.ok(Math.abs(sum - row.pf) < 0.02, `${row.name} scores sum ${sum}`);
+    }
+    const order = standingsOrder(board);
+    const briefs = teamBriefs(board);
+    order.forEach((row, index) => {
+      assert.equal(briefs.find((brief) => brief.id === row.id)?.fate, index < board.playoffSpots ? "clinched" : "eliminated", row.name);
+    });
+    assert.deepEqual(
+      order.slice(0, board.playoffSpots).map((row) => row.id),
+      [BIBI, JAHMYR, DIMES, CHEWY],
+    );
+    return;
+  }
   assert.equal(board.season, 2026);
   assert.equal(board.throughWeek, 13);
   assert.equal(board.scenarioWeek, 14);
@@ -108,6 +128,16 @@ test("wins, then points for, and a tie adds no win", () => {
 
 test("Chewy's is out on wins only when he loses and Easy Peasy wins", () => {
   const board = setup();
+  if (board.games.length === 0) {
+    const briefs = teamBriefs(board);
+    assert.equal(briefs.find((row) => row.id === BIBI)?.fate, "clinched");
+    assert.equal(briefs.find((row) => row.id === CHEWY)?.fate, "clinched");
+    assert.equal(briefs.find((row) => row.id === EASY)?.fate, "eliminated");
+    assert.equal(briefs.find((row) => row.id === SMERT)?.fate, "eliminated");
+    assert.equal(briefs.find((row) => row.id === MAYE)?.fate, "eliminated");
+    assert.equal(featuredFacts(board), null);
+    return;
+  }
   const chewyGame = board.games.findIndex((game) => game.homeId === CHEWY || game.awayId === CHEWY);
   const easyGame = board.games.findIndex((game) => game.homeId === EASY || game.awayId === EASY);
   for (const winners of winnerMasks(board)) {
@@ -154,6 +184,14 @@ test("Chewy's is out on wins only when he loses and Easy Peasy wins", () => {
 
 test("the two-game sheet is the four results, with Chewy's odds from the league file", () => {
   const board = setup();
+  if (board.games.length === 0) {
+    assert.equal(scenarioSheet(board, { n: 200, seed: 7 }), null);
+    const description = scenarioDescription(board);
+    assert.match(description, /regular season is over/i);
+    assert.match(description, /scored more points/);
+    assert.equal(hasOtherRawName(description), false);
+    return;
+  }
   const easyGame = board.games.findIndex((game) => game.homeId === EASY || game.awayId === EASY);
   const seasonMaye = winProb(board, easyGame, MAYE, "season");
   const espnMaye = winProb(board, easyGame, MAYE, "espn");
@@ -274,6 +312,39 @@ test("the two-game sheet is the four results, with Chewy's odds from the league 
 
 test("every team gets a plain card, ordered by how close the week still is", () => {
   const board = setup();
+  if (board.games.length === 0) {
+    const plain = plainScenarios(board, { n: 200, seed: 7 });
+    const order = standingsOrder(board);
+    assert.deepEqual(
+      plain.cards.map((card) => card.id),
+      order.slice(0, board.playoffSpots).map((row) => row.id),
+    );
+    assert.deepEqual(
+      plain.done.map((card) => card.id),
+      order.slice(board.playoffSpots).map((row) => row.id),
+    );
+    assert.deepEqual(plain.sweatingNames, []);
+    for (const card of plain.cards) {
+      assert.equal(card.group, "in");
+      assert.equal(card.headline, "Already in");
+      assert.equal(card.chance, 1);
+    }
+    for (const card of plain.done) {
+      assert.equal(card.group, "done");
+      assert.equal(card.headline, "Done");
+      assert.equal(card.chance, 0);
+    }
+    const texts = [
+      scenarioDescription(board),
+      ...plain.cards.flatMap((item) => [item.headline, item.roast, item.name, ...item.checklist]),
+      ...plain.done.flatMap((item) => [item.headline, item.roast, item.name, ...item.checklist]),
+    ];
+    for (const text of texts) {
+      assert.equal(hasOtherRawName(text), false, text);
+      assert.doesNotMatch(text, /Gerrit/);
+    }
+    return;
+  }
   const plain = plainScenarios(board, { n: 8000, seed: 7 });
   assert.deepEqual(
     plain.cards.map((card) => card.id),

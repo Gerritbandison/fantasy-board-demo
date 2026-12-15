@@ -48,7 +48,9 @@ export default function ScenariosPage() {
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Last week of the regular season. Four teams make the playoffs. Most wins gets in. If two teams finish with the same number of wins, the one that scored more points takes the spot.{" "}
+          {setup.games.length === 0
+            ? `The regular season is over. Four teams are in. Week ${setup.scenarioWeek} is the first playoff round. Most wins got in. If two teams finished with the same number of wins, the one that scored more points took the spot. `
+            : "Last week of the regular season. Four teams make the playoffs. Most wins gets in. If two teams finish with the same number of wins, the one that scored more points takes the spot. "}
           <Link href="/squads" className="font-semibold whitespace-nowrap text-navy underline decoration-gold decoration-2 underline-offset-4">
             Who&apos;s got the best squad
           </Link>{" "}

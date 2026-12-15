@@ -91,8 +91,12 @@ function TeamCard({ card }: { card: PlainCard }) {
           </Link>
           <p className="mt-0.5 text-sm text-slate-600">
             <span className="font-semibold tabular-nums">{card.record}</span>
-            <span className="text-slate-400"> · </span>
-            Playing {card.opponentName}
+            {card.opponentName ? (
+              <>
+                <span className="text-slate-400"> · </span>
+                Playing {card.opponentName}
+              </>
+            ) : null}
           </p>
         </div>
         <p className="font-display text-3xl leading-none font-extrabold text-navy tabular-nums">{card.chanceLabel}</p>
