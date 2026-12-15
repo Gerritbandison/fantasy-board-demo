@@ -1,12 +1,12 @@
 {
  "scope": "all-time (2020–2026)",
  "meta": {
-  "generatedAt": "2026-10-29T00:21:34-04:00",
+  "generatedAt": "2026-12-15T09:15:00-05:00",
   "leagueId": "12115010",
   "leagueName": "Chicken",
   "scope": "all-time (2020–2026)",
-  "scopeLabel": "All-time: 2020 through 2026 week 13. Week 14 is in progress as of 2026-12-13 11:58 PM ET (Sunday night; Sunday games, including Sunday night, are done, and Monday night has not been played) and is not in this file.",
-  "source": "Flaim Fantasy (ESPN) get_matchups for 2020-2025 (every scoring week); 2026 weeks 1-7 from league-all-teams.json; 2026 week 8 finals from matchups-w8 on 2026-11-04; 2026 week 9 finals from matchups-w9 on 2026-11-10; 2026 week 10 finals from the Flaim ESPN digest on 2026-11-17. 2026 week 11 finals from the Flaim ESPN digest on 2026-11-24. 2026 week 12 finals from the Flaim ESPN digest on 2026-12-01. 2026 week 13 finals from the Flaim ESPN digest on 2026-12-08 are included. Week 14 is in progress as of 2026-12-13 11:58 PM ET (Sunday night; Sunday games, including Sunday night, are done, and Monday night has not been played) and is not included.",
+  "scopeLabel": "All-time: 2020 through 2026 week 14. Week 14 is final as of 2026-12-15 9:15 AM ET. Week 15 is the first playoff round and has not started, so it is not in this file.",
+  "source": "Flaim Fantasy (ESPN) get_matchups for 2020-2025 (every scoring week); 2026 weeks 1-7 from league-all-teams.json; 2026 week 8 finals from matchups-w8 on 2026-11-04; 2026 week 9 finals from matchups-w9 on 2026-11-10; 2026 week 10 finals from the Flaim ESPN digest on 2026-11-17. 2026 week 11 finals from the Flaim ESPN digest on 2026-11-24. 2026 week 12 finals from the Flaim ESPN digest on 2026-12-01. 2026 week 13 finals from the Flaim ESPN digest on 2026-12-08 are included. 2026 week 14 finals from the Flaim ESPN digest on 2026-12-15 are included. Week 15 has not started and is not included.",
   "seasonsCovered": [
    2020,
    2021,
@@ -23,16 +23,16 @@
    "2023": 80,
    "2024": 80,
    "2025": 80,
-   "2026": 65
+   "2026": 70
   },
-  "totalGames": 540,
+  "totalGames": 545,
   "earliestSeasonAvailable": 2020,
   "minGamesForEasiestOrNemesis": 3,
   "format": {
    "teams": 10,
    "regularSeasonWeeks": {
     "2020": 13,
-    "2026": "weeks 1-13 final in this file; week 14 is in progress as of 11:58 PM ET on 2026-12-13 (Sunday night; Sunday games, including Sunday night, are done, and Monday night has not been played) and is not included",
+    "2026": 14,
     "2021-2025": 14
    },
    "playoffs": "4-team winners bracket, two rounds. Semifinals are always two-week matchups (totals = sum of two weeks). Finals were two-week in 2020-2023 and single-week (week 17) in 2024-2025. Consolation ladders follow the same format. See each game scoringPeriods/twoWeekMatchup."
@@ -66,7 +66,8 @@
    "2026-12-08: Week 13 is final and included. Week 14 has not started as of 9:08 AM ET and is not included.",
    "2026-12-10: Week 14 is in progress (Thursday night, 11:51 PM ET). No Week 14 final is in this file.",
    "2026-12-13: Week 14 is in progress (Sunday late slate, 8:00 PM ET). The 1:00 PM and 4:00 PM games are final, and Sunday night and Monday night have not started. No Week 14 final is in this file.",
-   "2026-12-13: Week 14 is in progress after Sunday night (11:58 PM ET). Sunday games, including Sunday night, are done, and Monday night has not been played. No Week 14 final is in this file."
+   "2026-12-13: Week 14 is in progress after Sunday night (11:58 PM ET). Sunday games, including Sunday night, are done, and Monday night has not been played. No Week 14 final is in this file.",
+   "2026-12-15: Week 14 is final and included. Week 15 is the first playoff round (NFL scoring periods 15 and 16) and has not started, so it is not included."
   ],
   "championshipCheck": [
    {
@@ -18144,6 +18145,171 @@
    "awayEspnName": "All Heart",
    "awayDisplayName": "All Heart",
    "gameId": "2026-mp13-11v4"
+  },
+  {
+   "season": 2026,
+   "matchupPeriod": 14,
+   "scoringPeriods": [
+    14
+   ],
+   "isPlayoff": false,
+   "playoffTier": "NONE",
+   "isWinnersBracket": false,
+   "isChampionship": false,
+   "twoWeekMatchup": false,
+   "homeTeamId": 10,
+   "awayTeamId": 3,
+   "homeScore": 153.08,
+   "awayScore": 140.36,
+   "homeWeekly": {
+    "14": 153.08
+   },
+   "awayWeekly": {
+    "14": 140.36
+   },
+   "winner": "HOME",
+   "source": "Flaim ESPN digest 2026-12-15 (Week 14 final)",
+   "winnerTeamId": 10,
+   "loserTeamId": 3,
+   "isTie": false,
+   "margin": 12.72,
+   "homeEspnName": "Sandusky's Soldiers ",
+   "homeDisplayName": "Sandusky's Soldiers",
+   "awayEspnName": "Chewy's Warriors",
+   "awayDisplayName": "Chewy's Warriors",
+   "gameId": "2026-mp14-3v10"
+  },
+  {
+   "season": 2026,
+   "matchupPeriod": 14,
+   "scoringPeriods": [
+    14
+   ],
+   "isPlayoff": false,
+   "playoffTier": "NONE",
+   "isWinnersBracket": false,
+   "isChampionship": false,
+   "twoWeekMatchup": false,
+   "homeTeamId": 6,
+   "awayTeamId": 1,
+   "homeScore": 97.2,
+   "awayScore": 116.3,
+   "homeWeekly": {
+    "14": 97.2
+   },
+   "awayWeekly": {
+    "14": 116.3
+   },
+   "winner": "AWAY",
+   "source": "Flaim ESPN digest 2026-12-15 (Week 14 final)",
+   "winnerTeamId": 1,
+   "loserTeamId": 6,
+   "isTie": false,
+   "margin": 19.1,
+   "homeEspnName": "Smert Fellas",
+   "homeDisplayName": "Smert Fellas",
+   "awayEspnName": "Bibi's Boys X KASE Capital",
+   "awayDisplayName": "Bibi's Boys",
+   "gameId": "2026-mp14-1v6"
+  },
+  {
+   "season": 2026,
+   "matchupPeriod": 14,
+   "scoringPeriods": [
+    14
+   ],
+   "isPlayoff": false,
+   "playoffTier": "NONE",
+   "isWinnersBracket": false,
+   "isChampionship": false,
+   "twoWeekMatchup": false,
+   "homeTeamId": 5,
+   "awayTeamId": 7,
+   "homeScore": 120.94,
+   "awayScore": 150.54,
+   "homeWeekly": {
+    "14": 120.94
+   },
+   "awayWeekly": {
+    "14": 150.54
+   },
+   "winner": "AWAY",
+   "source": "Flaim ESPN digest 2026-12-15 (Week 14 final)",
+   "winnerTeamId": 7,
+   "loserTeamId": 5,
+   "isTie": false,
+   "margin": 29.6,
+   "homeEspnName": "Easy Peasy Lemon Squeezy",
+   "homeDisplayName": "Easy Peasy Lemon Squeezy",
+   "awayEspnName": "Maye i give you a blowj0b",
+   "awayDisplayName": "Maye i give you a blowj0b",
+   "gameId": "2026-mp14-5v7"
+  },
+  {
+   "season": 2026,
+   "matchupPeriod": 14,
+   "scoringPeriods": [
+    14
+   ],
+   "isPlayoff": false,
+   "playoffTier": "NONE",
+   "isWinnersBracket": false,
+   "isChampionship": false,
+   "twoWeekMatchup": false,
+   "homeTeamId": 4,
+   "awayTeamId": 8,
+   "homeScore": 161.22,
+   "awayScore": 108.24,
+   "homeWeekly": {
+    "14": 161.22
+   },
+   "awayWeekly": {
+    "14": 108.24
+   },
+   "winner": "HOME",
+   "source": "Flaim ESPN digest 2026-12-15 (Week 14 final)",
+   "winnerTeamId": 4,
+   "loserTeamId": 8,
+   "isTie": false,
+   "margin": 52.98,
+   "homeEspnName": "All Heart",
+   "homeDisplayName": "All Heart",
+   "awayEspnName": "Dimes McSorley",
+   "awayDisplayName": "Dimes McSorley",
+   "gameId": "2026-mp14-4v8"
+  },
+  {
+   "season": 2026,
+   "matchupPeriod": 14,
+   "scoringPeriods": [
+    14
+   ],
+   "isPlayoff": false,
+   "playoffTier": "NONE",
+   "isWinnersBracket": false,
+   "isChampionship": false,
+   "twoWeekMatchup": false,
+   "homeTeamId": 2,
+   "awayTeamId": 11,
+   "homeScore": 99.24,
+   "awayScore": 114.58,
+   "homeWeekly": {
+    "14": 99.24
+   },
+   "awayWeekly": {
+    "14": 114.58
+   },
+   "winner": "AWAY",
+   "source": "Flaim ESPN digest 2026-12-15 (Week 14 final)",
+   "winnerTeamId": 11,
+   "loserTeamId": 2,
+   "isTie": false,
+   "margin": 15.34,
+   "homeEspnName": "Jahmyr I Go Again",
+   "homeDisplayName": "Jahmyr I Go Again",
+   "awayEspnName": "Kabul FC",
+   "awayDisplayName": "Kabul FC",
+   "gameId": "2026-mp14-2v11"
   }
  ],
  "franchises": {
@@ -18189,17 +18355,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "62-46-0",
-    "wins": 62,
+    "games": 109,
+    "record": "63-46-0",
+    "wins": 63,
     "losses": 46,
     "ties": 0,
-    "regularSeasonRecord": "55-41-0",
-    "pointsFor": 14111.56,
-    "pointsAgainst": 13642.9,
-    "pointsPerWeek": 119.59,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 121.57,
+    "regularSeasonRecord": "56-41-0",
+    "pointsFor": 14227.86,
+    "pointsAgainst": 13740.1,
+    "pointsPerWeek": 119.56,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 121.52,
     "longestWinStreak": 7,
     "longestWinStreakRange": {
      "fromGameId": "2020-mp12-1v3",
@@ -18210,7 +18376,7 @@
      "fromGameId": "2023-mp06-1v6",
      "toGameId": "2023-mp11-1v4"
     },
-    "currentStreak": "W1"
+    "currentStreak": "W2"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -18245,21 +18411,21 @@
    "nemesis": {
     "opponentTeamId": 6,
     "opponentDisplayName": "Smert Fellas",
-    "record": "4-5-0",
-    "games": 9,
-    "winPct": 0.444,
-    "avgMargin": -19.32,
-    "pointsFor": 1055.2,
-    "pointsAgainst": 1229.12,
-    "longestWinStreak": 3,
+    "record": "5-5-0",
+    "games": 10,
+    "winPct": 0.5,
+    "avgMargin": -15.48,
+    "pointsFor": 1171.5,
+    "pointsAgainst": 1326.32,
+    "longestWinStreak": 4,
     "longestLosingStreak": 3,
     "lastMeeting": {
-     "gameId": "2026-mp05-1v6",
+     "gameId": "2026-mp14-1v6",
      "season": 2026,
-     "matchupPeriod": 5,
+     "matchupPeriod": 14,
      "result": "W",
-     "pointsFor": 117.06,
-     "pointsAgainst": 114.24,
+     "pointsFor": 116.3,
+     "pointsAgainst": 97.2,
      "playoffTier": "NONE"
     }
    },
@@ -18508,27 +18674,27 @@
      "opponentTeamId": 6,
      "opponentEspnName": "Smert Fellas",
      "opponentDisplayName": "Smert Fellas",
-     "games": 9,
-     "wins": 4,
+     "games": 10,
+     "wins": 5,
      "losses": 5,
      "ties": 0,
-     "record": "4-5-0",
-     "winPct": 0.444,
-     "pointsFor": 1055.2,
-     "pointsAgainst": 1229.12,
-     "avgMargin": -19.32,
-     "longestWinStreak": 3,
+     "record": "5-5-0",
+     "winPct": 0.5,
+     "pointsFor": 1171.5,
+     "pointsAgainst": 1326.32,
+     "avgMargin": -15.48,
+     "longestWinStreak": 4,
      "longestLosingStreak": 3,
-     "currentStreak": "W3",
-     "regularSeasonRecord": "3-4",
+     "currentStreak": "W4",
+     "regularSeasonRecord": "4-4",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-1v6",
+      "gameId": "2026-mp14-1v6",
       "season": 2026,
-      "matchupPeriod": 5,
+      "matchupPeriod": 14,
       "result": "W",
-      "pointsFor": 117.06,
-      "pointsAgainst": 114.24,
+      "pointsFor": 116.3,
+      "pointsAgainst": 97.2,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -18758,17 +18924,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "52-56-0",
+    "games": 109,
+    "record": "52-57-0",
     "wins": 52,
-    "losses": 56,
+    "losses": 57,
     "ties": 0,
-    "regularSeasonRecord": "46-50-0",
-    "pointsFor": 14168.14,
-    "pointsAgainst": 14250.32,
-    "pointsPerWeek": 120.07,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 121.44,
+    "regularSeasonRecord": "46-51-0",
+    "pointsFor": 14267.38,
+    "pointsAgainst": 14364.9,
+    "pointsPerWeek": 119.89,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 121.22,
     "longestWinStreak": 5,
     "longestWinStreakRange": {
      "fromGameId": "2020-mp07-2v7",
@@ -18779,7 +18945,7 @@
      "fromGameId": "2021-mp16-2v11",
      "toGameId": "2022-mp06-2v3"
     },
-    "currentStreak": "W4"
+    "currentStreak": "L1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -18793,21 +18959,21 @@
    "easiestOpponent": {
     "opponentTeamId": 11,
     "opponentDisplayName": "Kabul FC",
-    "record": "7-2-0",
-    "games": 9,
-    "winPct": 0.778,
-    "avgMargin": 21.61,
-    "pointsFor": 1318.92,
-    "pointsAgainst": 1124.46,
+    "record": "7-3-0",
+    "games": 10,
+    "winPct": 0.7,
+    "avgMargin": 17.91,
+    "pointsFor": 1418.16,
+    "pointsAgainst": 1239.04,
     "longestWinStreak": 6,
     "longestLosingStreak": 2,
     "lastMeeting": {
-     "gameId": "2026-mp05-2v11",
+     "gameId": "2026-mp14-2v11",
      "season": 2026,
-     "matchupPeriod": 5,
-     "result": "W",
-     "pointsFor": 149.72,
-     "pointsAgainst": 110.36,
+     "matchupPeriod": 14,
+     "result": "L",
+     "pointsFor": 99.24,
+     "pointsAgainst": 114.58,
      "playoffTier": "NONE"
     }
    },
@@ -19245,27 +19411,27 @@
      "opponentTeamId": 11,
      "opponentEspnName": "Kabul FC",
      "opponentDisplayName": "Kabul FC",
-     "games": 9,
+     "games": 10,
      "wins": 7,
-     "losses": 2,
+     "losses": 3,
      "ties": 0,
-     "record": "7-2-0",
-     "winPct": 0.778,
-     "pointsFor": 1318.92,
-     "pointsAgainst": 1124.46,
-     "avgMargin": 21.61,
+     "record": "7-3-0",
+     "winPct": 0.7,
+     "pointsFor": 1418.16,
+     "pointsAgainst": 1239.04,
+     "avgMargin": 17.91,
      "longestWinStreak": 6,
      "longestLosingStreak": 2,
-     "currentStreak": "W6",
-     "regularSeasonRecord": "6-1",
+     "currentStreak": "L1",
+     "regularSeasonRecord": "6-2",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-2v11",
+      "gameId": "2026-mp14-2v11",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "W",
-      "pointsFor": 149.72,
-      "pointsAgainst": 110.36,
+      "matchupPeriod": 14,
+      "result": "L",
+      "pointsFor": 99.24,
+      "pointsAgainst": 114.58,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -19276,11 +19442,11 @@
       "twoWeekMatchup": false
      },
      "worstLoss": {
-      "gameId": "2021-mp16-2v11",
-      "pointsFor": 191.6,
-      "pointsAgainst": 199.38,
-      "margin": -7.78,
-      "twoWeekMatchup": true
+      "gameId": "2026-mp14-2v11",
+      "pointsFor": 99.24,
+      "pointsAgainst": 114.58,
+      "margin": -15.34,
+      "twoWeekMatchup": false
      }
     }
    }
@@ -19327,17 +19493,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "56-52-0",
+    "games": 109,
+    "record": "56-53-0",
     "wins": 56,
-    "losses": 52,
+    "losses": 53,
     "ties": 0,
-    "regularSeasonRecord": "51-45-0",
-    "pointsFor": 14670.12,
-    "pointsAgainst": 14293.76,
-    "pointsPerWeek": 124.32,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 125.62,
+    "regularSeasonRecord": "51-46-0",
+    "pointsFor": 14810.48,
+    "pointsAgainst": 14446.84,
+    "pointsPerWeek": 124.46,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 125.77,
     "longestWinStreak": 6,
     "longestWinStreakRange": {
      "fromGameId": "2025-mp10-3v5",
@@ -19348,7 +19514,7 @@
      "fromGameId": "2020-mp02-3v11",
      "toGameId": "2020-mp04-3v7"
     },
-    "currentStreak": "L1"
+    "currentStreak": "L2"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -19772,27 +19938,27 @@
      "opponentTeamId": 10,
      "opponentEspnName": "Sandusky's Soldiers ",
      "opponentDisplayName": "Sandusky's Soldiers",
-     "games": 8,
+     "games": 9,
      "wins": 6,
-     "losses": 2,
+     "losses": 3,
      "ties": 0,
-     "record": "6-2-0",
-     "winPct": 0.75,
-     "pointsFor": 1219.1,
-     "pointsAgainst": 1146.92,
-     "avgMargin": 9.02,
+     "record": "6-3-0",
+     "winPct": 0.667,
+     "pointsFor": 1359.46,
+     "pointsAgainst": 1300,
+     "avgMargin": 6.61,
      "longestWinStreak": 3,
      "longestLosingStreak": 1,
-     "currentStreak": "W1",
-     "regularSeasonRecord": "5-2",
+     "currentStreak": "L1",
+     "regularSeasonRecord": "5-3",
      "playoffMeetings": 1,
      "lastMeeting": {
-      "gameId": "2026-mp05-3v10",
+      "gameId": "2026-mp14-3v10",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "W",
-      "pointsFor": 180.28,
-      "pointsAgainst": 146.68,
+      "matchupPeriod": 14,
+      "result": "L",
+      "pointsFor": 140.36,
+      "pointsAgainst": 153.08,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -19896,17 +20062,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "55-53-0",
-    "wins": 55,
+    "games": 109,
+    "record": "56-53-0",
+    "wins": 56,
     "losses": 53,
     "ties": 0,
-    "regularSeasonRecord": "50-46-0",
-    "pointsFor": 14269.88,
-    "pointsAgainst": 14199.58,
-    "pointsPerWeek": 120.93,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 121.49,
+    "regularSeasonRecord": "51-46-0",
+    "pointsFor": 14431.1,
+    "pointsAgainst": 14307.82,
+    "pointsPerWeek": 121.27,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 121.9,
     "longestWinStreak": 5,
     "longestWinStreakRange": {
      "fromGameId": "2024-mp01-4v8",
@@ -19917,7 +20083,7 @@
      "fromGameId": "2021-mp09-4v8",
      "toGameId": "2021-mp14-3v4"
     },
-    "currentStreak": "L3"
+    "currentStreak": "W1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -20299,27 +20465,27 @@
      "opponentTeamId": 8,
      "opponentEspnName": "Dimes McSorley",
      "opponentDisplayName": "Dimes McSorley",
-     "games": 15,
-     "wins": 9,
+     "games": 16,
+     "wins": 10,
      "losses": 6,
      "ties": 0,
-     "record": "9-6-0",
-     "winPct": 0.6,
-     "pointsFor": 2162.62,
-     "pointsAgainst": 2015.6,
-     "avgMargin": 9.8,
+     "record": "10-6-0",
+     "winPct": 0.625,
+     "pointsFor": 2323.84,
+     "pointsAgainst": 2123.84,
+     "avgMargin": 12.5,
      "longestWinStreak": 3,
      "longestLosingStreak": 2,
-     "currentStreak": "L1",
-     "regularSeasonRecord": "7-6",
+     "currentStreak": "W1",
+     "regularSeasonRecord": "8-6",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-4v8",
+      "gameId": "2026-mp14-4v8",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "L",
-      "pointsFor": 112.7,
-      "pointsAgainst": 141.64,
+      "matchupPeriod": 14,
+      "result": "W",
+      "pointsFor": 161.22,
+      "pointsAgainst": 108.24,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -20465,17 +20631,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "54-54-0",
+    "games": 109,
+    "record": "54-55-0",
     "wins": 54,
-    "losses": 54,
+    "losses": 55,
     "ties": 0,
-    "regularSeasonRecord": "45-51-0",
-    "pointsFor": 14211.54,
-    "pointsAgainst": 14705.98,
+    "regularSeasonRecord": "45-52-0",
+    "pointsFor": 14332.48,
+    "pointsAgainst": 14856.52,
     "pointsPerWeek": 120.44,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 119.66,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 119.68,
     "longestWinStreak": 5,
     "longestWinStreakRange": {
      "fromGameId": "2021-mp04-5v8",
@@ -20486,7 +20652,7 @@
      "fromGameId": "2022-mp07-2v5",
      "toGameId": "2022-mp12-1v5"
     },
-    "currentStreak": "W1"
+    "currentStreak": "L1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -20519,23 +20685,23 @@
     }
    },
    "nemesis": {
-    "opponentTeamId": 1,
-    "opponentDisplayName": "Bibi's Boys",
-    "record": "4-9-0",
-    "games": 13,
-    "winPct": 0.308,
-    "avgMargin": -11.48,
-    "pointsFor": 1496.76,
-    "pointsAgainst": 1645.96,
-    "longestWinStreak": 3,
+    "opponentTeamId": 7,
+    "opponentDisplayName": "Maye i give you a blowj0b",
+    "record": "5-12-0",
+    "games": 17,
+    "winPct": 0.294,
+    "avgMargin": -17.8,
+    "pointsFor": 2483.16,
+    "pointsAgainst": 2785.84,
+    "longestWinStreak": 2,
     "longestLosingStreak": 4,
     "lastMeeting": {
-     "gameId": "2026-mp06-1v5",
+     "gameId": "2026-mp14-5v7",
      "season": 2026,
-     "matchupPeriod": 6,
+     "matchupPeriod": 14,
      "result": "L",
-     "pointsFor": 88.3,
-     "pointsAgainst": 119.04,
+     "pointsFor": 120.94,
+     "pointsAgainst": 150.54,
      "playoffTier": "NONE"
     }
    },
@@ -20826,27 +20992,27 @@
      "opponentTeamId": 7,
      "opponentEspnName": "Maye i give you a blowj0b",
      "opponentDisplayName": "Maye i give you a blowj0b",
-     "games": 16,
+     "games": 17,
      "wins": 5,
-     "losses": 11,
+     "losses": 12,
      "ties": 0,
-     "record": "5-11-0",
-     "winPct": 0.312,
-     "pointsFor": 2362.22,
-     "pointsAgainst": 2635.3,
-     "avgMargin": -17.07,
+     "record": "5-12-0",
+     "winPct": 0.294,
+     "pointsFor": 2483.16,
+     "pointsAgainst": 2785.84,
+     "avgMargin": -17.8,
      "longestWinStreak": 2,
      "longestLosingStreak": 4,
-     "currentStreak": "L2",
-     "regularSeasonRecord": "3-10",
+     "currentStreak": "L3",
+     "regularSeasonRecord": "3-11",
      "playoffMeetings": 3,
      "lastMeeting": {
-      "gameId": "2026-mp05-5v7",
+      "gameId": "2026-mp14-5v7",
       "season": 2026,
-      "matchupPeriod": 5,
+      "matchupPeriod": 14,
       "result": "L",
-      "pointsFor": 160.1,
-      "pointsAgainst": 168.96,
+      "pointsFor": 120.94,
+      "pointsAgainst": 150.54,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -21034,17 +21200,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "60-48-0",
+    "games": 109,
+    "record": "60-49-0",
     "wins": 60,
-    "losses": 48,
+    "losses": 49,
     "ties": 0,
-    "regularSeasonRecord": "53-43-0",
-    "pointsFor": 14237.8,
-    "pointsAgainst": 13706.38,
-    "pointsPerWeek": 120.66,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 120.15,
+    "regularSeasonRecord": "53-44-0",
+    "pointsFor": 14335,
+    "pointsAgainst": 13822.68,
+    "pointsPerWeek": 120.46,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 119.91,
     "longestWinStreak": 6,
     "longestWinStreakRange": {
      "fromGameId": "2020-mp13-4v6",
@@ -21055,7 +21221,7 @@
      "fromGameId": "2025-mp02-4v6",
      "toGameId": "2025-mp07-3v6"
     },
-    "currentStreak": "L1"
+    "currentStreak": "L2"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -21185,27 +21351,27 @@
      "opponentTeamId": 1,
      "opponentEspnName": "Bibi's Boys X KASE Capital",
      "opponentDisplayName": "Bibi's Boys",
-     "games": 9,
+     "games": 10,
      "wins": 5,
-     "losses": 4,
+     "losses": 5,
      "ties": 0,
-     "record": "5-4-0",
-     "winPct": 0.556,
-     "pointsFor": 1229.12,
-     "pointsAgainst": 1055.2,
-     "avgMargin": 19.32,
+     "record": "5-5-0",
+     "winPct": 0.5,
+     "pointsFor": 1326.32,
+     "pointsAgainst": 1171.5,
+     "avgMargin": 15.48,
      "longestWinStreak": 3,
-     "longestLosingStreak": 3,
-     "currentStreak": "L3",
-     "regularSeasonRecord": "4-3",
+     "longestLosingStreak": 4,
+     "currentStreak": "L4",
+     "regularSeasonRecord": "4-4",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-1v6",
+      "gameId": "2026-mp14-1v6",
       "season": 2026,
-      "matchupPeriod": 5,
+      "matchupPeriod": 14,
       "result": "L",
-      "pointsFor": 114.24,
-      "pointsAgainst": 117.06,
+      "pointsFor": 97.2,
+      "pointsAgainst": 116.3,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -21426,11 +21592,11 @@
       "twoWeekMatchup": false
      },
      "worstLoss": {
-      "gameId": "2021-mp15-6v7",
-      "pointsFor": 200.46,
-      "pointsAgainst": 231.9,
-      "margin": -31.44,
-      "twoWeekMatchup": true
+      "gameId": "2026-mp09-6v7",
+      "pointsFor": 93.6,
+      "pointsAgainst": 129.06,
+      "margin": -35.46,
+      "twoWeekMatchup": false
      }
     },
     "8": {
@@ -21603,17 +21769,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "58-50-0",
-    "wins": 58,
+    "games": 109,
+    "record": "59-50-0",
+    "wins": 59,
     "losses": 50,
     "ties": 0,
-    "regularSeasonRecord": "52-44-0",
-    "pointsFor": 14683.18,
-    "pointsAgainst": 14239.32,
-    "pointsPerWeek": 124.43,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 123.97,
+    "regularSeasonRecord": "53-44-0",
+    "pointsFor": 14833.72,
+    "pointsAgainst": 14360.26,
+    "pointsPerWeek": 124.65,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 124.24,
     "longestWinStreak": 8,
     "longestWinStreakRange": {
      "fromGameId": "2023-mp05-7v10",
@@ -21624,7 +21790,7 @@
      "fromGameId": "2022-mp05-7v10",
      "toGameId": "2022-mp10-1v7"
     },
-    "currentStreak": "L4"
+    "currentStreak": "W1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -21636,23 +21802,23 @@
     "consolationRecord": "4-3"
    },
    "easiestOpponent": {
-    "opponentTeamId": 3,
-    "opponentDisplayName": "Chewy's Warriors",
-    "record": "9-4-0",
-    "games": 13,
-    "winPct": 0.692,
-    "avgMargin": 9.68,
-    "pointsFor": 1726.42,
-    "pointsAgainst": 1600.62,
-    "longestWinStreak": 6,
+    "opponentTeamId": 5,
+    "opponentDisplayName": "Easy Peasy Lemon Squeezy",
+    "record": "12-5-0",
+    "games": 17,
+    "winPct": 0.706,
+    "avgMargin": 17.8,
+    "pointsFor": 2785.84,
+    "pointsAgainst": 2483.16,
+    "longestWinStreak": 4,
     "longestLosingStreak": 2,
     "lastMeeting": {
-     "gameId": "2026-mp06-3v7",
+     "gameId": "2026-mp14-5v7",
      "season": 2026,
-     "matchupPeriod": 6,
-     "result": "L",
-     "pointsFor": 121.4,
-     "pointsAgainst": 142.72,
+     "matchupPeriod": 14,
+     "result": "W",
+     "pointsFor": 150.54,
+     "pointsAgainst": 120.94,
      "playoffTier": "NONE"
     }
    },
@@ -21922,27 +22088,27 @@
      "opponentTeamId": 5,
      "opponentEspnName": "Easy Peasy Lemon Squeezy",
      "opponentDisplayName": "Easy Peasy Lemon Squeezy",
-     "games": 16,
-     "wins": 11,
+     "games": 17,
+     "wins": 12,
      "losses": 5,
      "ties": 0,
-     "record": "11-5-0",
-     "winPct": 0.688,
-     "pointsFor": 2635.3,
-     "pointsAgainst": 2362.22,
-     "avgMargin": 17.07,
+     "record": "12-5-0",
+     "winPct": 0.706,
+     "pointsFor": 2785.84,
+     "pointsAgainst": 2483.16,
+     "avgMargin": 17.8,
      "longestWinStreak": 4,
      "longestLosingStreak": 2,
-     "currentStreak": "W2",
-     "regularSeasonRecord": "10-3",
+     "currentStreak": "W3",
+     "regularSeasonRecord": "11-3",
      "playoffMeetings": 3,
      "lastMeeting": {
-      "gameId": "2026-mp05-5v7",
+      "gameId": "2026-mp14-5v7",
       "season": 2026,
-      "matchupPeriod": 5,
+      "matchupPeriod": 14,
       "result": "W",
-      "pointsFor": 168.96,
-      "pointsAgainst": 160.1,
+      "pointsFor": 150.54,
+      "pointsAgainst": 120.94,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -21988,11 +22154,11 @@
       "playoffTier": "NONE"
      },
      "biggestWin": {
-      "gameId": "2021-mp15-6v7",
-      "pointsFor": 231.9,
-      "pointsAgainst": 200.46,
-      "margin": 31.44,
-      "twoWeekMatchup": true
+      "gameId": "2026-mp09-6v7",
+      "pointsFor": 129.06,
+      "pointsAgainst": 93.6,
+      "margin": 35.46,
+      "twoWeekMatchup": false
      },
      "worstLoss": {
       "gameId": "2024-mp09-6v7",
@@ -22172,17 +22338,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "49-59-0",
+    "games": 109,
+    "record": "49-60-0",
     "wins": 49,
-    "losses": 59,
+    "losses": 60,
     "ties": 0,
-    "regularSeasonRecord": "46-50-0",
-    "pointsFor": 14028.48,
-    "pointsAgainst": 14078.9,
-    "pointsPerWeek": 118.89,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 120.52,
+    "regularSeasonRecord": "46-51-0",
+    "pointsFor": 14136.72,
+    "pointsAgainst": 14240.12,
+    "pointsPerWeek": 118.8,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 120.39,
     "longestWinStreak": 9,
     "longestWinStreakRange": {
      "fromGameId": "2024-mp09-4v8",
@@ -22193,7 +22359,7 @@
      "fromGameId": "2020-mp14-6v8",
      "toGameId": "2021-mp05-6v8"
     },
-    "currentStreak": "W3"
+    "currentStreak": "L1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -22449,27 +22615,27 @@
      "opponentTeamId": 4,
      "opponentEspnName": "All Heart",
      "opponentDisplayName": "All Heart",
-     "games": 15,
+     "games": 16,
      "wins": 6,
-     "losses": 9,
+     "losses": 10,
      "ties": 0,
-     "record": "6-9-0",
-     "winPct": 0.4,
-     "pointsFor": 2015.6,
-     "pointsAgainst": 2162.62,
-     "avgMargin": -9.8,
+     "record": "6-10-0",
+     "winPct": 0.375,
+     "pointsFor": 2123.84,
+     "pointsAgainst": 2323.84,
+     "avgMargin": -12.5,
      "longestWinStreak": 2,
      "longestLosingStreak": 3,
-     "currentStreak": "W1",
-     "regularSeasonRecord": "6-7",
+     "currentStreak": "L1",
+     "regularSeasonRecord": "6-8",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-4v8",
+      "gameId": "2026-mp14-4v8",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "W",
-      "pointsFor": 141.64,
-      "pointsAgainst": 112.7,
+      "matchupPeriod": 14,
+      "result": "L",
+      "pointsFor": 108.24,
+      "pointsAgainst": 161.22,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -22741,17 +22907,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "57-51-0",
-    "wins": 57,
+    "games": 109,
+    "record": "58-51-0",
+    "wins": 58,
     "losses": 51,
     "ties": 0,
-    "regularSeasonRecord": "50-46-0",
-    "pointsFor": 14164.2,
-    "pointsAgainst": 13947.4,
-    "pointsPerWeek": 120.04,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 119.04,
+    "regularSeasonRecord": "51-46-0",
+    "pointsFor": 14317.28,
+    "pointsAgainst": 14087.76,
+    "pointsPerWeek": 120.31,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 119.39,
     "longestWinStreak": 6,
     "longestWinStreakRange": {
      "fromGameId": "2024-mp15-10v11",
@@ -22762,7 +22928,7 @@
      "fromGameId": "2024-mp10-8v10",
      "toGameId": "2024-mp14-5v10"
     },
-    "currentStreak": "L1"
+    "currentStreak": "W1"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -22795,23 +22961,23 @@
     }
    },
    "nemesis": {
-    "opponentTeamId": 3,
-    "opponentDisplayName": "Chewy's Warriors",
-    "record": "2-6-0",
-    "games": 8,
-    "winPct": 0.25,
-    "avgMargin": -9.02,
-    "pointsFor": 1146.92,
-    "pointsAgainst": 1219.1,
+    "opponentTeamId": 5,
+    "opponentDisplayName": "Easy Peasy Lemon Squeezy",
+    "record": "4-8-0",
+    "games": 12,
+    "winPct": 0.333,
+    "avgMargin": -10.97,
+    "pointsFor": 1588.08,
+    "pointsAgainst": 1719.72,
     "longestWinStreak": 1,
     "longestLosingStreak": 3,
     "lastMeeting": {
-     "gameId": "2026-mp05-3v10",
+     "gameId": "2026-mp13-5v10",
      "season": 2026,
-     "matchupPeriod": 5,
+     "matchupPeriod": 13,
      "result": "L",
-     "pointsFor": 146.68,
-     "pointsAgainst": 180.28,
+     "pointsFor": 125.94,
+     "pointsAgainst": 126.58,
      "playoffTier": "NONE"
     }
    },
@@ -22976,27 +23142,27 @@
      "opponentTeamId": 3,
      "opponentEspnName": "Chewy's Warriors",
      "opponentDisplayName": "Chewy's Warriors",
-     "games": 8,
-     "wins": 2,
+     "games": 9,
+     "wins": 3,
      "losses": 6,
      "ties": 0,
-     "record": "2-6-0",
-     "winPct": 0.25,
-     "pointsFor": 1146.92,
-     "pointsAgainst": 1219.1,
-     "avgMargin": -9.02,
+     "record": "3-6-0",
+     "winPct": 0.333,
+     "pointsFor": 1300,
+     "pointsAgainst": 1359.46,
+     "avgMargin": -6.61,
      "longestWinStreak": 1,
      "longestLosingStreak": 3,
-     "currentStreak": "L1",
-     "regularSeasonRecord": "2-5",
+     "currentStreak": "W1",
+     "regularSeasonRecord": "3-5",
      "playoffMeetings": 1,
      "lastMeeting": {
-      "gameId": "2026-mp05-3v10",
+      "gameId": "2026-mp14-3v10",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "L",
-      "pointsFor": 146.68,
-      "pointsAgainst": 180.28,
+      "matchupPeriod": 14,
+      "result": "W",
+      "pointsFor": 153.08,
+      "pointsAgainst": 140.36,
       "playoffTier": "NONE"
      },
      "biggestWin": {
@@ -23310,17 +23476,17 @@
     }
    ],
    "allTime": {
-    "games": 108,
-    "record": "37-71-0",
-    "wins": 37,
+    "games": 109,
+    "record": "38-71-0",
+    "wins": 38,
     "losses": 71,
     "ties": 0,
-    "regularSeasonRecord": "32-64-0",
-    "pointsFor": 12895.94,
-    "pointsAgainst": 14376.3,
-    "pointsPerWeek": 109.29,
-    "weeksPlayed": 118,
-    "regularSeasonPointsPerGame": 110.99,
+    "regularSeasonRecord": "33-64-0",
+    "pointsFor": 13010.52,
+    "pointsAgainst": 14475.54,
+    "pointsPerWeek": 109.33,
+    "weeksPlayed": 119,
+    "regularSeasonPointsPerGame": 111.02,
     "longestWinStreak": 2,
     "longestWinStreakRange": {
      "fromGameId": "2020-mp02-3v11",
@@ -23331,7 +23497,7 @@
      "fromGameId": "2022-mp10-2v11",
      "toGameId": "2023-mp06-10v11"
     },
-    "currentStreak": "W1"
+    "currentStreak": "W2"
    },
    "playoffRecord": {
     "note": "Winners-bracket games only (two-week rounds count as one game). Consolation-ladder games excluded.",
@@ -23503,35 +23669,35 @@
      "opponentTeamId": 2,
      "opponentEspnName": "Jahmyr I Go Again",
      "opponentDisplayName": "Jahmyr I Go Again",
-     "games": 9,
-     "wins": 2,
+     "games": 10,
+     "wins": 3,
      "losses": 7,
      "ties": 0,
-     "record": "2-7-0",
-     "winPct": 0.222,
-     "pointsFor": 1124.46,
-     "pointsAgainst": 1318.92,
-     "avgMargin": -21.61,
+     "record": "3-7-0",
+     "winPct": 0.3,
+     "pointsFor": 1239.04,
+     "pointsAgainst": 1418.16,
+     "avgMargin": -17.91,
      "longestWinStreak": 2,
      "longestLosingStreak": 6,
-     "currentStreak": "L6",
-     "regularSeasonRecord": "1-6",
+     "currentStreak": "W1",
+     "regularSeasonRecord": "2-6",
      "playoffMeetings": 2,
      "lastMeeting": {
-      "gameId": "2026-mp05-2v11",
+      "gameId": "2026-mp14-2v11",
       "season": 2026,
-      "matchupPeriod": 5,
-      "result": "L",
-      "pointsFor": 110.36,
-      "pointsAgainst": 149.72,
+      "matchupPeriod": 14,
+      "result": "W",
+      "pointsFor": 114.58,
+      "pointsAgainst": 99.24,
       "playoffTier": "NONE"
      },
      "biggestWin": {
-      "gameId": "2021-mp16-2v11",
-      "pointsFor": 199.38,
-      "pointsAgainst": 191.6,
-      "margin": 7.78,
-      "twoWeekMatchup": true
+      "gameId": "2026-mp14-2v11",
+      "pointsFor": 114.58,
+      "pointsAgainst": 99.24,
+      "margin": 15.34,
+      "twoWeekMatchup": false
      },
      "worstLoss": {
       "gameId": "2023-mp10-2v11",
@@ -24540,7 +24706,7 @@
     }
    }
   ],
-  "streakNote": "Streaks run chronologically across seasons (2020 through 2026 week 13), including playoff and consolation games. Week 14 is in progress as of 11:58 PM ET on 2026-12-13 (Sunday night; Sunday games, including Sunday night, are done, and Monday night has not been played) and is not in this file.",
+  "streakNote": "Streaks run chronologically across seasons (2020 through 2026 week 14), including playoff and consolation games. Week 14 is final as of 9:15 AM ET on 2026-12-15. Week 15 has not started and is not in this file.",
   "mostPlayedRivalry": [
    {
     "teamA": 1,
@@ -24931,5 +25097,5 @@
    }
   ]
  },
- "streakNote": "Streaks run chronologically across seasons (2020 through 2026 week 13), including playoff and consolation games. Week 14 is in progress as of 11:58 PM ET on 2026-12-13 (Sunday night; Sunday games, including Sunday night, are done, and Monday night has not been played) and is not in this file."
+ "streakNote": "Streaks run chronologically across seasons (2020 through 2026 week 14), including playoff and consolation games. Week 14 is final as of 9:15 AM ET on 2026-12-15. Week 15 has not started and is not in this file."
 }
