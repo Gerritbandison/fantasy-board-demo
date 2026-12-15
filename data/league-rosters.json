@@ -1234,7 +1234,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "SF",
-      "inj": null,
+      "inj": "Questionable",
       "own": 82.92,
       "gp": 8
     },
@@ -1396,7 +1396,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "PIT",
-      "inj": "Questionable",
+      "inj": null,
       "own": 59.33,
       "gp": 9
     },
@@ -1558,7 +1558,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "JAX",
-      "inj": "Questionable",
+      "inj": null,
       "own": 94.16,
       "gp": 10
     },
@@ -1568,7 +1568,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "SF",
-      "inj": null,
+      "inj": "Questionable",
       "own": 93.47,
       "gp": 9
     },

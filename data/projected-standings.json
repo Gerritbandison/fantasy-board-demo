@@ -1,10 +1,10 @@
 {
-  "asOf": "Dec 13, 2026, 11:58 PM EST. Records through Week 13 final. Week 14 in progress. Sunday games, including Sunday night, are done. Monday night has not been played.",
+  "asOf": "Dec 14, 2026, 11:55 PM EST. Records through Week 13 final. Week 14 in progress. Monday night is done. Every projection equals current points, and ESPN has not finalized the week.",
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "tiebreak": "Wins, then total points for. A tie adds no win.",
   "week8Treatment": "Week 13 is final and already in the record. Week 14 is in progress, so the simulator uses the live score and updated ESPN projection without double-counting the game. Baseline: ESPN setting, nothing locked, 8,000 runs, seed 7.",
-  "method": "Same model as the playoff simulator (data/playoff-model.json): ESPN projection plus each team's bias, normal noise, 8,000 seeded runs. Counted games, including final Weeks 8 through 13, are not simulated again. Week 13 finals are the Dec 8 Tuesday pull. Week 14 projections and live Sunday night scores are the 2026-12-13 11:58 PM ET pull. Week 14 is in progress and is not counted. A tie adds no win. Rank is average finish. The simulator changes when the strength slider moves or a game is locked.",
+  "method": "Same model as the playoff simulator (data/playoff-model.json): ESPN projection plus each team's bias, normal noise, 8,000 seeded runs. Counted games, including final Weeks 8 through 13, are not simulated again. Week 13 finals are the Dec 8 Tuesday pull. Week 14 projections and live Monday night scores are the 2026-12-14 11:55 PM ET pull. Every Week 14 projection equals current points. Week 14 is in progress and is not counted. A tie adds no win. Rank is average finish. The simulator changes when the strength slider moves or a game is locked.",
   "standings": [
     {
       "teamId": 1,
@@ -12,9 +12,9 @@
       "pf_thru_wk8": 1622.58,
       "exp_final_wins": 10,
       "exp_final_losses": 4,
-      "exp_final_pf": 1741,
+      "exp_final_pf": 1738.9,
       "playoff_odds": 1,
-      "top_seed_odds": 0.9996,
+      "top_seed_odds": 1,
       "avg_seed": 1,
       "projected_rank": 1
     },
@@ -22,12 +22,12 @@
       "teamId": 2,
       "record_thru_wk8": "8-5",
       "pf_thru_wk8": 1670.88,
-      "exp_final_wins": 8.25,
-      "exp_final_losses": 5.75,
-      "exp_final_pf": 1765,
+      "exp_final_wins": 8.02,
+      "exp_final_losses": 5.98,
+      "exp_final_pf": 1770.2,
       "playoff_odds": 1,
-      "top_seed_odds": 0.0004,
-      "avg_seed": 2.04,
+      "top_seed_odds": 0,
+      "avg_seed": 2.05,
       "projected_rank": 2
     },
     {
@@ -51,7 +51,7 @@
       "exp_final_pf": 1870.9,
       "playoff_odds": 0.9999,
       "top_seed_odds": 0,
-      "avg_seed": 3.91,
+      "avg_seed": 3.9,
       "projected_rank": 4
     },
     {
@@ -75,7 +75,7 @@
       "exp_final_pf": 1717.3,
       "playoff_odds": 0,
       "top_seed_odds": 0,
-      "avg_seed": 6.08,
+      "avg_seed": 6.1,
       "projected_rank": 6
     },
     {
@@ -94,12 +94,12 @@
       "teamId": 11,
       "record_thru_wk8": "6-7",
       "pf_thru_wk8": 1471.42,
-      "exp_final_wins": 6.75,
-      "exp_final_losses": 7.25,
-      "exp_final_pf": 1574.2,
+      "exp_final_wins": 6.98,
+      "exp_final_losses": 7.02,
+      "exp_final_pf": 1585.8,
       "playoff_odds": 0,
       "top_seed_odds": 0,
-      "avg_seed": 7.96,
+      "avg_seed": 7.95,
       "projected_rank": 8
     },
     {
@@ -120,7 +120,7 @@
       "pf_thru_wk8": 1516.82,
       "exp_final_wins": 4,
       "exp_final_losses": 10,
-      "exp_final_pf": 1615.3,
+      "exp_final_pf": 1614,
       "playoff_odds": 0,
       "top_seed_odds": 0,
       "avg_seed": 10,

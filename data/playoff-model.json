@@ -3,7 +3,7 @@
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "nonByeEspn": 130.2,
-  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, Week 12, and Week 13 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 13 pregame projections and final points are the 2026-12-08 Tuesday pull. Week 13 is final and counted. Week 14 projections and live Sunday night scores are the 2026-12-13 11:58 PM ET pull. Week 14 is in progress and is not counted.",
+  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8, Week 9, Week 10, Week 11, Week 12, and Week 13 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 13 pregame projections and final points are the 2026-12-08 Tuesday pull. Week 13 is final and counted. Week 14 projections and live Monday night scores are the 2026-12-14 11:55 PM ET pull. Every Week 14 projection equals current points. Week 14 is in progress and is not counted.",
   "biasNote": "Each other team's weekly mean is its ESPN projection plus half of its average Weeks 1–7 miss.",
   "presets": [
     {
@@ -420,11 +420,11 @@
       "week": 14,
       "homeId": 6,
       "awayId": 1,
-      "homeProj": 98.61,
-      "awayProj": 118.33,
+      "homeProj": 97.2,
+      "awayProj": 116.3,
       "counted": false,
-      "homeCurrent": 88.2,
-      "awayCurrent": 112.3
+      "homeCurrent": 97.2,
+      "awayCurrent": 116.3
     },
     {
       "week": 14,
@@ -450,11 +450,11 @@
       "week": 14,
       "homeId": 2,
       "awayId": 11,
-      "homeProj": 93.78,
-      "awayProj": 103.32,
+      "homeProj": 99.24,
+      "awayProj": 114.58,
       "counted": false,
-      "homeCurrent": 78.24,
-      "awayCurrent": 90.78
+      "homeCurrent": 99.24,
+      "awayCurrent": 114.58
     }
   ],
   "rootFor": [
