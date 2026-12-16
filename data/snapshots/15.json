@@ -1,6 +1,6 @@
 {
   "week": 15,
-  "asOf": "2026-12-15T09:15:00-05:00",
+  "asOf": "2026-12-16T10:15:00-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -486,6 +486,55 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 2,
+      "date": "2026-12-16",
+      "type": "waiver",
+      "added": [
+        "Bo Nix (QB, DEN)"
+      ],
+      "dropped": [
+        "Fernando Mendoza (QB, LV)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-16",
+      "type": "waiver",
+      "added": [
+        "Sean Tucker (RB, TB)"
+      ],
+      "dropped": []
+    },
+    {
+      "teamId": 8,
+      "date": "2026-12-16",
+      "type": "waiver",
+      "added": [
+        "Sam Darnold (QB, SEA)"
+      ],
+      "dropped": [
+        "Malachi Fields (WR, NYG)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-15",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Joe Milton III (QB, PHI)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-15",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Sione Vaki (RB, DET)"
+      ]
+    },
     {
       "teamId": 2,
       "date": "2026-12-13",
