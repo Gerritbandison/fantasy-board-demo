@@ -166,7 +166,7 @@
       "id": "4429795",
       "name": "Jahmyr Gibbs",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "DET",
       "inj": "Questionable",
       "own": 99.94,
@@ -196,7 +196,7 @@
       "id": "4430737",
       "name": "Kyren Williams",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "LAR",
       "inj": null,
       "own": 96.79,
@@ -236,7 +236,7 @@
       "id": "12483",
       "name": "Matthew Stafford",
       "pos": "QB",
-      "slot": "Bench",
+      "slot": "QB",
       "team": "LAR",
       "inj": null,
       "own": 74.15,
@@ -283,16 +283,6 @@
       "gp": 12
     },
     {
-      "id": "4837248",
-      "name": "Fernando Mendoza",
-      "pos": "QB",
-      "slot": "QB",
-      "team": "LV",
-      "inj": null,
-      "own": 44.05,
-      "gp": 6
-    },
-    {
       "id": "5081432",
       "name": "Antonio Williams",
       "pos": "WR",
@@ -328,6 +318,14 @@
       "pos": "D/ST",
       "slot": "D/ST",
       "team": "JAX",
+      "inj": null
+    },
+    {
+      "id": "4426338",
+      "name": "Bo Nix",
+      "pos": "QB",
+      "slot": "Bench",
+      "team": "DEN",
       "inj": null
     }
   ],
@@ -366,7 +364,7 @@
       "id": "4567750",
       "name": "Emeka Egbuka",
       "pos": "WR",
-      "slot": "FLEX",
+      "slot": "Bench",
       "team": "TB",
       "inj": null,
       "own": 91.31,
@@ -473,16 +471,6 @@
       "gp": 12
     },
     {
-      "id": "4360698",
-      "name": "Joe Milton III",
-      "pos": "QB",
-      "slot": "Bench",
-      "team": "PHI",
-      "inj": null,
-      "own": 44.6,
-      "gp": 4
-    },
-    {
       "id": "4038441",
       "name": "Justice Hill",
       "pos": "RB",
@@ -493,12 +481,12 @@
       "gp": 12
     },
     {
-      "id": "4912274",
-      "name": "Sione Vaki",
+      "id": "4430871",
+      "name": "Sean Tucker",
       "pos": "RB",
-      "slot": "Bench",
-      "team": "DET",
-      "inj": "Questionable"
+      "slot": "FLEX",
+      "team": "TB",
+      "inj": null
     }
   ],
   "4": [
@@ -698,7 +686,7 @@
       "id": "3043078",
       "name": "Derrick Henry",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "BAL",
       "inj": null,
       "own": 98.93,
@@ -708,7 +696,7 @@
       "id": "4361579",
       "name": "Javonte Williams",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "DAL",
       "inj": "Questionable",
       "own": 98.94,
@@ -748,7 +736,7 @@
       "id": "4432620",
       "name": "Parker Washington",
       "pos": "WR",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "JAX",
       "inj": "Questionable",
       "own": 96.14,
@@ -788,7 +776,7 @@
       "id": "4428718",
       "name": "Tre Tucker",
       "pos": "WR",
-      "slot": "FLEX",
+      "slot": "Bench",
       "team": "LV",
       "inj": null,
       "own": 38.85,
@@ -862,7 +850,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "CHI",
-      "inj": "Questionable",
+      "inj": null,
       "own": 97.49,
       "gp": 12
     },
@@ -1022,7 +1010,7 @@
       "id": "5083076",
       "name": "Harold Fannin Jr.",
       "pos": "TE",
-      "slot": "TE",
+      "slot": "Bench",
       "team": "CLE",
       "inj": null,
       "own": 92.99,
@@ -1042,7 +1030,7 @@
       "id": "4361050",
       "name": "Isaiah Likely",
       "pos": "TE",
-      "slot": "FLEX",
+      "slot": "TE",
       "team": "NYG",
       "inj": null,
       "own": 97.45,
@@ -1072,7 +1060,7 @@
       "id": "4711533",
       "name": "Ollie Gordon II",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "MIA",
       "inj": "Doubtful",
       "own": 86.89,
@@ -1192,7 +1180,7 @@
       "id": "4427366",
       "name": "Breece Hall",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "NYJ",
       "inj": null,
       "own": 93.86,
@@ -1202,9 +1190,9 @@
       "id": "4596448",
       "name": "Bucky Irving",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "TB",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.22,
       "gp": 12
     },
@@ -1319,14 +1307,12 @@
       "gp": 12
     },
     {
-      "id": "4682648",
-      "name": "Malachi Fields",
-      "pos": "WR",
+      "id": "3912547",
+      "name": "Sam Darnold",
+      "pos": "QB",
       "slot": "Bench",
-      "team": "NYG",
-      "inj": null,
-      "own": 43.32,
-      "gp": 12
+      "team": "SEA",
+      "inj": null
     }
   ],
   "10": [
