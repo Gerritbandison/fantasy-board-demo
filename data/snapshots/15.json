@@ -1,6 +1,6 @@
 {
   "week": 15,
-  "asOf": "2026-12-16T10:15:00-05:00",
+  "asOf": "2026-12-17T23:47:00-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -486,6 +486,28 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 1,
+      "date": "2026-12-17",
+      "type": "add",
+      "added": [
+        "Emanuel Wilson (RB, SEA)"
+      ],
+      "dropped": [
+        "Tank Dell (WR, HOU)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-17",
+      "type": "add",
+      "added": [
+        "Raheim Sanders (RB, CLE)"
+      ],
+      "dropped": [
+        "Brandon Aiyuk (WR, FA)"
+      ]
+    },
     {
       "teamId": 2,
       "date": "2026-12-16",

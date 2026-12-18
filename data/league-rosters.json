@@ -16,7 +16,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "LV",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.81,
       "gp": 8
     },
@@ -76,7 +76,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "SEA",
-      "inj": null,
+      "inj": "Questionable",
       "own": 90.54,
       "gp": 5
     },
@@ -121,16 +121,6 @@
       "gp": 12
     },
     {
-      "id": "4366031",
-      "name": "Tank Dell",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "HOU",
-      "inj": null,
-      "own": 44.92,
-      "gp": 6
-    },
-    {
       "id": "4360569",
       "name": "Jordan Mason",
       "pos": "RB",
@@ -159,6 +149,14 @@
       "inj": null,
       "own": 24.85,
       "gp": 6
+    },
+    {
+      "id": "4887558",
+      "name": "Emanuel Wilson",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "SEA",
+      "inj": null
     }
   ],
   "2": [
@@ -236,7 +234,7 @@
       "id": "12483",
       "name": "Matthew Stafford",
       "pos": "QB",
-      "slot": "QB",
+      "slot": "Bench",
       "team": "LAR",
       "inj": null,
       "own": 74.15,
@@ -263,22 +261,12 @@
       "gp": 13
     },
     {
-      "id": "4360438",
-      "name": "Brandon Aiyuk",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "FA",
-      "inj": null,
-      "own": 17.97,
-      "gp": 0
-    },
-    {
       "id": "17372",
       "name": "Chris Boswell",
       "pos": "K",
       "slot": "K",
       "team": "PIT",
-      "inj": null,
+      "inj": "Questionable",
       "own": 61.1,
       "gp": 12
     },
@@ -324,8 +312,16 @@
       "id": "4426338",
       "name": "Bo Nix",
       "pos": "QB",
-      "slot": "Bench",
+      "slot": "QB",
       "team": "DEN",
+      "inj": null
+    },
+    {
+      "id": "4601080",
+      "name": "Raheim Sanders",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "CLE",
       "inj": null
     }
   ],
@@ -546,7 +542,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "KC",
-      "inj": "Questionable",
+      "inj": null,
       "own": 94.59,
       "gp": 12
     },
@@ -576,7 +572,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "MIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 92.52,
       "gp": 12
     },
@@ -698,7 +694,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "DAL",
-      "inj": "Questionable",
+      "inj": null,
       "own": 98.94,
       "gp": 13
     },
@@ -728,7 +724,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "NE",
-      "inj": null,
+      "inj": "Questionable",
       "own": 92.06,
       "gp": 13
     },
@@ -738,7 +734,7 @@
       "pos": "WR",
       "slot": "FLEX",
       "team": "JAX",
-      "inj": "Questionable",
+      "inj": null,
       "own": 96.14,
       "gp": 10
     },
@@ -840,7 +836,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "DAL",
-      "inj": "Questionable",
+      "inj": null,
       "own": 99.87,
       "gp": 13
     },
@@ -880,7 +876,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "ATL",
-      "inj": null,
+      "inj": "Questionable",
       "own": 74.79,
       "gp": 12
     },
@@ -1012,7 +1008,7 @@
       "pos": "TE",
       "slot": "Bench",
       "team": "CLE",
-      "inj": null,
+      "inj": "Questionable",
       "own": 92.99,
       "gp": 12
     },
@@ -1062,7 +1058,7 @@
       "pos": "RB",
       "slot": "FLEX",
       "team": "MIA",
-      "inj": "Doubtful",
+      "inj": "Questionable",
       "own": 86.89,
       "gp": 12
     },
@@ -1082,7 +1078,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "GB",
-      "inj": null,
+      "inj": "Questionable",
       "own": 91.98,
       "gp": 4
     },
@@ -1172,7 +1168,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "BAL",
-      "inj": null,
+      "inj": "Questionable",
       "own": 98.32,
       "gp": 11
     },
@@ -1222,7 +1218,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "SF",
-      "inj": "Questionable",
+      "inj": null,
       "own": 82.92,
       "gp": 8
     },
@@ -1372,7 +1368,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "CIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.48,
       "gp": 12
     },
@@ -1402,7 +1398,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "GB",
-      "inj": "Out",
+      "inj": "IR",
       "own": 86.08,
       "gp": 12
     },
@@ -1422,7 +1418,7 @@
       "pos": "RB",
       "slot": "IR",
       "team": "DET",
-      "inj": null,
+      "inj": "Questionable",
       "own": 18.44,
       "gp": 0
     },
@@ -1462,7 +1458,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "HOU",
-      "inj": null,
+      "inj": "Questionable",
       "own": 24.69,
       "gp": 12
     },
@@ -1544,7 +1540,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "JAX",
-      "inj": null,
+      "inj": "Questionable",
       "own": 94.16,
       "gp": 10
     },
