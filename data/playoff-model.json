@@ -3,7 +3,7 @@
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "nonByeEspn": 130.2,
-  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8 through Week 14 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 14 pregame projections and final points are the 2026-12-15 9:15 AM ET pull. The regular season is over. Week 15 is the first playoff round and has not started. It is not in this model, so it is not simulated as a regular-season game. Wednesday 2026-12-16 waivers changed some Week 15 lineups on the scoreboard. Week 15 still has no points and is still not in this model.",
+  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8 through Week 14 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 14 pregame projections and final points are the 2026-12-15 9:15 AM ET pull. The regular season is over. Week 15 is the first playoff round and is in progress as of 2026-12-17 11:47 PM ET (Thursday games only). It is not in this model, so it is not simulated as a regular-season game. Live Week 15 scores stay on the scoreboard.",
   "biasNote": "Each other team's weekly mean is its ESPN projection plus half of its average Weeks 1–7 miss.",
   "presets": [
     {
