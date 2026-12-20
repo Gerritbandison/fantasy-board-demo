@@ -1,10 +1,10 @@
 {
-  "asOf": "Dec 17, 2026, 11:47 PM EST. Records through Week 14 final. Week 15 in progress, Thursday games only.",
+  "asOf": "Dec 20, 2026, 1:27 PM EST. Records through Week 14 final. Week 15 in progress, Sunday afternoon live scores.",
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "tiebreak": "Wins, then total points for. A tie adds no win.",
   "week8Treatment": "Week 14 is final and already in the record. Week 15 is in progress, so it is not in this table. The regular season is over. Baseline: ESPN setting, nothing locked, 8,000 runs, seed 7. Rank is average finish.",
-  "method": "Same model as the playoff simulator (data/playoff-model.json): ESPN projection plus each team's bias, normal noise, 8,000 seeded runs. Counted games, including final Weeks 8 through 14, are not simulated again. Week 14 finals are the 2026-12-15 9:15 AM ET pull. The regular season is over. Week 15 is the first playoff round and is in progress as of 2026-12-17 11:47 PM ET (Thursday games only), so it is not in this model. A tie adds no win. Rank is average finish. The simulator changes when the strength slider moves or a game is locked.",
+  "method": "Same model as the playoff simulator (data/playoff-model.json): ESPN projection plus each team's bias, normal noise, 8,000 seeded runs. Counted games, including final Weeks 8 through 14, are not simulated again. Week 14 finals are the 2026-12-15 9:15 AM ET pull. The regular season is over. Week 15 is the first playoff round and is in progress as of 2026-12-20 1:27 PM ET (Sunday afternoon live scores), so it is not in this model. A tie adds no win. Rank is average finish. The simulator changes when the strength slider moves or a game is locked.",
   "standings": [
     {
       "teamId": 1,
