@@ -293,7 +293,12 @@ function spanLabel(t: Trade) {
 function PastVerdict({ t }: { t: Trade }) {
   const span = spanLabel(t) ? ` (${spanLabel(t)})` : "";
   if (t.call === "too-little-data") return <p className="mt-1">Too little data: the deal had one week left to count{span}.</p>;
-  if (t.call === "even" || !t.edge) return <p className="mt-1">Even: within {tp(t.edge?.points ?? 0)} points{span}.</p>;
+  if (t.call === "even") {
+    const [a, b] = t.sides;
+    const margin = a.points != null && b.points != null ? Math.abs(a.points - b.points) : null;
+    return <p className="mt-1">Even{margin != null ? `: ${tp(margin)} points apart` : ""}{span}.</p>;
+  }
+  if (!t.edge) return null;
   return (
     <p className="mt-1">
       {t.call === "lopsided" ? "Lopsided: " : ""}
@@ -428,7 +433,7 @@ function Ranked({ rows, unit }: { rows: { id: number; n: number }[]; unit: strin
       {rows.map((r) => (
         <li key={r.id} className="flex items-center gap-2 text-sm">
           <TeamAvatar teamId={r.id} size="xs" />
-          <Link href={tradesPath(r.id)} className="min-w-0 flex-1 truncate font-medium text-navy hover:underline">
+          <Link href={tradesPath(r.id)} className="min-w-0 flex-1 wrap-anywhere font-medium text-navy hover:underline">
             {team(r.id).name}
           </Link>
           <span className="shrink-0 font-display text-base font-bold text-navy tabular-nums">
@@ -549,7 +554,7 @@ export function TradeSuperlatives() {
             {S.report.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-x-2 text-sm">
                 <TeamAvatar teamId={r.id} size="xs" />
-                <Link href={tradesPath(r.id)} className="min-w-0 flex-1 truncate font-medium text-navy hover:underline">
+                <Link href={tradesPath(r.id)} className="min-w-0 flex-1 wrap-anywhere font-medium text-navy hover:underline">
                   {team(r.id).name}
                 </Link>
                 <span className="shrink-0 text-xs tabular-nums">
@@ -584,7 +589,7 @@ function NetRows({ rows }: { rows: { id: number; net: number; record: { won: num
       {rows.map((r) => (
         <li key={r.id} className="flex items-center gap-2 text-sm">
           <TeamAvatar teamId={r.id} size="xs" />
-          <Link href={tradesPath(r.id)} className="min-w-0 flex-1 truncate font-medium text-navy hover:underline">
+          <Link href={tradesPath(r.id)} className="min-w-0 flex-1 wrap-anywhere font-medium text-navy hover:underline">
             {team(r.id).name}
           </Link>
           <span className="shrink-0 text-xs text-slate-500 tabular-nums">{recordText(r.record)}</span>

@@ -39,7 +39,7 @@ export function SinceUpdate() {
                       : null,
                   ].filter(Boolean);
                   return (
-                    <li key={row.teamId} className="truncate">
+                    <li key={row.teamId} className="wrap-anywhere">
                       <Link href={teamPath(row.teamId)} className="font-semibold text-navy hover:underline">
                         {team(row.teamId).name}
                       </Link>{" "}
@@ -61,7 +61,7 @@ export function SinceUpdate() {
             content: (
               <ul className="mt-1.5 grid gap-1 text-sm text-slate-700">
                 {diff.newResults.slice(0, 3).map((g) => (
-                  <li key={`${g.week}-${g.homeId}-${g.awayId}`} className="truncate">
+                  <li key={`${g.week}-${g.homeId}-${g.awayId}`} className="wrap-anywhere">
                     {resultLine(g)}
                   </li>
                 ))}
@@ -79,7 +79,7 @@ export function SinceUpdate() {
             content: (
               <ul className="mt-1.5 grid gap-1 text-sm text-slate-700">
                 {diff.notableAdds.slice(0, 3).map((move, i) => (
-                  <li key={`${move.teamId}-${i}`} className="truncate">
+                  <li key={`${move.teamId}-${i}`} className="wrap-anywhere">
                     <Link href={teamPath(move.teamId)} className="font-semibold text-navy hover:underline">
                       {team(move.teamId).abbrev}
                     </Link>{" "}

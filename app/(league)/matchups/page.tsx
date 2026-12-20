@@ -264,7 +264,7 @@ export default function MatchupsPage() {
                           <TeamAvatar teamId={s.teamId} size="xs" />
                           <Link
                             href={teamPath(s.teamId)}
-                            className={cn("min-w-0 flex-1 truncate hover:underline", won ? "font-semibold text-navy" : "text-slate-600")}
+                            className={cn("min-w-0 flex-1 wrap-anywhere hover:underline", won ? "font-semibold text-navy" : "text-slate-600")}
                           >
                             {team(s.teamId).name}
                           </Link>

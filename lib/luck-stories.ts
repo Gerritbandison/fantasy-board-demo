@@ -20,7 +20,7 @@ export const LUCK_STORIES: LuckStory[] = [
     rank: 1,
     line: "Three keepers all played, and Gibbs and Bijan stayed off IR.",
     paragraphs: [
-      "The first three picks were keepers, and all three played: Jahmyr Gibbs has 352.9 points, Bijan Robinson 239.2, and Nico Collins 151.5. Kyren Williams and Matthew Stafford are still useful behind them, and none of that group is on injured reserve. The 8-5 record is a little kinder than the scores. The healthy stars are the fortunate part.",
+      "The first three picks were keepers, and all three played: Jahmyr Gibbs has 352.9 points, Bijan Robinson 239.2, and Nico Collins 151.5. Kyren Williams and Matthew Stafford are still useful behind them, and none of that group is on injured reserve. The healthy stars are the fortunate part.",
     ],
   },
   {
@@ -44,7 +44,7 @@ export const LUCK_STORIES: LuckStory[] = [
     rank: 4,
     line: "Chase, St. Brown, and Bowers mostly delivered. The record also got help.",
     paragraphs: [
-      "Ja'Marr Chase and Amon-Ra St. Brown have been what a first and a third are supposed to be, and Luther Burden has been a fifth-round hit. Brock Bowers missed games and still has 149.8 points, at 18.7 a game when he played. The 9-4 record ran ahead of the scores, so some of the wins are the schedule. The draft itself mostly held up.",
+      "Ja'Marr Chase and Amon-Ra St. Brown have been what a first and a third are supposed to be, and Luther Burden has been a fifth-round hit. Brock Bowers missed games and still has 149.8 points, at 18.7 a game when he played. The draft itself mostly held up.",
     ],
   },
   {
@@ -68,7 +68,7 @@ export const LUCK_STORIES: LuckStory[] = [
     rank: 7,
     line: "CeeDee is a gift. Hampton underwhelmed, and the record lagged the points.",
     paragraphs: [
-      "CeeDee Lamb has 293.5 points, the good-luck half of this roster, while first-round keeper Omarion Hampton has 120.8 at about 10 a game and has kept playing. David Montgomery is the one on IR. George Pickens and Garrett Wilson were traded to Dimes and have scored there. The 4-9 record is worse than the points, and the schedule did not help.",
+      "CeeDee Lamb has 293.5 points, the good-luck half of this roster, while first-round keeper Omarion Hampton has 120.8 at about 10 a game and has kept playing. David Montgomery is the one on IR. George Pickens and Garrett Wilson were traded to Dimes and have scored there.",
     ],
   },
   {
@@ -100,7 +100,7 @@ export const LUCK_STORIES: LuckStory[] = [
 export const LUCK_GAPS = [
   "The 2026 draft board, including which picks were keepers, comes from the ESPN league draft. Team 7 made 15 picks after trading its round-4 pick and its original round-6 pick.",
   "Season points are this league's scoring. Players still rostered use the latest roster pull. A.J. Brown, Jalen Hurts, Lamar Jackson, and Marvin Harrison Jr. had already been dropped, so their totals are the same scoring from the player lookup, not from a roster row.",
-  "Injury timelines for players who were dropped or traded come from NFL.com and ESPN reports. The league files still have no roster snapshot that can prove a missed fantasy game in weeks 1–7, week 8 (tags without scores), week 9 (Thursday only), or week 12 (Wednesday, before kickoff). Week 14 is in progress and is left out of the record.",
+  "Injury timelines for players who were dropped or traded come from NFL.com and ESPN reports. The league files still have no roster snapshot that can prove a missed fantasy game in weeks 1–7, week 8 (tags without scores), week 9 (Thursday only), or week 12 (Wednesday, before kickoff).",
   "A player a team drafted or kept still counts after a drop or a trade. A trade is treated as a choice. Questionable tags, byes, and suspensions are not injury luck.",
   "There is no week-by-week board of which opponents were short-handed, so that kind of luck is not scored. The order is a judgment across the draft, the injuries, the bad starts, the waiver and late-pick hits, and the schedule. It is not a formula.",
 ];

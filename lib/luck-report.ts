@@ -92,7 +92,7 @@ export function seasonLuckReport(): SeasonLuckReport {
   const built = buildLuck(lines);
   const weeks = [...new Set(lines.map((line) => line.week))].sort((a, b) => a - b);
   const throughWeek = weeks.at(-1) ?? 0;
-  const inProgress = LEAGUE.provisionalLabel != null;
+  const inProgress = LEAGUE.live;
   const injuryWeeks = INJURY_ARCHIVE.weeks.map((week) => week.week).filter((week) => week <= throughWeek);
   const injury = buildInjuryLuck({
     weeks: INJURY_ARCHIVE.weeks.filter((week) => injuryWeeks.includes(week.week)),
@@ -116,7 +116,8 @@ export function seasonLuckReport(): SeasonLuckReport {
     const facts = row
       ? [
           formatWl(row.wins, row.losses, row.ties),
-          `Schedule ${formatSigned(row.schedule.delta)} wins versus the other slates`,
+          `${row.expectedWins.toFixed(2)} expected wins`,
+          `${formatSigned(row.wins - row.expectedWins)} vs expected`,
         ]
       : [];
     return { ...story, name: franchise.name, abbrev: franchise.abbrev, facts };

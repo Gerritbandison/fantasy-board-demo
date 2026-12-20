@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { latestSnapshotName, priorSnapshotName, type SnapshotFile } from "./snapshot.ts";
+import { priorSnapshotName, type SnapshotFile } from "./snapshot.ts";
 
 function readSnapshot(dir: string, name: string | null): SnapshotFile | null {
   if (!name) return null;
@@ -8,16 +8,6 @@ function readSnapshot(dir: string, name: string | null): SnapshotFile | null {
     const raw = JSON.parse(readFileSync(join(dir, name), "utf8")) as SnapshotFile;
     if (!raw || !Array.isArray(raw.teams)) return null;
     return raw;
-  } catch {
-    return null;
-  }
-}
-
-/** Newest `data/snapshots/<week>.json`, or null when the folder is missing or empty. */
-export function loadLatestSnapshot(): SnapshotFile | null {
-  const dir = join(process.cwd(), "data", "snapshots");
-  try {
-    return readSnapshot(dir, latestSnapshotName(readdirSync(dir)));
   } catch {
     return null;
   }

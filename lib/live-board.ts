@@ -1,5 +1,5 @@
 import { GAMES, TEAMS } from "./league.ts";
-import { PROJECTED_STANDINGS } from "./projected-standings.ts";
+import projected from "../data/projected-standings.json" with { type: "json" };
 import type { SnapshotCurrent } from "./snapshot.ts";
 import { powerRankings } from "./stats.ts";
 import { transactionFeed } from "./transactions.ts";
@@ -8,11 +8,11 @@ import { transactionFeed } from "./transactions.ts";
 export function liveBoard(): SnapshotCurrent {
   const power = new Map(powerRankings().map((row) => [row.team.id, row.rank]));
   return {
-    teams: PROJECTED_STANDINGS.map((row) => ({
+    teams: projected.standings.map((row) => ({
       teamId: row.teamId,
-      projectedRank: row.rank,
-      playoffOdds: row.playoffOdds,
-      powerRank: power.get(row.teamId) ?? row.rank,
+      projectedRank: row.projected_rank,
+      playoffOdds: row.playoff_odds,
+      powerRank: power.get(row.teamId) ?? row.projected_rank,
     })),
     results: GAMES.flatMap((game) =>
       game.winnerId == null

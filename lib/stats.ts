@@ -80,7 +80,7 @@ export function allPlay(teamId: number) {
     }
   }
   const games = wins + losses + ties;
-  return { wins, losses, ties, pct: games ? (wins + ties / 2) / games : 0, expectedWins: games ? (wins / games) * weeks.length : 0 };
+  return { wins, losses, ties, pct: games ? (wins + ties / 2) / games : 0, expectedWins: games ? ((wins + ties / 2) / games) * team(teamId).weekly.length : 0 };
 }
 
 const PF_ORDER = [...TEAMS].sort((a, b) => b.pointsFor - a.pointsFor).map((t) => t.id);

@@ -34,7 +34,7 @@ export function TopBar({ week, season, live = false }: { week: number; season: n
             <FootballCrest className="size-6" />
           </span>
           <span className="min-w-0 leading-none">
-            <span className="block truncate font-display text-[1.3rem] font-extrabold tracking-[0.03em] uppercase">Chicken League</span>
+            <span className="block wrap-anywhere font-display text-[1.3rem] font-extrabold tracking-[0.03em] uppercase">Chicken League</span>
             <span className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white/75">
               {live && <span className="hidden text-emerald-300 lg:inline">LIVE · </span>}
               <span>

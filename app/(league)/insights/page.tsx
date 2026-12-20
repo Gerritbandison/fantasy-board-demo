@@ -4,7 +4,6 @@ import { ScoreReadout, StateBadge } from "@/components/league/bits";
 import { ProvisionalNote } from "@/components/league/ProvisionalNote";
 import { Card, PageHeader, Pill, RangeBar, RankBadge, ResultChip, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { cn } from "@/lib/utils";
-import { slateRead } from "@/lib/commentary";
 import { scoreEmphasis } from "@/lib/score-display";
 import {
   formatRecord,
@@ -25,7 +24,6 @@ import { liveBoard } from "@/lib/live-board";
 import { diffSnapshot } from "@/lib/snapshot";
 import { loadPriorSnapshot } from "@/lib/snapshot-store";
 import { recordBookLabel } from "@/lib/week-state";
-import { matchupFacts } from "@/lib/preview";
 import {
   ALL_SCORES,
   BAD_BEATS,
@@ -74,10 +72,8 @@ export default function InsightsPage() {
     <>
       <PageHeader eyebrow={`League hub · Week ${week}`} title="League insights">
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          {slateRead(MATCHUPS.map(matchupFacts))}{" "}
-          {LEAGUE.provisionalLabel
-            ? `Records, points for, and all-play include Week ${week}, which is still in progress. The record book covers the ${GAMES.length} final games through week ${week - 1}.`
-            : `Records, points, all-play, and the record book cover the ${GAMES.length} final games through week ${week}.`}
+          Standings and all-play: {recordBookLabel(STANDINGS.flatMap((t) => t.weekly.map((w) => w.week)))}.
+          {" "}Record book: {GAMES.length} finals · {recordBookLabel(WEEKS_PLAYED)}.
         </p>
         {LEAGUE.provisionalLabel && (
           <div className="mt-3">
@@ -108,7 +104,7 @@ export default function InsightsPage() {
           </Link>
         }
       >
-        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {MATCHUPS.map((m) => (
             <li key={m.slug}>
               <Link
@@ -126,7 +122,7 @@ export default function InsightsPage() {
                     return (
                       <p key={s.teamId} className="flex items-center gap-2 text-sm">
                         <TeamAvatar teamId={s.teamId} size="xs" />
-                        <span className={cn("min-w-0 flex-1 truncate", emph !== "plain" ? "font-semibold text-navy" : "text-slate-600")}>
+                        <span className={cn("min-w-0 flex-1 wrap-anywhere", emph !== "plain" ? "font-semibold text-navy" : "text-slate-600")}>
                           {team(s.teamId).abbrev}
                         </span>
                         <span
@@ -149,14 +145,14 @@ export default function InsightsPage() {
 
       <SectionHeading id="power" title="Power & luck" />
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Power rankings" action="By all-play record">
+        <Card className="scroll-mt-4" title={<span id="power">Power rankings</span>} action="By all-play record">
           <ol className="divide-y divide-line">
             {power.map((p) => (
               <li key={p.team.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                 <RankBadge rank={p.rank} highlight={p.rank === 1 ? "gold" : p.rank <= 4 ? "turf" : "plain"} />
                 <TeamAvatar teamId={p.team.id} size="sm" />
                 <div className="min-w-0 flex-1">
-                  <Link href={teamPath(p.team.id)} className="block truncate text-sm font-semibold text-navy hover:underline">
+                  <Link href={teamPath(p.team.id)} className="block wrap-anywhere text-sm font-semibold text-navy hover:underline">
                     {p.team.name}
                   </Link>
                   <p className="text-xs text-slate-600 tabular-nums">
@@ -183,7 +179,7 @@ export default function InsightsPage() {
               return (
                 <li key={l.teamId} className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_2.25rem] items-center gap-2.5">
                   <span className="min-w-0">
-                    <Link href={teamPath(t.id)} className="block truncate text-sm font-semibold text-navy hover:underline">
+                    <Link href={teamPath(t.id)} className="block wrap-anywhere text-sm font-semibold text-navy hover:underline">
                       {t.name}
                     </Link>
                     <span className="block text-xs text-slate-600 tabular-nums">
@@ -220,7 +216,7 @@ export default function InsightsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Points for" action={LEAGUE.provisionalLabel ?? "Season"}>
+        <Card title="Points for" action="Season totals">
           <BarList rows={byPf.map((t) => ({ id: t.id, name: t.name, value: t.pointsFor, label: t.pointsFor.toFixed(1) }))} min={pfMin} max={pfMax} />
         </Card>
         <Card title="Strength of schedule" action="Opponents' avg score">
@@ -245,7 +241,7 @@ export default function InsightsPage() {
                 <RankBadge rank={i + 1} highlight={i === 0 ? "gold" : "plain"} className="size-6 text-xs" />
                 <TeamAvatar teamId={s.teamId} size="xs" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-navy">{team(s.teamId).name}</span>
+                  <span className="block wrap-anywhere text-sm font-semibold text-navy">{team(s.teamId).name}</span>
                   <span className="flex items-center gap-1.5 text-xs text-slate-600">
                     <ResultChip result={s.won ? "W" : "L"} className="size-4 text-[10px]" /> Wk {s.week} vs {team(s.oppId).abbrev}
                   </span>
@@ -309,7 +305,7 @@ export default function InsightsPage() {
                     <span className="flex min-w-0 items-center gap-2">
                       <TeamAvatar teamId={w.top.teamId} size="xs" />
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold text-navy">{team(w.top.teamId).name}</span>
+                        <span className="block wrap-anywhere font-semibold text-navy">{team(w.top.teamId).name}</span>
                         <span className="font-display font-bold text-turf tabular-nums">{w.top.score.toFixed(2)}</span>
                       </span>
                     </span>
@@ -337,7 +333,7 @@ export default function InsightsPage() {
               .map(({ t, r }) => (
                 <li key={t.id} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0 text-sm">
                   <TeamAvatar teamId={t.id} size="xs" />
-                  <Link href={teamPath(t.id)} className="min-w-0 flex-1 truncate font-medium text-navy hover:underline">
+                  <Link href={teamPath(t.id)} className="min-w-0 flex-1 wrap-anywhere font-medium text-navy hover:underline">
                     {t.name}
                   </Link>
                   <span className="font-display text-lg font-bold text-navy tabular-nums">
@@ -361,7 +357,7 @@ export default function InsightsPage() {
               <div className="flex items-center justify-between gap-2">
                 <Link href={teamPath(r.team.id)} className="flex min-w-0 items-center gap-2 hover:underline">
                   <TeamAvatar teamId={r.team.id} size="xs" />
-                  <span className="truncate text-sm font-semibold text-navy">{r.team.name}</span>
+                  <span className="wrap-anywhere text-sm font-semibold text-navy">{r.team.name}</span>
                 </Link>
                 <span className="shrink-0 text-xs font-semibold text-slate-600 tabular-nums">
                   {i === 0 ? <Pill tone="turf">Steadiest</Pill> : i === consistency.length - 1 ? <Pill tone="gold">Most volatile</Pill> : `±${r.stdDev.toFixed(1)}`}
@@ -380,9 +376,25 @@ export default function InsightsPage() {
         </ul>
       </Card>
 
-      <SectionHeading title="Head to head" action={`${LEAGUE.season} season`} />
+      <SectionHeading title="Head to head" action={`${LEAGUE.season} · Latest meeting`} />
       <Card bodyClassName="p-3.5 sm:p-5">
-        <div className="overflow-x-auto">
+        <div className="divide-y divide-line sm:hidden">
+          {STANDINGS.map((t) => (
+            <details key={t.id} className="py-3">
+              <summary className="font-bold text-navy">{t.name}</summary>
+              {STANDINGS.map((other) => {
+                const cell = H2H.get(`${t.id}-${other.id}`);
+                return cell && (
+                  <div key={other.id} className="mt-2 flex items-center justify-between gap-1 text-sm">
+                    <span>W{cell.week} · {other.abbrev}</span>
+                    <b className={cell.won ? "text-turf" : "text-loss"}>{cell.won ? "W" : "L"} {cell.score.toFixed(2)}–{cell.oppScore.toFixed(2)}</b>
+                  </div>
+                );
+              })}
+            </details>
+          ))}
+        </div>
+        <div className="hidden sm:block">
           <table className="mx-auto border-separate border-spacing-1 text-center">
             <thead>
               <tr>
@@ -423,7 +435,7 @@ export default function InsightsPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 border-t border-line pt-3 text-xs text-slate-600">
+        <p className="mt-3 hidden border-t border-line pt-3 text-xs text-slate-600 sm:block">
           Read across: each row is a team&apos;s result against the column team, both in standings order. Blank squares haven&apos;t played yet in {LEAGUE.season}.
         </p>
       </Card>
@@ -455,7 +467,7 @@ function Glance({ label, teamId, value, sub, className }: { label: string; teamI
       </p>
       <div className="mt-2 flex items-center gap-2">
         <TeamAvatar teamId={teamId} size="xs" />
-        <Link href={teamPath(teamId)} className="min-w-0 flex-1 truncate text-xs font-semibold text-navy hover:underline">
+        <Link href={teamPath(teamId)} className="min-w-0 flex-1 wrap-anywhere text-xs font-semibold text-navy hover:underline">
           {t.name}
         </Link>
       </div>
@@ -499,7 +511,7 @@ function GameItem({ g, badge, tone = "gold" }: { g: Game; badge: string; tone?: 
         {[w, l].map((s, i) => (
           <p key={s.teamId} className="flex items-center gap-2 text-sm">
             <TeamAvatar teamId={s.teamId} size="xs" />
-            <span className={cn("min-w-0 flex-1 truncate", i === 0 ? "font-semibold text-navy" : "text-slate-600")}>{team(s.teamId).name}</span>
+            <span className={cn("min-w-0 flex-1 wrap-anywhere", i === 0 ? "font-semibold text-navy" : "text-slate-600")}>{team(s.teamId).name}</span>
             <span className={cn("font-display text-base font-bold tabular-nums", i === 0 ? "text-navy" : "text-slate-500")}>{s.score.toFixed(2)}</span>
           </p>
         ))}
@@ -524,7 +536,7 @@ function BarList({
       {rows.map((r, i) => (
         <li key={r.id}>
           <div className="flex items-baseline justify-between gap-2 text-sm">
-            <Link href={teamPath(r.id)} className="min-w-0 truncate font-medium text-navy hover:underline">
+            <Link href={teamPath(r.id)} className="min-w-0 wrap-anywhere font-medium text-navy hover:underline">
               <span className="mr-2 font-display font-bold text-slate-500 tabular-nums">{i + 1}</span>
               {r.name}
             </Link>

@@ -80,7 +80,7 @@ export default function HistoryPage() {
               <p className="mt-0.5 font-display text-2xl leading-none font-extrabold text-gold tabular-nums">
                 {c.championSeed != null ? `#${c.championSeed}` : "—"}
               </p>
-              <p className="mt-1 truncate text-xs font-bold tracking-wide text-white/90">{team(c.championId).abbrev}</p>
+              <p className="mt-1 wrap-anywhere text-xs font-bold tracking-wide text-white/90">{team(c.championId).abbrev}</p>
             </li>
           ))}
         </ol>
@@ -194,11 +194,11 @@ export default function HistoryPage() {
 
       <SectionHeading title="Finishes by season" />
       <Card bodyClassName="p-3.5 sm:p-5">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[18rem] border-separate border-spacing-1 text-center text-sm">
+        <div className="min-w-0">
+          <table className="w-full table-fixed border-separate border-spacing-0.5 sm:border-spacing-1 text-center text-sm">
             <thead>
               <tr>
-                <th className="pb-1 text-left text-[11px] font-bold tracking-wider text-slate-600 uppercase">Team</th>
+                <th className="w-10 pb-1 text-left text-[11px] sm:w-1/3 font-bold tracking-wider text-slate-600 uppercase">Team</th>
                 {SEASONS_WITH_HISTORY.map((y) => (
                   <th key={y} className="pb-1 font-display text-xs font-bold text-slate-600 tabular-nums">
                     &apos;{String(y).slice(2)}
@@ -210,9 +210,9 @@ export default function HistoryPage() {
               {STANDINGS.map((t) => (
                 <tr key={t.id}>
                   <th scope="row" className="pr-2 text-left">
-                    <Link href={teamPath(t.id)} className="flex items-center gap-2 hover:underline" title={t.name}>
+                    <Link href={teamPath(t.id)} className="flex items-center gap-2 hover:underline" title={t.name} aria-label={t.name}>
                       <TeamAvatar teamId={t.id} size="xs" />
-                      <span className="hidden truncate text-xs font-semibold text-navy sm:inline">{t.name}</span>
+                      <span className="hidden wrap-anywhere text-xs font-semibold text-navy sm:inline">{t.name}</span>
                     </Link>
                   </th>
                   {SEASONS_WITH_HISTORY.map((y) => {

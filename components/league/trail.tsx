@@ -189,7 +189,7 @@ export function WeekStrip({ weeks, className }: { weeks: TeamWeek[]; className?:
             <span className="text-[11px] leading-none font-bold text-slate-600">W{w.week}</span>
             <ResultChip result={w.result} />
             <span className="font-display text-sm leading-none font-bold text-navy tabular-nums">{w.pf.toFixed(0)}</span>
-            <span className="max-w-full truncate text-[11px] leading-none font-semibold text-slate-600">{opp?.abbrev}</span>
+            <span className="max-w-full wrap-anywhere text-[11px] leading-none font-semibold text-slate-600">{opp?.abbrev}</span>
           </li>
         );
       })}

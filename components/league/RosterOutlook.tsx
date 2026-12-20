@@ -139,7 +139,7 @@ export function RosterOutlook({ teamId }: { teamId: number }) {
                   </div>
                   <div className="mt-1.5 flex items-center gap-1.5">
                     <TeamAvatar teamId={opp.id} size="xs" />
-                    <span className="truncate text-xs font-semibold text-navy">
+                    <span className="wrap-anywhere text-xs font-semibold text-navy">
                       {week.home ? "vs" : "@"} {opp.abbrev}
                     </span>
                   </div>

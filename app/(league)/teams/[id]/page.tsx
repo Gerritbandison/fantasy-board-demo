@@ -239,7 +239,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
                     {flagged.map((p) => (
                       <li key={p.name} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0 text-sm">
                         <SlotChip slot={p.slot === "Bench" ? "Bench" : p.slot} />
-                        <span className="min-w-0 flex-1 truncate font-medium text-navy">{p.name}</span>
+                        <span className="min-w-0 flex-1 wrap-anywhere font-medium text-navy">{p.name}</span>
                         <StatusChip status={p.status} />
                       </li>
                     ))}

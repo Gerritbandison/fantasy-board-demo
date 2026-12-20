@@ -96,7 +96,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
                 <div key={t.id}>
                   <p className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-navy">
                     <TeamAvatar teamId={t.id} size="xs" />
-                    <span className="truncate">{t.name}</span>
+                    <span className="wrap-anywhere">{t.name}</span>
                   </p>
                   <WeekStrip weeks={t.weekly} />
                 </div>
@@ -115,7 +115,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
       <div className="grid gap-6 md:grid-cols-2">
         {[L, R].map((t) => (
           <Card key={t.id} title="Bench & IR" action={t.abbrev} accent={t.color}>
-            <p className="-mt-1 mb-2.5 truncate text-xs font-semibold text-slate-600">{t.name}</p>
+            <p className="-mt-1 mb-2.5 wrap-anywhere text-xs font-semibold text-slate-600">{t.name}</p>
             <BenchList players={[...t.roster.bench, ...t.roster.ir]} />
           </Card>
         ))}
@@ -377,11 +377,11 @@ function PreviewSheet({
         <div className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] items-center gap-2 bg-surface-subtle px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_7rem_7rem] sm:px-4">
           <span className="text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase"> </span>
           <span className="flex items-center justify-end gap-1.5 text-xs font-bold text-navy">
-            <span className="truncate">{L.abbrev}</span>
+            <span className="wrap-anywhere">{L.abbrev}</span>
             <TeamAvatar teamId={L.id} size="xs" />
           </span>
           <span className="flex items-center justify-end gap-1.5 text-xs font-bold text-navy">
-            <span className="truncate">{R.abbrev}</span>
+            <span className="wrap-anywhere">{R.abbrev}</span>
             <TeamAvatar teamId={R.id} size="xs" />
           </span>
         </div>
@@ -622,13 +622,13 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
   return (
     <div>
       <div className="grid grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center gap-2 border-b border-line bg-surface-subtle px-4 py-2.5 text-xs font-bold tracking-wider text-slate-600 uppercase sm:px-5">
-        <span className="flex min-w-0 items-center gap-2 truncate text-navy">
+        <span className="flex min-w-0 items-center gap-2 wrap-anywhere text-navy">
           <TeamAvatar teamId={L.id} size="xs" />
-          <span className="truncate">{L.name}</span>
+          <span className="wrap-anywhere">{L.name}</span>
         </span>
         <span className="text-center">Slot</span>
-        <span className="flex min-w-0 items-center justify-end gap-2 truncate text-right text-navy">
-          <span className="truncate">{R.name}</span>
+        <span className="flex min-w-0 items-center justify-end gap-2 wrap-anywhere text-right text-navy">
+          <span className="wrap-anywhere">{R.name}</span>
           <TeamAvatar teamId={R.id} size="xs" />
         </span>
       </div>
