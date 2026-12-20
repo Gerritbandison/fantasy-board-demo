@@ -17,8 +17,9 @@ import { canonicalSlot, STARTER_SLOTS, sumDefined } from "@/lib/roster-board";
 import { recordBookLabel } from "@/lib/week-state";
 import { buildPreview } from "@/lib/preview";
 import { allPlay, CLOSE_GAME_MARGIN, closeGameRecord, pfRank, powerRank, schedule, teamStats } from "@/lib/stats";
-import { ByeChip, ScoreReadout, SlotChip, StateBadge, StatusChip } from "./bits";
+import { ByeChip, SlotChip, StatusChip } from "./bits";
 import { MatchupSeries } from "./h2h";
+import { LiveMatchupScorecard, LiveScoreIndicator } from "./LiveScores";
 import { PlayerHeadshot } from "./PlayerHeadshot";
 import { PlayoffSeriesNote } from "./playoff-h2h";
 import { Card, MoreStats, TeamAvatar } from "./ui";
@@ -32,12 +33,44 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/matchups" className="py-2 text-sm font-bold text-turf hover:underline">← Scores</Link>
-        <TvModeButton />
+        <div className="flex items-center gap-2.5">
+          <LiveScoreIndicator />
+          <TvModeButton />
+        </div>
       </div>
       <h1 className="sr-only">{L.name} vs {R.name}</h1>
-      <Scorecard matchup={matchup} L={L} R={R} story={preview.story[0]} />
+      <LiveMatchupScorecard
+        roundLabel={LEAGUE.roundLabel ?? `Week ${matchup.week}`}
+        homeId={matchup.homeId}
+        awayId={matchup.awayId}
+        week={matchup.week}
+        period={matchup.period}
+        initialState={matchup.state}
+        leftSide={matchup.left}
+        rightSide={matchup.right}
+        leftTeam={{
+          id: L.id,
+          name: L.name,
+          abbrev: L.abbrev,
+          color: L.color,
+          href: teamPath(L.id),
+          record: formatRecord(L),
+          rankLabel: ordinal(L.rank),
+        }}
+        rightTeam={{
+          id: R.id,
+          name: R.name,
+          abbrev: R.abbrev,
+          color: R.color,
+          href: teamPath(R.id),
+          record: formatRecord(R),
+          rankLabel: ordinal(R.rank),
+        }}
+        story={preview.story[0]}
+        seriesNote={<PlayoffSeriesNote leftId={L.id} rightId={R.id} onDark className="mt-2.5" />}
+      />
       <Card title="Starting lineups" action="Weekly points · projection" bodyClassName="p-0 sm:p-0">
         <Lineups L={L} R={R} />
       </Card>
@@ -62,165 +95,6 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
         </div>
       </MoreStats>
     </>
-  );
-}
-
-function Scorecard({ matchup, L, R, story }: { matchup: Matchup; L: Team; R: Team; story: string }) {
-  const live = matchup.state !== "projected";
-  const lShow = live ? matchup.left.points : matchup.left.projected;
-  const rShow = live ? matchup.right.points : matchup.right.projected;
-  const comparable = lShow != null && rShow != null;
-  const share = comparable && lShow >= 0 && rShow >= 0 && lShow + rShow > 0 ? (lShow / (lShow + rShow)) * 100 : null;
-  const stateLabel = matchup.state === "final" ? "Final" : matchup.state === "live" ? "In progress" : "Projected";
-
-  return (
-    <section
-      className="overflow-hidden rounded-xl bg-navy text-white"
-      aria-label={`${stateLabel} score`}
-    >
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-white/80 sm:px-6">
-        <span className="font-display tracking-[0.1em] uppercase">{LEAGUE.roundLabel ?? `Week ${matchup.week}`}</span>
-        <StateBadge state={matchup.state} onDark />
-      </div>
-
-      {/* Mobile stacked scoreboard for clean full-width team names */}
-      <div className="divide-y divide-white/10 px-4 py-2 lg:hidden">
-        <MobileScoreRow
-          t={L}
-          side={matchup.left}
-          state={matchup.state}
-          leading={comparable && lShow > rShow}
-          tied={lShow === rShow}
-          home={matchup.homeId === L.id}
-        />
-        <MobileScoreRow
-          t={R}
-          side={matchup.right}
-          state={matchup.state}
-          leading={comparable && rShow > lShow}
-          tied={lShow === rShow}
-          home={matchup.homeId === R.id}
-        />
-      </div>
-
-      {/* Desktop head-to-head arena banner */}
-      <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 px-6 pt-5 pb-2 lg:grid">
-        <DesktopScoreSide
-          t={L}
-          side={matchup.left}
-          state={matchup.state}
-          leading={comparable && lShow > rShow}
-          tied={lShow === rShow}
-          home={matchup.homeId === L.id}
-        />
-        <div className="flex flex-col items-center gap-1">
-          <span className="flex size-9 items-center justify-center rounded-full bg-white/10 font-display text-xs font-bold tracking-widest text-white/80 uppercase ring-1 ring-white/15">
-            VS
-          </span>
-        </div>
-        <DesktopScoreSide
-          t={R}
-          side={matchup.right}
-          state={matchup.state}
-          leading={comparable && rShow > lShow}
-          tied={lShow === rShow}
-          home={matchup.homeId === R.id}
-          align="right"
-        />
-      </div>
-
-      <div className="px-4 pt-3 pb-4 sm:px-6 sm:pb-5">
-        {share != null && <div
-          className="flex h-2.5 overflow-hidden rounded-full bg-white/10 ring-1 ring-white/10 ring-inset"
-          role="img"
-          aria-label={
-            live
-              ? `Score so far: ${share.toFixed(0)}% to ${(100 - share).toFixed(0)}%`
-              : `Projected share: ${share.toFixed(0)}% to ${(100 - share).toFixed(0)}%`
-          }
-        >
-          <span style={{ width: `${share}%`, background: L.color }} />
-          <span className="w-0.5 bg-navy" />
-          <span className="flex-1" style={{ background: R.color }} />
-        </div>}
-        <p className="mt-2.5 text-center text-sm text-white/90">{story}</p>
-        <PlayoffSeriesNote leftId={L.id} rightId={R.id} onDark className="mt-2.5" />
-      </div>
-    </section>
-  );
-}
-
-function MobileScoreRow({
-  t,
-  side,
-  state,
-  leading,
-  tied,
-  home,
-}: {
-  t: Team;
-  side: Matchup["left"];
-  state: Matchup["state"];
-  leading: boolean;
-  tied: boolean;
-  home: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-3 py-2.5">
-      <TeamAvatar teamId={t.id} size="md" className="ring-2 ring-white/15" />
-      <div className="min-w-0 flex-1">
-        <Link href={teamPath(t.id)} className="block text-[15px] leading-tight font-semibold break-words text-white hover:underline">
-          {t.name}
-        </Link>
-        <p className="mt-0.5 text-xs text-white/75">
-          {formatRecord(t)} · {ordinal(t.rank)} · {home ? "Home" : "Away"}
-        </p>
-      </div>
-      <div className="shrink-0 text-right">
-        <p className={cn("font-display text-4xl leading-none font-extrabold tabular-nums", leading && state !== "projected" ? "text-emerald-300" : tied || leading ? "text-white" : "text-white/75")}>
-          <ScoreReadout side={side} state={state} bracketClassName="text-white/70" />
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function DesktopScoreSide({
-  t,
-  side,
-  state,
-  leading,
-  tied,
-  home,
-  align = "left",
-}: {
-  t: Team;
-  side: Matchup["left"];
-  state: Matchup["state"];
-  leading: boolean;
-  tied: boolean;
-  home: boolean;
-  align?: "left" | "right";
-}) {
-  return (
-    <div className={cn("flex min-w-0 items-center justify-between gap-4", align === "right" && "flex-row-reverse")}>
-      <div className={cn("flex min-w-0 items-center gap-3.5", align === "right" && "flex-row-reverse text-right")}>
-        <TeamAvatar teamId={t.id} size="lg" className="ring-2 ring-white/20" />
-        <div className="min-w-0">
-          <Link href={teamPath(t.id)} className="block font-display text-xl leading-tight font-bold break-words text-white hover:underline lg:text-2xl">
-            {t.name}
-          </Link>
-          <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/75">
-            <span>
-              {formatRecord(t)} · {ordinal(t.rank)} · {home ? "Home" : "Away"}
-            </span>
-          </p>
-        </div>
-      </div>
-      <p className={cn("shrink-0 font-display text-5xl leading-none font-extrabold tabular-nums lg:text-6xl", leading && state !== "projected" ? "text-emerald-300" : tied || leading ? "text-white" : "text-white/75")}>
-        <ScoreReadout side={side} state={state} bracketClassName="text-white/75" />
-      </p>
-    </div>
   );
 }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatRecord, matchupPath, team, teamPath, type Matchup } from "@/lib/league";
 import { scoreEmphasis } from "@/lib/score-display";
+import { LiveGameSummaryCard } from "./LiveScores";
 import { ScoreReadout, StateBadge } from "./bits";
 import { Card, TeamAvatar } from "./ui";
 
@@ -23,6 +24,41 @@ export function GameSummary({
   children?: React.ReactNode;
 }) {
   const sides = focus === game.right.teamId ? [game.right, game.left] : [game.left, game.right];
+
+  if (!upcoming) {
+    const toSummarySide = (side: Matchup["left"]) => {
+      const t = team(side.teamId);
+      return {
+        teamId: t.id,
+        name: t.name,
+        abbrev: t.abbrev,
+        color: t.color,
+        seed: t.seed,
+        record: formatRecord(t),
+        href: teamPath(t.id),
+        isFocus: t.id === focus,
+        points: side.points,
+        projected: side.projected,
+      };
+    };
+
+    return (
+      <LiveGameSummaryCard
+        title={gameTitle(game)}
+        matchupHref={matchupPath(game)}
+        homeId={game.homeId}
+        awayId={game.awayId}
+        week={game.week}
+        period={game.period}
+        initialState={game.state}
+        firstSide={toSummarySide(sides[0])}
+        secondSide={toSummarySide(sides[1])}
+      >
+        {children}
+      </LiveGameSummaryCard>
+    );
+  }
+
   return (
     <Card title={gameTitle(game)} action={<StateBadge state={game.state} />} bodyClassName="py-0 sm:py-0">
       {sides.map((side, i) => {
