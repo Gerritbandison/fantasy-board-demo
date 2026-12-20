@@ -16,7 +16,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "LV",
-      "inj": "Questionable",
+      "inj": null,
       "own": 99.81,
       "gp": 8
     },
@@ -66,7 +66,7 @@
       "pos": "QB",
       "slot": "Bench",
       "team": "JAX",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 94.11,
       "gp": 12
     },
@@ -166,7 +166,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "DET",
-      "inj": "Questionable",
+      "inj": null,
       "own": 99.94,
       "gp": 12
     },
@@ -244,7 +244,7 @@
       "id": "-16014",
       "name": "Rams D/ST",
       "pos": "D/ST",
-      "slot": "Bench",
+      "slot": "D/ST",
       "team": "LAR",
       "inj": null,
       "own": 66.56,
@@ -266,7 +266,7 @@
       "pos": "K",
       "slot": "K",
       "team": "PIT",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 61.1,
       "gp": 12
     },
@@ -276,7 +276,7 @@
       "pos": "WR",
       "slot": "IR",
       "team": "WSH",
-      "inj": "Questionable",
+      "inj": null,
       "own": 25.12,
       "gp": 11
     },
@@ -304,7 +304,7 @@
       "id": "-16030",
       "name": "Jaguars D/ST",
       "pos": "D/ST",
-      "slot": "D/ST",
+      "slot": "Bench",
       "team": "JAX",
       "inj": null
     },
@@ -481,6 +481,14 @@
       "name": "Sean Tucker",
       "pos": "RB",
       "slot": "FLEX",
+      "team": "TB",
+      "inj": null
+    },
+    {
+      "id": "4568024",
+      "name": "Josh Williams",
+      "pos": "RB",
+      "slot": "Bench",
       "team": "TB",
       "inj": null
     }
@@ -682,7 +690,7 @@
       "id": "3043078",
       "name": "Derrick Henry",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "BAL",
       "inj": null,
       "own": 98.93,
@@ -722,9 +730,9 @@
       "id": "4569173",
       "name": "Rhamondre Stevenson",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "NE",
-      "inj": "Questionable",
+      "inj": null,
       "own": 92.06,
       "gp": 13
     },
@@ -809,14 +817,12 @@
       "gp": 12
     },
     {
-      "id": "-16003",
-      "name": "Bears D/ST",
+      "id": "-16020",
+      "name": "Jets D/ST",
       "pos": "D/ST",
       "slot": "D/ST",
-      "team": "CHI",
-      "inj": null,
-      "own": 80.04,
-      "gp": 12
+      "team": "NYJ",
+      "inj": null
     }
   ],
   "6": [
@@ -834,7 +840,7 @@
       "id": "4241389",
       "name": "CeeDee Lamb",
       "pos": "WR",
-      "slot": "Bench",
+      "slot": "WR",
       "team": "DAL",
       "inj": null,
       "own": 99.87,
@@ -844,7 +850,7 @@
       "id": "4259545",
       "name": "D'Andre Swift",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "CHI",
       "inj": null,
       "own": 97.49,
@@ -876,7 +882,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "ATL",
-      "inj": "Questionable",
+      "inj": null,
       "own": 74.79,
       "gp": 12
     },
@@ -884,7 +890,7 @@
       "id": "4429059",
       "name": "Woody Marks",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "HOU",
       "inj": null,
       "own": 65.46,
@@ -906,7 +912,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "CLE",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 92.1,
       "gp": 11
     },
@@ -924,7 +930,7 @@
       "id": "4870653",
       "name": "KC Concepcion",
       "pos": "WR",
-      "slot": "WR",
+      "slot": "Bench",
       "team": "CLE",
       "inj": null,
       "own": 76.33,
@@ -1008,7 +1014,7 @@
       "pos": "TE",
       "slot": "Bench",
       "team": "CLE",
-      "inj": "Questionable",
+      "inj": null,
       "own": 92.99,
       "gp": 12
     },
@@ -1048,7 +1054,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "CLE",
-      "inj": "Questionable",
+      "inj": null,
       "own": 68.44,
       "gp": 11
     },
@@ -1056,9 +1062,9 @@
       "id": "4711533",
       "name": "Ollie Gordon II",
       "pos": "RB",
-      "slot": "FLEX",
+      "slot": "Bench",
       "team": "MIA",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 86.89,
       "gp": 12
     },
@@ -1076,9 +1082,9 @@
       "id": "4047365",
       "name": "Josh Jacobs",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "FLEX",
       "team": "GB",
-      "inj": "Questionable",
+      "inj": null,
       "own": 91.98,
       "gp": 4
     },
@@ -1126,7 +1132,7 @@
       "id": "4568490",
       "name": "RJ Harvey",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "DEN",
       "inj": null,
       "own": 67.48,
@@ -1158,7 +1164,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "PHI",
-      "inj": null,
+      "inj": "Questionable",
       "own": 96.09,
       "gp": 10
     },
@@ -1168,7 +1174,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "BAL",
-      "inj": "Questionable",
+      "inj": null,
       "own": 98.32,
       "gp": 11
     },
@@ -1188,7 +1194,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "TB",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 99.22,
       "gp": 12
     },
@@ -1218,7 +1224,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "SF",
-      "inj": null,
+      "inj": "Questionable",
       "own": 82.92,
       "gp": 8
     },
@@ -1368,7 +1374,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "CIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 99.48,
       "gp": 12
     },
@@ -1418,7 +1424,7 @@
       "pos": "RB",
       "slot": "IR",
       "team": "DET",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 18.44,
       "gp": 0
     },
@@ -1458,7 +1464,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "HOU",
-      "inj": "Questionable",
+      "inj": null,
       "own": 24.69,
       "gp": 12
     },
@@ -1540,7 +1546,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "JAX",
-      "inj": "Questionable",
+      "inj": null,
       "own": 94.16,
       "gp": 10
     },
@@ -1620,7 +1626,7 @@
       "pos": "K",
       "slot": "Bench",
       "team": "NYG",
-      "inj": null,
+      "inj": "Out",
       "own": 41.66,
       "gp": 12
     },
