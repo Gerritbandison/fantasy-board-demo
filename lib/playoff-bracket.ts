@@ -1,10 +1,9 @@
 import raw from "../data/league-all-teams.json" with { type: "json" };
 import { GAMES, LEAGUE, STANDINGS, formatPoints, formatRecord, type Game, type Player, type Team } from "./league.ts";
 import { playoffName } from "./names.ts";
-import { matchupState, scoredGame, type WeekGame } from "./week-state.ts";
+import { FINALS, SEMIS, matchupState, scoredGame, type WeekGame } from "./week-state.ts";
 
-export const SEMIS = 15;
-export const FINALS = SEMIS + 1;
+export { SEMIS, FINALS };
 
 export interface PlayoffGame extends WeekGame {
   homeSeed?: number;

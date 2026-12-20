@@ -130,6 +130,16 @@ test("the second NFL leg updates the same series, never a second fixture or a tw
   assert.equal(weekSummary(selectScoreboard(nflKeys, 16)).roundLabel, "Semifinals · NFL Weeks 15–16");
   assert.equal(weekSummary(selectScoreboard(nflKeys, 17)).roundLabel, "Championship · NFL Week 17");
   assert.equal(weekSummary(selectScoreboard({ week15: [first], week16: [title] }, 16)).roundLabel, "Championship · NFL Week 17");
+  const continuing = selectScoreboard({ week15: [first] }, 16);
+  assert.equal(continuing.current?.[0].homeCurrentPoints, 108.26);
+  assert.equal(weekSummary(continuing).roundLabel, "Semifinals · NFL Weeks 15–16");
+  assert.equal(matchupState({ ...first, status: "final", winner: undefined }), "live");
+  assert.equal(scoredGame({ ...first, homeCurrentPoints: null, homeTotalPoints: 0 }).home.points, undefined);
+  assert.equal(scoredGame({ ...title, status: "final", winner: "HOME", homeCurrentPoints: null, homeTotalPoints: 122 }).home.points, 122);
+  const archive = [{ week: 15, homeTeamId: 5, awayTeamId: 6, winnerTeamId: 5, homeScore: 108.26, awayScore: 96.2, margin: 12.06 }];
+  assert.deepEqual(recordBook(archive, continuing, false), []);
+  const settled = selectScoreboard({ week15: [first], week16: [{ ...second, winner: "HOME" }] }, 16);
+  assert.deepEqual(recordBook(archive, settled, true).map((g) => g.home.score), [141.6]);
 });
 
 test("a partial archive fills each final once, with no invented scores or provisional results", () => {

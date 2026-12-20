@@ -1,3 +1,4 @@
+import { SEMIS } from "./week-state.ts";
 import { gameCommentary, type GameInput, type SideInput } from "./commentary.ts";
 import { formatRecord, isFlagged, ordinal, team, winnerSide, type Matchup, type Team } from "./league.ts";
 import { allPlay, meetings, pfRank, teamStats } from "./stats.ts";
@@ -133,7 +134,7 @@ export function buildPreview(m: Matchup): Preview {
       return { label: "Health", detail: `${a} vs ${b}` };
   });
 
-  const stakes = m.period >= 15
+  const stakes = m.period >= SEMIS
     ? [m.tier === "WINNERS_BRACKET"
       ? m.twoWeek ? "Two weeks, one score. Winners play for the title. Losers play for third." : "The title game. One week decides the championship."
       : m.tier === "WINNERS_CONSOLATION_LADDER" ? "The winner takes third place." : "Losers ladder. Final places follow the bracket."]

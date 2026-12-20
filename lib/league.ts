@@ -2,7 +2,7 @@ import raw from "../data/league-all-teams.json" with { type: "json" };
 import rosterRaw from "../data/league-rosters.json" with { type: "json" };
 import playoffRaw from "../data/playoff-model.json" with { type: "json" };
 import { franchiseAbbrev, franchiseName, isRetiredSeasonName, publicSeasonName } from "./names.ts";
-import { scoredGame, selectScoreboard, weekSummary, type ScoreboardSelection, type MatchupState, type WeekGame } from "./week-state.ts";
+import { sameTeams, SEMIS, scoredGame, selectScoreboard, weekSummary, type ScoreboardSelection, type MatchupState, type WeekGame } from "./week-state.ts";
 
 /*
  * The committed Flaim/ESPN pull is the single source of truth. For every franchise
@@ -402,7 +402,12 @@ export const LEAGUE = {
 
 /** Fill partial archives by pairing. Never count an unfinished slate as a final. */
 export function recordBook(archive: RawGame[], board: ScoreboardSelection, final: boolean): Game[] {
-  const games: Game[] = archive.filter((g) => g.week < board.currentWeek || (g.week === board.currentWeek && final)).map((g) => ({
+  const games: Game[] = archive.filter((g) => {
+    if (g.week > board.currentWeek || (g.week === board.currentWeek && !final)) return false;
+    // An archived NFL leg is not a second result for the same matchup.
+    return !board.current?.some((row) => g.week < board.currentWeek &&
+      row.scoringPeriods?.includes(g.week) && row.scoringPeriods.includes(board.currentWeek) && sameTeams(row, g));
+  }).map((g) => ({
     week: g.week,
     home: { teamId: g.homeTeamId, score: g.homeScore, projected: nn(g.homeProjected) },
     away: { teamId: g.awayTeamId, score: g.awayScore, projected: nn(g.awayProjected) },
@@ -473,8 +478,8 @@ function toMatchups(games: WeekGame[], week: number): Matchup[] {
         awayId: away.teamId,
         state,
         tier: g.playoffTierType,
-        period: g.matchupPeriod ?? week,
-        twoWeek: (g.scoringPeriods?.length ?? 0) > 1 || (g.matchupPeriod ?? week) === 15,
+        period: g.matchupPeriod ?? g.scoringPeriods?.[0] ?? week,
+        twoWeek: (g.scoringPeriods?.length ?? 0) > 1 || (g.matchupPeriod ?? week) === SEMIS,
         left,
         right,
       };
@@ -483,7 +488,7 @@ function toMatchups(games: WeekGame[], week: number): Matchup[] {
 }
 
 /** True when `schedule.week{currentWeek}` is on the file. False shows the empty scoreboard, not an older week. */
-export const CURRENT_WEEK_POSTED = scoreboard.current != null;
+export const CURRENT_WEEK_POSTED = Boolean(scoreboard.current?.length);
 
 export const MATCHUPS: Matchup[] = toMatchups(scoreboard.current ?? [], LEAGUE.week);
 

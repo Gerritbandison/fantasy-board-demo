@@ -1,5 +1,7 @@
 /** How a scoreboard game is allowed to look. Derived from the schedule row, never guessed. */
 export type MatchupState = "projected" | "live" | "final";
+export const SEMIS = 15;
+export const FINALS = SEMIS + 1;
 
 export interface WeekGame {
   homeTeamId: number;
@@ -71,21 +73,25 @@ export function selectScoreboard(
   let next = scheduledNext ?? (extra?.length ? extra : null);
   // Some refreshes use NFL weeks as keys, others use ESPN matchup periods.
   // The second leg is an updated cumulative score, not another game.
-  if (currentWeek === 15 || currentWeek === 16) {
-    const opening = gamesForWeek(schedule, 15);
-    const second = gamesForWeek(schedule, 16);
+  if (currentWeek === SEMIS || currentWeek === FINALS) {
+    const opening = gamesForWeek(schedule, SEMIS);
+    const second = gamesForWeek(schedule, FINALS);
+    if (currentWeek === FINALS && !second && opening?.some((g) =>
+      g.scoringPeriods?.includes(currentWeek) && matchupState(g) === "live")) {
+      current = opening;
+    }
     if (opening && second) {
-      const continuation = (game: WeekGame) => game.matchupPeriod === 15 ||
+      const continuation = (game: WeekGame) => game.matchupPeriod === SEMIS ||
         (game.matchupPeriod == null && opening.some((first) => sameTeams(first, game)));
       const updates = second.filter(continuation);
       if (updates.length) {
         current = opening.map((first) => {
           const update = updates.find((g) => sameTeams(first, g));
           return update && matchupState(update) !== "projected"
-            ? { ...update, matchupPeriod: 15, scoringPeriods: first.scoringPeriods ?? [15, 16], playoffTierType: first.playoffTierType }
+            ? { ...update, matchupPeriod: SEMIS, scoringPeriods: first.scoringPeriods ?? [SEMIS, FINALS], playoffTierType: update.playoffTierType ?? first.playoffTierType }
             : first;
         });
-        if (currentWeek === 15) next = null;
+        if (currentWeek === SEMIS) next = null;
       }
     }
   }
@@ -102,9 +108,9 @@ export function weekSummary({ current, currentWeek }: ScoreboardSelection) {
   const live = states.includes("live");
   const phase = !states.length ? "not posted" : states.every((s) => s === "final") ? "final"
     : live || states.includes("final") ? "in progress" : "scheduled";
-  const period = current?.[0]?.matchupPeriod ?? currentWeek;
-  const roundLabel = period === 15 ? "Semifinals · NFL Weeks 15–16"
-    : period === 16 || currentWeek === 17 ? "Championship · NFL Week 17" : undefined;
+  const period = current?.[0]?.matchupPeriod ?? current?.[0]?.scoringPeriods?.[0] ?? currentWeek;
+  const roundLabel = period === SEMIS ? "Semifinals · NFL Weeks 15–16"
+    : period === FINALS || period === FINALS + 1 ? "Championship · NFL Week 17" : undefined;
   return { statusLabel: `Week ${currentWeek} ${phase}`, live, roundLabel };
 }
 
@@ -113,7 +119,7 @@ export function matchupState(game: WeekGame): MatchupState {
   const winner = (game.winner ?? "").toUpperCase();
   if (winner === "HOME" || winner === "AWAY") return "final";
   const status = (game.status ?? "").toLowerCase();
-  if (status === "final") return game.scoringPeriods && game.scoringPeriods.length > 1 && winner === "UNDECIDED" ? "live" : "final";
+  if (status === "final") return (game.scoringPeriods?.length ?? 0) > 1 || game.matchupPeriod === SEMIS ? "live" : "final";
   if (status === "in-progress" || status === "live") return "live";
   if (game.homeCurrentPoints || game.awayCurrentPoints) return "live";
   return "projected";

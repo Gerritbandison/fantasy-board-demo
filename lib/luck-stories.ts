@@ -76,7 +76,7 @@ export const LUCK_STORIES: LuckStory[] = [
     rank: 8,
     line: "Achane's September knee wrecked the 1.02. JSN, Walker, and McMillan carried the points.",
     paragraphs: [
-      "De'Von Achane was the 1.02 keeper, went on IR with a knee in late September, has 24.6 points, and is out for the season. Jaxon Smith-Njigba has 295.2, Kenneth Walker III 215.4, and Tetairoa McMillan 186.2, which is why this team has scored the most points and is still 7-6. Lamar Jackson, a fifth-round pick, has 79.1 points, has been out with a thumb, and is no longer rostered. The top pick was a disaster, and almost everything after it was a hit.",
+      "De'Von Achane was the 1.02 keeper, went on IR with a knee in late September, has 24.6 points, and is out for the season. Jaxon Smith-Njigba has 295.2, Kenneth Walker III 215.4, and Tetairoa McMillan 186.2. Lamar Jackson, a fifth-round pick, has 79.1 points, has been out with a thumb, and is no longer rostered. The top pick was a disaster, and almost everything after it was a hit.",
     ],
   },
   {
@@ -84,7 +84,7 @@ export const LUCK_STORIES: LuckStory[] = [
     rank: 9,
     line: "Jeanty and McBride hit. Love and Dart got hurt.",
     paragraphs: [
-      "There were no keepers, and the first two picks worked: Ashton Jeanty has 191.4 points and Trey McBride 218.4. Jeremiyah Love, the third-round pick, is on IR with an ankle and has 53.4, and Jaxson Dart is out for the season with a knee after 27.4. Rashee Rice has 103.8 from the fourth round. The early rookie investments got hurt, and the 6-7 record is a little better than the points.",
+      "There were no keepers, and the first two picks worked: Ashton Jeanty has 191.4 points and Trey McBride 218.4. Jeremiyah Love, the third-round pick, is on IR with an ankle and has 53.4, and Jaxson Dart is out for the season with a knee after 27.4. Rashee Rice has 103.8 from the fourth round. The early rookie investments got hurt.",
     ],
   },
   {
