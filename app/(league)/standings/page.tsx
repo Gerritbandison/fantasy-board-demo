@@ -70,7 +70,7 @@ export default function StandingsPage() {
             Week {LEAGUE.week} scenarios →
           </Link>
           <Link href="/playoffs" className="font-semibold text-turf hover:underline">
-            Playoff simulator →
+            Playoff bracket →
           </Link>
           <Link href="/insights" className="font-semibold text-turf hover:underline">
             Power rankings &amp; luck →

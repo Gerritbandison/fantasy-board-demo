@@ -42,7 +42,7 @@ export default function ScenariosPage() {
               href="/playoffs"
               className="inline-flex h-9 items-center rounded-lg bg-white px-3.5 text-xs font-bold tracking-wide text-navy uppercase ring-1 ring-line transition-colors hover:bg-surface-subtle"
             >
-              Simulator →
+              Playoff bracket →
             </Link>
           </div>
         }

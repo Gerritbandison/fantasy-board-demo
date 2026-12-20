@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { LEAGUE } from "@/lib/league";
 import { BottomNavLink, TopNavLink } from "./NavLink";
 
 /** Crisp inline strokes so the icon library stays off the client bundle. */
@@ -134,9 +133,9 @@ function TrophyIcon({ className }: { className?: string }) {
 /** `also`: extra paths that light up the item; `phoneAlso` only applies in the bottom bar. */
 const NAV: { href: string; label: string; short?: string; icon: typeof UsersIcon; phone: boolean; also?: string[]; phoneAlso?: string[] }[] = [
   { href: "/matchups", label: "Scores", icon: SwordsIcon, phone: true },
-  { href: "/teams", label: "Teams", icon: UsersIcon, phone: true, phoneAlso: ["/standings", "/moves", "/playoffs"] },
+  { href: "/teams", label: "Teams", icon: UsersIcon, phone: true, phoneAlso: ["/standings", "/moves"] },
   { href: "/standings", label: "Standings", icon: ListIcon, phone: false },
-  { href: "/scenarios", label: "Scenarios", short: `Wk ${LEAGUE.week}`, icon: BranchIcon, phone: true },
+  { href: "/playoffs", label: "Playoffs", icon: BranchIcon, phone: true },
   { href: "/squads", label: "Squads", icon: ShieldIcon, phone: true },
   { href: "/moves", label: "Waivers", icon: WireIcon, phone: false },
   { href: "/insights", label: "Insights", icon: ChartIcon, phone: true },
