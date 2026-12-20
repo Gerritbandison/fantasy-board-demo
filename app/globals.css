@@ -97,3 +97,7 @@ summary, button:not(:disabled) {
 .bg-navy :focus-visible {
   outline-color: var(--color-gold);
 }
+
+html:fullscreen .app-chrome {
+  display: none;
+}

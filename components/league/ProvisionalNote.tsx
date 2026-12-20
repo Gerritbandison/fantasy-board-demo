@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /** Exact label from the league file while the current week is still being played. */
 export function ProvisionalNote({ className }: { className?: string }) {
-  if (!LEAGUE.provisionalLabel) return null;
+  if (!LEAGUE.live || !LEAGUE.provisionalLabel) return null;
   return (
     <p
       className={cn(
@@ -12,7 +12,7 @@ export function ProvisionalNote({ className }: { className?: string }) {
       )}
     >
       <span className="size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden />
-      <span>{LEAGUE.provisionalLabel}.</span>
+      <span>{LEAGUE.provisionalLabel}</span>
     </p>
   );
 }

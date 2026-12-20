@@ -77,7 +77,7 @@ function side(teamId: number, points: number, projected: number, home: boolean):
 function projectionLine(home: RoastSide, away: RoastSide) {
   const blank = { wins: 0, losses: 0, lossesInARow: 0 };
   return resultCallout({
-    state: LEAGUE.provisionalLabel ? "live" : "final",
+    state: MATCHUPS.find((m) => m.homeId === home.teamId && m.awayId === away.teamId)!.state,
     seed: home.teamId,
     left: { name: home.name, points: home.points, projected: home.projected, ...blank },
     right: { name: away.name, points: away.points, projected: away.projected, ...blank },

@@ -5,12 +5,13 @@ import { Card, LuckBadge, PageHeader, Pill, TeamAvatar } from "@/components/leag
 import { MiniTrail } from "@/components/league/trail";
 import { TeamsTabs } from "@/components/league/TeamsTabs";
 import { ProvisionalNote } from "@/components/league/ProvisionalNote";
-import { formatPoints, formatRecord, LEAGUE, matchupFor, ordinal, STANDINGS, team, teamPath } from "@/lib/league";
+import { ScoreReadout, StateBadge } from "@/components/league/bits";
+import { formatRecord, LEAGUE, matchupFor, ordinal, STANDINGS, team, teamPath } from "@/lib/league";
 import { rosterOutlookFor } from "@/lib/ros";
 import { luck, pfRank, powerRank, teamStats } from "@/lib/stats";
 
 export const metadata: Metadata = {
-  description: `All ten Chicken league teams: record, points, power rank, week ${LEAGUE.week} opponent, and titles.`,
+  description: `Chicken League teams: record, points, power rank, week ${LEAGUE.week} opponent, and titles.`,
 };
 
 export default function HomePage() {
@@ -35,7 +36,7 @@ export default function HomePage() {
         {STANDINGS.map((t) => {
           const m = matchupFor(t.id);
           const oppId = m ? (m.left.teamId === t.id ? m.right.teamId : m.left.teamId) : undefined;
-          const proj = m ? (m.left.teamId === t.id ? m.left.projected : m.right.projected) : undefined;
+
           const s = teamStats(t);
           const ros = rosterOutlookFor(t.id);
           return (
@@ -112,14 +113,10 @@ export default function HomePage() {
                         <p className="leading-snug break-words">
                           <span className="font-bold tracking-wide text-slate-500 uppercase">Wk {LEAGUE.week}</span> vs{" "}
                           <span className="font-semibold text-navy">{team(oppId).name}</span>
-                          {m.state !== "projected" ? (
-                            <span className="block font-semibold text-slate-700 tabular-nums">
-                              {formatPoints(m.left.teamId === t.id ? (m.left.points ?? 0) : (m.right.points ?? 0))}
-                              {proj != null && <span className="font-normal text-slate-500"> [{proj.toFixed(1)}]</span>}
-                            </span>
-                          ) : (
-                            proj != null && <span className="block tabular-nums">proj {proj.toFixed(1)}</span>
-                          )}
+                          <span className="mt-1 flex flex-wrap items-center gap-2 font-semibold text-navy">
+                            <StateBadge state={m.state} />
+                            <ScoreReadout state={m.state} side={m.left.teamId === t.id ? m.left : m.right} />
+                          </span>
                         </p>
                       )}
                     </div>

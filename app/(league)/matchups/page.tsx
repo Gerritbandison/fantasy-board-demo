@@ -4,7 +4,7 @@ import { ScoreReadout, StateBadge } from "@/components/league/bits";
 import { PlayoffSeriesNote } from "@/components/league/playoff-h2h";
 import { ProvisionalNote } from "@/components/league/ProvisionalNote";
 import { SinceUpdate } from "@/components/league/ScoreStrips";
-import { Card, PageHeader, Pill, ResultChip, SectionHeading, TeamAvatar } from "@/components/league/ui";
+import { Card, PageHeader, ResultChip, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { RoastCopy, roastPulledLabel } from "@/components/league/WeekRoasts";
 import { cn } from "@/lib/utils";
 import { scoreEmphasis } from "@/lib/score-display";
@@ -16,12 +16,10 @@ import {
   LEAGUE,
   MATCHUPS,
   matchupPath,
-  ordinal,
   team,
   teamPath,
   UPCOMING,
   UPCOMING_WEEK,
-  USER_TEAM,
   winnerSide,
   type Matchup,
   type MatchupSide,
@@ -45,7 +43,7 @@ function roastFor(m: Matchup) {
 
 export const metadata: Metadata = {
   title: "Scores",
-  description: `All five week ${LEAGUE.week} matchups in the Chicken league, with live scores, projections, roast cards, and last week's finals.`,
+  description: `All week ${LEAGUE.week} matchups in the Chicken league, with live scores, projections, roast cards, and last week's finals.`,
 };
 
 function otherSide(m: Matchup, side: MatchupSide) {
@@ -59,20 +57,17 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
         const preview = linked ? buildPreview(m) : null;
         const roast = linked ? roastFor(m) : undefined;
         const sides = [m.left, m.right];
-        const mine = sides.some((s) => s.teamId === USER_TEAM.id);
-        const lPts = m.left.points ?? 0;
-        const rPts = m.right.points ?? 0;
-        const liveSum = lPts + rPts;
-        const showLiveBar = m.state !== "projected" && liveSum > 0;
+        const lPts = m.left.points;
+        const rPts = m.right.points;
+        const showLiveBar = lPts != null && rPts != null && lPts >= 0 && rPts >= 0 && lPts + rPts > 0;
+        const title = m.tier === "WINNERS_BRACKET" ? (m.twoWeek ? "Semifinal" : "Championship")
+          : m.tier === "WINNERS_CONSOLATION_LADDER" ? "Third place" : m.tier && m.tier !== "NONE" ? "Losers ladder" : `Week ${m.week}`;
 
         return (
-          <Card key={`${m.week}-${m.slug}`} as="li" accent={mine ? USER_TEAM.color : undefined} bodyClassName="flex h-full flex-col">
-            <div className="mb-3 flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-              <span className="font-display tracking-[0.1em] text-slate-600 uppercase">Week {m.week}</span>
-              <span className="flex items-center gap-1.5">
-                {mine && <Pill tone="turf">Your game</Pill>}
-                {(linked || m.state !== "projected") && <StateBadge state={m.state} />}
-              </span>
+          <Card key={`${m.week}-${m.slug}`} as="li" bodyClassName="flex h-full flex-col p-3 sm:p-4">
+            <div className="yard-lines -mx-3 -mt-3 mb-3 flex items-center justify-between gap-2 bg-navy px-4 py-3 text-white sm:-mx-4 sm:-mt-4">
+              <span className="font-display font-bold tracking-wider uppercase">{title}</span>
+              <StateBadge state={m.state} onDark />
             </div>
 
             <div className="overflow-hidden rounded-xl bg-surface-subtle ring-1 ring-line/90">
@@ -81,7 +76,7 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
                   const t = team(s.teamId);
                   const other = otherSide(m, s);
                   const emphasis = scoreEmphasis(m.state, s.points ?? null, s.projected ?? null, other.points ?? null, other.projected ?? null);
-                  const finalDelta = m.state === "final" && s.points != null && s.projected != null ? s.points - s.projected : null;
+                  const finalDelta = !m.twoWeek && m.state === "final" && s.points != null && s.projected != null ? s.points - s.projected : null;
                   const role =
                     emphasis === "ahead" && m.state === "final"
                       ? "Winner"
@@ -94,15 +89,15 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
                   return (
                     <div
                       key={t.id}
-                      className={cn("flex items-center gap-3 px-3.5 py-3", emphasis === "ahead" && "bg-white/70")}
+                      className={cn("flex items-center gap-2 px-2.5 py-3 sm:gap-3 sm:px-4", emphasis === "ahead" && "bg-white/70")}
                     >
                       <span className="h-9 w-1 shrink-0 rounded-full" style={{ background: t.color }} aria-hidden />
-                      <TeamAvatar teamId={t.id} />
+                      <TeamAvatar teamId={t.id} size="sm" />
                       <div className="min-w-0 flex-1">
                         <Link
                           href={teamPath(t.id)}
                           className={cn(
-                            "block leading-tight font-semibold break-words hover:underline",
+                            "block font-display text-xl leading-tight font-bold wrap-anywhere hover:underline",
                             emphasis === "plain" ? "text-slate-700" : "text-navy",
                           )}
                         >
@@ -110,7 +105,7 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
                         </Link>
                         <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-600">
                           <span>
-                            {formatRecord(t)} · {ordinal(t.rank)} · {m.homeId === t.id ? "Home" : "Away"}
+                            #{t.seed} · {formatRecord(t)}
                           </span>
                           {role && (
                             <span
@@ -147,7 +142,7 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
 
               {showLiveBar && (
                 <div className="flex h-1.5 bg-surface-muted" aria-hidden>
-                  <span style={{ width: `${(lPts / liveSum) * 100}%`, background: team(m.left.teamId).color }} />
+                  <span style={{ width: `${(lPts / (lPts + rPts)) * 100}%`, background: team(m.left.teamId).color }} />
                   <span className="w-0.5 bg-white" />
                   <span className="flex-1" style={{ background: team(m.right.teamId).color }} />
                 </div>
@@ -168,7 +163,7 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
                   href={matchupPath(m)}
                   className="group flex h-10 w-full items-center justify-between rounded-xl bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-2"
                 >
-                  <span>Preview &amp; lineups</span>
+                  <span>Matchup &amp; lineups</span>
                   <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>
                     →
                   </span>
@@ -183,16 +178,16 @@ function GameList({ games, linked }: { games: Matchup[]; linked: boolean }) {
 }
 
 export default function MatchupsPage() {
-  const lastWeek = LEAGUE.week - 1;
+  const lastWeek = Math.max(...GAMES.filter((g) => g.week < LEAGUE.week).map((g) => g.week));
   const finals = GAMES.filter((g) => g.week === lastWeek);
-  const live = MATCHUPS.some((m) => m.state === "live");
+  const live = MATCHUPS.filter((m) => m.state === "live").length;
   const final = MATCHUPS.length > 0 && MATCHUPS.every((m) => m.state === "final");
   const pulled = roastPulledLabel();
 
   return (
     <>
       <PageHeader
-        eyebrow={`Week ${LEAGUE.week} scoreboard`}
+        eyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel}
         title="Scores"
         action={
           <Link
@@ -207,10 +202,10 @@ export default function MatchupsPage() {
           {!CURRENT_WEEK_POSTED
             ? `Week ${LEAGUE.week} is not on the schedule yet.`
             : final
-              ? `Week ${LEAGUE.week} is final. Highlighted scores mark each winner, with actual minus projected shown underneath.`
+              ? `Week ${LEAGUE.week} is final. Green marks each winner.`
               : live
-                ? `All ${MATCHUPS.length} games are underway. Green marks the current leader; bracketed numbers show projected finals while still above live points.`
-                : `All ${MATCHUPS.length} games on the slate. Open any matchup for the preview, series history, and starting lineups.`}
+                ? `${live} of ${MATCHUPS.length} underway. Green marks the leader. ${MATCHUPS.some((m) => m.twoWeek) ? "Scores span both legs. Projections cover one NFL week." : "Pregame numbers are projections."}`
+                : `${MATCHUPS.length} games on the slate. Pregame numbers are weekly projections.`}
         </p>
 
         {(pulled || LEAGUE.provisionalLabel) && CURRENT_WEEK_POSTED && (
@@ -225,12 +220,17 @@ export default function MatchupsPage() {
         )}
       </PageHeader>
 
+      {LEAGUE.roundLabel && (
+        <Link href="/playoffs" className="flex items-center justify-between gap-2 border-l-4 border-gold bg-white px-4 py-3 font-display text-lg font-bold text-navy uppercase ring-1 ring-line hover:bg-surface-subtle">
+          Playoff bracket <span className="text-sm text-turf">Road to the title →</span>
+        </Link>
+      )}
       {CURRENT_WEEK_POSTED && MATCHUPS.length > 0 ? (
         <GameList games={MATCHUPS} linked />
       ) : (
         <Card title={`Week ${LEAGUE.week}`}>
           <p className="text-sm leading-snug text-slate-600">
-            Week {LEAGUE.week} scores are not in the file yet. The board stays empty until schedule.week{LEAGUE.week} is posted.
+            Waiting for the Week {LEAGUE.week} slate.
           </p>
         </Card>
       )}

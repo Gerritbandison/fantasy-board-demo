@@ -75,7 +75,7 @@ export function SinceUpdate() {
           {
             key: "adds",
             label: "Latest wire pickups",
-            href: "/moves",
+            href: "/waivers",
             content: (
               <ul className="mt-1.5 grid gap-1 text-sm text-slate-700">
                 {diff.notableAdds.slice(0, 3).map((move, i) => (
@@ -94,7 +94,7 @@ export function SinceUpdate() {
   ];
 
   return (
-    <Card title={`Since Week ${diff.week}`} action={<Link href="/moves" className="text-turf hover:underline">Full wire →</Link>} bodyClassName="p-0 sm:p-0">
+    <Card title={`Since Week ${diff.week}`} action={<Link href="/waivers" className="text-turf hover:underline">Full wire →</Link>} bodyClassName="p-0 sm:p-0">
       <div
         className={`grid divide-y divide-line md:divide-x md:divide-y-0 ${
           sections.length === 3 ? "md:grid-cols-3" : sections.length === 2 ? "md:grid-cols-2" : "md:grid-cols-1"

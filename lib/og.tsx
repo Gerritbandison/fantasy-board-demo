@@ -24,7 +24,7 @@ export function OgImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", fontSize: 84, fontWeight: 800, lineHeight: 1 }}>{LEAGUE.season} season</div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 36 }}>
-          {leader.name} {formatRecord(leader)} leads after week {LEAGUE.week - 1}
+          {leader.name} {formatRecord(leader)} leads the standings · {LEAGUE.statusLabel}
         </div>
       </div>
     </div>,

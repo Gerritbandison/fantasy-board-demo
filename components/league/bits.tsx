@@ -1,6 +1,7 @@
 import { showProjectionBracket } from "@/lib/score-display";
 import { cn } from "@/lib/utils";
-import { formatPoints, type MatchupSide, type MatchupState } from "@/lib/league";
+import { injuryBadge } from "@/lib/roster-board";
+import { type MatchupSide, type MatchupState } from "@/lib/league";
 
 const SLOT_STYLES: { [slot: string]: string } = {
   QB: "bg-rose-50 text-rose-800 ring-rose-200",
@@ -66,22 +67,11 @@ export function StateBadge({ state, onDark = false, className }: { state: Matchu
         className,
       )}
     >
-      Projected
+      Pregame
     </span>
   );
 }
 
-const STATUS: { [status: string]: string } = {
-  Questionable: "Q",
-  Doubtful: "D",
-  Out: "O",
-  IR: "IR",
-  PUP: "PUP",
-  Suspension: "SUS",
-  Suspended: "SUS",
-};
-
-/** Live total with the projected final in brackets, or the projection alone before kickoff. */
 export function ScoreReadout({
   side,
   state,
@@ -93,13 +83,13 @@ export function ScoreReadout({
   className?: string;
   bracketClassName?: string;
 }) {
-  const live = state !== "projected";
+  const value = state === "projected" ? side.projected : side.points;
   return (
-    <span className={cn("inline-flex items-baseline gap-1.5 tabular-nums", className)}>
-      <span>{live ? formatPoints(side.points ?? 0) : side.projected != null ? side.projected.toFixed(1) : "—"}</span>
-      {showProjectionBracket(state, side.points ?? null, side.projected ?? null) && (
-        <span className={cn("font-sans text-xs font-semibold tracking-normal tabular-nums", bracketClassName)}>
-          [{side.projected?.toFixed(1)}]
+    <span className={cn("inline-flex flex-col items-end gap-1 leading-none whitespace-nowrap tabular-nums", className)}>
+      <span>{state === "projected" && <span className="sr-only">Projection: </span>}{value?.toFixed(2) ?? "—"}</span>
+      {showProjectionBracket(state, side.projected ?? null) && (
+        <span className={cn("font-sans text-xs font-semibold tracking-normal", bracketClassName)}>
+          Proj. {side.projected?.toFixed(2)}
         </span>
       )}
     </span>
@@ -108,7 +98,7 @@ export function ScoreReadout({
 
 export function StatusChip({ status }: { status?: string }) {
   if (!status || status === "Active") return null;
-  const short = STATUS[status] ?? status;
+  const short = injuryBadge(status);
   const warn = status === "Questionable";
   return (
     <span

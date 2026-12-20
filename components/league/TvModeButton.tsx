@@ -20,10 +20,7 @@ export function TvModeButton() {
 
   useEffect(() => {
     const onChange = () => {
-      const full = Boolean(document.fullscreenElement);
-      setIsFull(full);
-      if (full) document.documentElement.dataset.tv = "1";
-      else delete document.documentElement.dataset.tv;
+      setIsFull(Boolean(document.fullscreenElement));
     };
     document.addEventListener("fullscreenchange", onChange);
     return () => document.removeEventListener("fullscreenchange", onChange);

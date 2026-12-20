@@ -18,10 +18,9 @@ import {
   type Player,
   type Team,
 } from "@/lib/league";
-import { sumDefined } from "@/lib/roster-board";
+import { canonicalSlot, STARTER_SLOTS, sumDefined } from "@/lib/roster-board";
 import { recordBookLabel } from "@/lib/week-state";
-import { resultCallout } from "@/lib/commentary";
-import { buildPreview, matchupFacts, type Edge } from "@/lib/preview";
+import { buildPreview, type Edge } from "@/lib/preview";
 import { allPlay, CLOSE_GAME_MARGIN, closeGameRecord, meetings, pfRank, powerRank, schedule, teamStats } from "@/lib/stats";
 import { ByeChip, ScoreReadout, SlotChip, StateBadge, StatusChip } from "./bits";
 import { MatchupSeries } from "./h2h";
@@ -40,30 +39,27 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
     <>
       <div className="flex flex-col gap-3">
         {MATCHUPS.length > 1 && (
-          <nav aria-label={`Week ${LEAGUE.week} matchups`} className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav aria-label={`Week ${LEAGUE.week} matchups`} className="flex flex-wrap items-center gap-1.5">
+            <Link href="/matchups" className="py-2 pr-2 text-sm font-bold text-turf">← Scores</Link>
             {MATCHUPS.map((item) => {
               const on = item.slug === matchup.slug;
               const lTeam = team(item.left.teamId);
               const rTeam = team(item.right.teamId);
-              const lVal = item.state === "projected" ? item.left.projected?.toFixed(0) : formatPoints(item.left.points ?? 0);
-              const rVal = item.state === "projected" ? item.right.projected?.toFixed(0) : formatPoints(item.right.points ?? 0);
               return (
                 <Link
                   key={item.slug}
                   href={matchupPath(item)}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold tabular-nums transition-colors",
+                    "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold tabular-nums transition-colors",
                     on
                       ? "bg-navy text-white shadow-xs"
                       : "bg-white text-navy ring-1 ring-line hover:bg-surface-subtle hover:ring-line-strong",
                   )}
                 >
                   <span className="font-display font-bold">{lTeam.abbrev}</span>
-                  <span>{lVal ?? "—"}</span>
                   <span className={on ? "text-white/50" : "text-slate-400"}>·</span>
                   <span className="font-display font-bold">{rTeam.abbrev}</span>
-                  <span>{rVal ?? "—"}</span>
                 </Link>
               );
             })}
@@ -71,7 +67,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
         )}
 
         <PageHeader
-          eyebrow={`Week ${LEAGUE.week} matchup`}
+          eyebrow={LEAGUE.roundLabel ?? `Week ${LEAGUE.week} matchup`}
           title={
             <span className="text-[1.75rem] sm:text-[2.35rem]">
               {L.name} <span className="font-semibold text-slate-500">vs</span> {R.name}
@@ -81,7 +77,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
         />
       </div>
 
-      <Scorecard matchup={matchup} L={L} R={R} />
+      <Scorecard matchup={matchup} L={L} R={R} story={preview.story[0]} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="grid content-start gap-6">
@@ -113,7 +109,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
       </div>
 
       <InjuryReport L={L} R={R} />
-      <Card title="Starting lineups" action={`${L.roster.starters.length} starters`} bodyClassName="p-0 sm:p-0">
+      <Card title="Starting lineups" action="Weekly points · projection" bodyClassName="p-0 sm:p-0">
         <Lineups L={L} R={R} />
       </Card>
       <div className="grid gap-6 md:grid-cols-2">
@@ -128,15 +124,12 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
   );
 }
 
-function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
+function Scorecard({ matchup, L, R, story }: { matchup: Matchup; L: Team; R: Team; story: string }) {
   const live = matchup.state !== "projected";
-  const lShow = live ? (matchup.left.points ?? 0) : (matchup.left.projected ?? 0);
-  const rShow = live ? (matchup.right.points ?? 0) : (matchup.right.projected ?? 0);
-  const total = lShow + rShow;
-  const share = total > 0 ? (lShow / total) * 100 : 50;
-  const lp = matchup.left.projected;
-  const rp = matchup.right.projected;
-  const hasProj = lp != null && rp != null;
+  const lShow = live ? matchup.left.points : matchup.left.projected;
+  const rShow = live ? matchup.right.points : matchup.right.projected;
+  const comparable = lShow != null && rShow != null;
+  const share = comparable && lShow >= 0 && rShow >= 0 && lShow + rShow > 0 ? (lShow / (lShow + rShow)) * 100 : null;
   const stateLabel = matchup.state === "final" ? "Final" : matchup.state === "live" ? "In progress" : "Projected";
 
   return (
@@ -150,12 +143,12 @@ function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
       </div>
 
       {/* Mobile stacked scoreboard for clean full-width team names */}
-      <div className="divide-y divide-white/10 px-4 py-2 sm:hidden">
+      <div className="divide-y divide-white/10 px-4 py-2 lg:hidden">
         <MobileScoreRow
           t={L}
           side={matchup.left}
           state={matchup.state}
-          leading={lShow > rShow}
+          leading={comparable && lShow > rShow}
           tied={lShow === rShow}
           home={matchup.homeId === L.id}
         />
@@ -163,19 +156,19 @@ function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
           t={R}
           side={matchup.right}
           state={matchup.state}
-          leading={rShow > lShow}
+          leading={comparable && rShow > lShow}
           tied={lShow === rShow}
           home={matchup.homeId === R.id}
         />
       </div>
 
       {/* Desktop head-to-head arena banner */}
-      <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 px-6 pt-5 pb-2 sm:grid">
+      <div className="hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 px-6 pt-5 pb-2 lg:grid">
         <DesktopScoreSide
           t={L}
           side={matchup.left}
           state={matchup.state}
-          leading={lShow > rShow}
+          leading={comparable && lShow > rShow}
           tied={lShow === rShow}
           home={matchup.homeId === L.id}
         />
@@ -188,7 +181,7 @@ function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
           t={R}
           side={matchup.right}
           state={matchup.state}
-          leading={rShow > lShow}
+          leading={comparable && rShow > lShow}
           tied={lShow === rShow}
           home={matchup.homeId === R.id}
           align="right"
@@ -196,7 +189,7 @@ function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
       </div>
 
       <div className="px-4 pt-3 pb-4 sm:px-6 sm:pb-5">
-        <div
+        {share != null && <div
           className="flex h-2.5 overflow-hidden rounded-full bg-white/10 ring-1 ring-white/10 ring-inset"
           role="img"
           aria-label={
@@ -208,8 +201,8 @@ function Scorecard({ matchup, L, R }: { matchup: Matchup; L: Team; R: Team }) {
           <span style={{ width: `${share}%`, background: L.color }} />
           <span className="w-0.5 bg-navy" />
           <span className="flex-1" style={{ background: R.color }} />
-        </div>
-        {hasProj && <p className="mt-2.5 text-center text-sm text-white/90">{resultCallout(matchupFacts(matchup))}</p>}
+        </div>}
+        <p className="mt-2.5 text-center text-sm text-white/90">{story}</p>
         <PlayoffSeriesNote leftId={L.id} rightId={R.id} onDark className="mt-2.5" />
       </div>
     </section>
@@ -352,7 +345,7 @@ function PreviewSheet({
   const rp = matchup.right.projected;
   const ls = teamStats(L);
   const rs = teamStats(R);
-  const favored = lp != null && rp != null ? (lp >= rp ? L : R) : null;
+  const favored = lp != null && rp != null && lp !== rp && matchup.state !== "final" ? (lp > rp ? L : R) : null;
   const spread = lp != null && rp != null ? Math.abs(lp - rp) : null;
   const met = meetings(L.id, R.id);
   const lLeads = lScore != null && rScore != null && lScore > rScore;
@@ -363,7 +356,7 @@ function PreviewSheet({
       ? [{ label: matchup.state === "final" ? "Final" : "So far", l: formatPoints(lScore), r: formatPoints(rScore), lHot: lLeads, rHot: rLeads, hero: true }]
       : []),
     ...(lp != null && rp != null
-      ? [{ label: "Projection", l: formatPoints(lp), r: formatPoints(rp), lHot: lp > rp, rHot: rp > lp }]
+      ? [{ label: "Weekly proj.", l: formatPoints(lp), r: formatPoints(rp), lHot: lp > rp, rHot: rp > lp }]
       : []),
     { label: "Record", l: formatRecord(L), r: formatRecord(R) },
     { label: "Standings", l: ordinal(L.rank), r: ordinal(R.rank), lHot: L.rank < R.rank, rHot: R.rank < L.rank },
@@ -375,7 +368,7 @@ function PreviewSheet({
     <div>
       {favored && spread != null && (
         <p className="mb-3 text-sm text-slate-600">
-          <span className="font-semibold text-navy">{favored.name}</span> favored by{" "}
+          <span className="font-semibold text-navy">{favored.name}</span> weekly edge{" "}
           <span className="font-display text-2xl leading-none font-extrabold text-navy tabular-nums">{spread.toFixed(1)}</span>
         </p>
       )}
@@ -426,20 +419,13 @@ function PreviewSheet({
         <EdgeList t={R} edges={preview.edges.right} />
       </div>
 
-      <div className="mt-4 rounded-xl border-l-4 border-gold bg-gold-light/65 px-4 py-3 ring-1 ring-gold-border/70">
-        <p className="text-xs font-bold tracking-wider text-gold-ink uppercase">What&apos;s at stake</p>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
-          {[L, R].map((t) => (
-            <div key={t.id} className="min-w-0">
-              <p className="truncate text-sm font-semibold text-navy">{t.name}</p>
-              <div className="mt-1.5 flex gap-4">
-                <Stake label="Win" record={formatRecord({ ...t, wins: t.wins + 1 })} />
-                <Stake label="Loss" record={formatRecord({ ...t, losses: t.losses + 1 })} muted />
-              </div>
-            </div>
-          ))}
+      {preview.stakes.length > 0 && (
+        <div className="mt-4 border-l-4 border-gold bg-gold-light/50 px-4 py-3 text-sm">
+          <h3 className="mb-1 font-display text-base font-bold text-gold-ink uppercase">What’s at stake</h3>
+          {preview.stakes.map((line) => <p key={line}>{line}</p>)}
+          {LEAGUE.roundLabel && <Link className="mt-2 block font-bold text-turf" href="/playoffs">Follow the bracket →</Link>}
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -457,15 +443,6 @@ function SeriesScore({ game }: { game: Game }) {
         {formatPoints(winner.score)}–{formatPoints(loser.score)}
       </span>
     </li>
-  );
-}
-
-function Stake({ label, record, muted }: { label: string; record: string; muted?: boolean }) {
-  return (
-    <div>
-      <p className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">{label}</p>
-      <p className={cn("font-display text-2xl leading-none font-extrabold tabular-nums", muted ? "text-slate-500" : "text-navy")}>{record}</p>
-    </div>
   );
 }
 
@@ -630,7 +607,12 @@ function InjuryReport({ L, R }: { L: Team; R: Team }) {
 }
 
 function Lineups({ L, R }: { L: Team; R: Team }) {
-  const rows = Math.max(L.roster.starters.length, R.roster.starters.length);
+  const left = [...L.roster.starters];
+  const right = [...R.roster.starters];
+  const take = (players: Player[], slot: string) => {
+    const index = players.findIndex((p) => canonicalSlot(p.slot) === slot);
+    return index < 0 ? undefined : players.splice(index, 1)[0];
+  };
   const lScoreTotal = sumDefined(L.roster.starters.map((p) => p?.score));
   const rScoreTotal = sumDefined(R.roster.starters.map((p) => p?.score));
   const lProjTotal = sumDefined(L.roster.starters.map((p) => p?.projection));
@@ -651,16 +633,16 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
         </span>
       </div>
       <ol className="divide-y divide-line">
-        {Array.from({ length: rows }, (_, i) => {
-          const mine = L.roster.starters[i];
-          const theirs = R.roster.starters[i];
+        {STARTER_SLOTS.map((slot, i) => {
+          const mine = take(left, slot);
+          const theirs = take(right, slot);
           return (
             <li
               key={i}
               className="grid min-h-15 grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center gap-2 px-4 py-2.5 transition-colors hover:bg-surface-subtle/50 sm:px-5"
             >
               <PlayerCell player={mine} />
-              <SlotChip slot={mine?.slot ?? theirs?.slot ?? "—"} className="justify-self-center" />
+              <SlotChip slot={slot} className="justify-self-center" />
               <PlayerCell player={theirs} align="right" />
             </li>
           );
@@ -693,9 +675,9 @@ export function PlayerCell({ player, align = "left" }: { player?: Player; align?
   if (!player) return <span className={cn("text-sm text-slate-400", align === "right" && "text-right")}>Empty</span>;
   const hasNums = player.score != null || player.projection != null;
   return (
-    <div className={cn("flex min-w-0 items-center justify-between gap-2", align === "right" && "flex-row-reverse")}>
+    <div className={cn("flex min-w-0 flex-wrap items-center justify-between gap-2", align === "right" && "flex-row-reverse")}>
       <div className={cn("flex min-w-0 items-center gap-2.5", align === "right" && "flex-row-reverse text-right")}>
-        <PlayerHeadshot id={player.playerId} name={player.name} size="sm" />
+        <span className="hidden sm:block"><PlayerHeadshot id={player.playerId} name={player.name} size="sm" /></span>
         <div className="min-w-0">
           <p className="text-sm leading-tight font-semibold break-words text-navy sm:text-[15px]">{player.name}</p>
           {(player.nflTeam || isFlagged(player) || player.onBye) && (

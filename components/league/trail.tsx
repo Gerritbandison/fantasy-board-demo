@@ -163,7 +163,7 @@ export function TrailLegend({ focus, compare = "league" }: { focus: Team; compar
         {compare === "league" ? "League average" : compare.name}
       </span>
       <span className="text-slate-600">
-        {LEAGUE.provisionalLabel ? `Wk ${WEEKS} dot is live (${LEAGUE.provisionalLabel}).` : `Wk ${WEEKS} dot is final.`}
+        {LEAGUE.statusLabel} · Dashed lines show weekly projections.
       </span>
     </div>
   );

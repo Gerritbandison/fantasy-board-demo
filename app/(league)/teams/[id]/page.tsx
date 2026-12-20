@@ -74,7 +74,7 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
         <Stat
           label="Points for"
           value={t.pointsFor.toFixed(1)}
-          sub={`${ordinal(pfRank(t.id))} in league${LEAGUE.provisionalLabel ? ` · live` : ""}`}
+          sub={`${ordinal(pfRank(t.id))} in league${t.weekly.some((w) => w.provisional) ? ` · live` : ""}`}
         />
         <Stat label="Points against" value={t.pointsAgainst.toFixed(1)} sub={`${ordinal(paRank(t.id))} most faced`} />
         <Stat label="Avg / week" value={s.avg.toFixed(1)} sub={`Median ${s.median.toFixed(1)}`} />
@@ -105,10 +105,10 @@ export default async function TeamPage({ params }: PageProps<"/teams/[id]">) {
                 {[mine, opp].filter((x): x is MatchupSide => x != null).map((x) => {
                   const xt = team(x.teamId);
                   const live = m.state !== "projected";
-                  const shown = live ? (x.points ?? 0) : (x.projected ?? -1);
                   const other = x === mine ? opp : mine;
-                  const otherShown = other ? (live ? (other.points ?? 0) : (other.projected ?? -1)) : -1;
-                  const lead = shown > otherShown;
+                  const shown = live ? x.points : x.projected;
+                  const otherShown = live ? other?.points : other?.projected;
+                  const lead = shown != null && otherShown != null && shown > otherShown;
                   return (
                     <div key={x.teamId} className={cn("flex items-center gap-3 px-3.5 py-2.5", lead && "bg-white/75")}>
                       <span className="h-8 w-1 shrink-0 rounded-full" style={{ background: xt.color }} aria-hidden />
