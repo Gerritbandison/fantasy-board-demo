@@ -53,67 +53,22 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
   const hasFilters = typeFilter !== "all" || teamFilter !== "all";
 
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(12,25,44,0.05)] ring-1 ring-line">
-      <header className="flex flex-wrap items-center justify-between gap-3 yard-lines bg-navy p-4 text-white sm:p-5">
-        <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-4" role="group" aria-label="Filter by transaction type">
-          {(
-            [
-              ["all", `All (${counts.all})`],
-              ["waiver", `Waivers (${counts.waiver})`],
-              ["add", `Adds (${counts.add})`],
-              ["drop", `Drops (${counts.drop})`],
-            ] as const
-          ).map(([key, label]) => {
-            const on = typeFilter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setTypeFilter(key)}
-                className={cx(
-                  "h-11 rounded-lg px-2.5 font-display text-base font-bold uppercase",
-                  on ? "bg-gold-light text-navy" : "text-white ring-1 ring-white/25 hover:bg-white/10",
-                )}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
-          <label htmlFor="moves-team-filter" className="sr-only">
-            Filter by team
-          </label>
-          <select
-            id="moves-team-filter"
-            value={teamFilter === "all" ? "all" : String(teamFilter)}
-            onChange={(e) => setTeamFilter(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="min-h-10 max-w-full cursor-pointer rounded-lg bg-white px-2.5 text-xs font-semibold text-navy ring-1 ring-line hover:bg-surface-subtle"
-          >
-            <option value="all">All {teams.length} teams</option>
-            {teams.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-          {hasFilters && (
-            <button
-              type="button"
-              onClick={() => {
-                setTypeFilter("all");
-                setTeamFilter("all");
-              }}
-              className="min-h-10 max-w-full cursor-pointer rounded-lg bg-surface-muted px-2.5 text-xs font-semibold text-slate-700 hover:text-navy"
-            >
-              Reset
-            </button>
-          )}
-        </div>
+    <section className="relative overflow-hidden rounded-xl bg-white">
+      <header className="flex flex-wrap items-center gap-3 border-b border-line p-4 text-sm font-semibold text-navy sm:p-5">
+        <select aria-label="Transaction type" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value as TypeFilter)}
+          className="h-10 min-w-0 max-w-full rounded-md border border-line bg-white px-2">
+          <option value="all">All moves ({counts.all})</option>
+          <option value="waiver">Waivers ({counts.waiver})</option>
+          <option value="add">Adds ({counts.add})</option>
+          <option value="drop">Drops ({counts.drop})</option>
+        </select>
+        <select aria-label="Team" value={teamFilter} onChange={(e) => setTeamFilter(e.target.value === "all" ? "all" : Number(e.target.value))}
+          className="h-10 min-w-0 max-w-full rounded-md border border-line bg-white px-2">
+          <option value="all">All teams</option>
+          {teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+        {hasFilters && <button className="h-10 px-2 text-turf" onClick={() => { setTypeFilter("all"); setTeamFilter("all"); }}>Reset</button>}
       </header>
-
       {filtered.length === 0 ? (
         <div className="px-4 py-8 text-center text-sm text-slate-600 sm:px-5">
           No matching moves for this filter.
@@ -154,11 +109,11 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 sm:justify-end">
+                <div className="grid gap-1 sm:grid-cols-2">
                   {move.added.map((name) => (
                     <span
                       key={`add-${name}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-turf-light/65 px-2.5 py-1 text-xs font-semibold text-navy ring-1 ring-turf-border ring-inset sm:text-sm"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-turf"
                     >
                       <span className="font-bold text-turf-dark">+</span>
                       <span>{name}</span>
@@ -167,7 +122,7 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
                   {move.dropped.map((name) => (
                     <span
                       key={`drop-${name}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-surface-subtle px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-line ring-inset sm:text-sm"
+                      className="inline-flex items-center gap-1 text-sm text-slate-600"
                     >
                       <span className="font-bold text-loss">−</span>
                       <span>{name}</span>

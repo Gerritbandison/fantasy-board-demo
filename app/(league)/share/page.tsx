@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { StateBadge } from "@/components/league/bits";
+import { ScoreReadout, StateBadge } from "@/components/league/bits";
 import { ShareButton } from "@/components/league/ShareButton";
-import { PageHeader, TeamAvatar } from "@/components/league/ui";
+import { TeamAvatar } from "@/components/league/ui";
 import Link from "next/link";
 import { scoreEmphasis } from "@/lib/score-display";
 import { formatRecord, LEAGUE, MATCHUPS, matchupPath, team, type MatchupSide, type MatchupState } from "@/lib/league";
@@ -26,11 +26,11 @@ export default function SharePage() {
   const text = [title, LEAGUE.roundLabel, note, ...lines].filter(Boolean).join("\n");
   return (
     <>
-      <PageHeader eyebrow="Group chat" title="Share scores" action={<Link className="font-semibold text-turf" href="/matchups">← Scores</Link>} />
+      <Link className="w-fit text-sm font-semibold text-turf" href="/matchups">← Scores</Link>
       <article className="overflow-hidden rounded-xl bg-navy text-white">
-        <header className="yard-lines border-b-2 border-gold px-4 py-5 sm:px-6">
+        <header className="border-b-2 border-gold px-4 py-5 sm:px-6">
           <p className="font-display font-bold tracking-widest text-amber-300 uppercase">Chicken League · {LEAGUE.season}</p>
-          <h2 className="font-display text-3xl leading-tight font-extrabold sm:text-4xl">{LEAGUE.roundLabel ?? LEAGUE.statusLabel}</h2>
+          <h1 className="font-display text-3xl leading-tight font-extrabold sm:text-4xl">{LEAGUE.roundLabel ?? LEAGUE.statusLabel}</h1>
           {note && <p className="mt-1 text-sm text-white/80">{note}</p>}
         </header>
         <ul className="divide-y divide-white/15">
@@ -50,10 +50,9 @@ export default function SharePage() {
                         <span className="text-xs text-white/70">#{t.seed} · {formatRecord(t)}</span>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className={`font-display text-2xl leading-none font-bold ${leader ? "text-emerald-300" : ""}`}>
-                          {m.state === "projected" ? "—" : s.points?.toFixed(2) ?? "—"}
-                        </p>
-                        {m.state !== "final" && <span className="text-xs text-white/75">Proj. {s.projected?.toFixed(2) ?? "—"}</span>}
+                        <ScoreReadout side={s} state={m.state}
+                          className={`font-display text-2xl font-bold ${leader ? "text-emerald-300" : ""}`}
+                          bracketClassName="text-white/75" />
                       </div>
                     </div>
                   );

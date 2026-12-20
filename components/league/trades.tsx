@@ -248,7 +248,7 @@ function SideBlock({ trade, s, mine }: { trade: Trade; s: TradeSide; mine?: bool
   const t = trade.past ? teamThen(s.teamId, trade.season) : { name: team(s.teamId).name, alias: null, year: null };
   const outcome = pastOutcome(trade, s.teamId);
   return (
-    <div className={cn("min-w-0 rounded-xl p-3.5 ring-1", mine ? "bg-turf-light/35 ring-turf-border" : "bg-surface-subtle/85 ring-line")}>
+    <div className={cn("min-w-0", mine && "border-l-2 border-turf pl-3")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <TeamAvatar teamId={s.teamId} size="sm" />
@@ -273,7 +273,12 @@ function SideBlock({ trade, s, mine }: { trade: Trade; s: TradeSide; mine?: bool
       ) : (
         <p className="mt-1 text-sm text-slate-600">Nothing ESPN recorded</p>
       )}
-      {s.grade && <SideFigures g={s.grade} points={s.points} />}
+      {s.grade && (
+        <details className="mt-2 text-xs text-slate-600">
+          <summary className="py-2 font-semibold">Points &amp; value</summary>
+          <SideFigures g={s.grade} points={s.points} />
+        </details>
+      )}
       {trade.past && (
         <div className="mt-2.5 border-t border-line/80 pt-2.5">
           <Figure label="Points for them" sub={trade.span ? `${weeksText(trade.span)}, all points` : undefined}>
@@ -343,7 +348,7 @@ function Verdicts({ t }: { t: Trade }) {
 export function TradeCard({ t, focus }: { t: Trade; focus?: number }) {
   const sides = focus != null && t.sides[1].teamId === focus ? [t.sides[1], t.sides[0]] : t.sides;
   return (
-    <Card as="li" accent={team(sides[0].teamId).color} bodyClassName="flex h-full flex-col">
+    <Card as="li" bodyClassName="flex h-full flex-col">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <Eyebrow icon={ArrowLeftRight}>
           Trade {t.num} · {t.weekLabel}
@@ -354,7 +359,7 @@ export function TradeCard({ t, focus }: { t: Trade; focus?: number }) {
         {t.acceptedAt ? `Accepted ${tradeDate(t.acceptedAt)}` : t.window ? `Went through ${windowLabel(t.window)}` : `${t.season} season`}
       </p>
 
-      <div className="mt-3 rounded-xl bg-surface-subtle px-3.5 py-2.5 text-sm leading-snug text-slate-700 ring-1 ring-line">
+      <div className="mt-3 border-b border-line pb-4 text-sm leading-relaxed text-slate-700">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-xs font-bold tracking-[0.08em] text-navy uppercase">
           <span>{t.past ? "Who won it" : "Who won it so far"}</span>
           {t.confidence && <ConfidencePill confidence={t.confidence} weeks={t.weeksOfData} />}
@@ -362,7 +367,7 @@ export function TradeCard({ t, focus }: { t: Trade; focus?: number }) {
         {t.past ? <PastVerdict t={t} /> : <Verdicts t={t} />}
       </div>
 
-      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {sides.map((s) => (
           <SideBlock key={s.teamId} trade={t} s={s} mine={focus === s.teamId} />
         ))}
@@ -819,7 +824,7 @@ function SeasonBlock({
 }) {
   return (
     <details className="group" open={open}>
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-[0_1px_2px_rgba(12,25,44,0.05)] ring-1 ring-line transition-colors hover:bg-surface-subtle hover:ring-line-strong [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 border-b border-line px-1 py-3 hover:text-turf [&::-webkit-details-marker]:hidden">
         <span className="font-display text-lg leading-tight font-bold tracking-wide text-navy uppercase">{season} season</span>
         <span className="flex min-w-0 items-center gap-2.5 text-xs font-medium text-slate-600">
           <span className="text-right tabular-nums">

@@ -35,7 +35,7 @@ export function TeamSectionNav({ id }: { id: number }) {
       aria-label="Team sections"
       className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-20 -mr-[max(1rem,env(safe-area-inset-right))] -ml-[max(1rem,env(safe-area-inset-left))] bg-field/95 py-2 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]"
     >
-      <div className="grid grid-cols-[1.35fr_1fr_1fr_.8fr_1fr] rounded-xl bg-white p-1 ring-1 ring-line">
+      <div className="grid grid-cols-[1.35fr_1fr_1fr_.8fr_1fr] border-b border-line-strong">
         {TABS.map((tab) => {
           const on = tab.id === active;
           return (
@@ -44,8 +44,8 @@ export function TeamSectionNav({ id }: { id: number }) {
               href={`/teams/${id}${tab.path}`}
               aria-current={on ? "page" : undefined}
               className={cx(
-                "flex h-10 items-center justify-center rounded-lg font-display text-sm font-bold sm:text-base transition-colors",
-                on ? "bg-navy text-white shadow-xs" : "text-slate-600 hover:bg-white/70 hover:text-navy",
+                "flex h-10 items-center justify-center border-b-2 font-display text-sm font-bold sm:text-base transition-colors",
+                on ? "border-turf text-turf-dark" : "border-transparent text-slate-600 hover:text-navy",
               )}
             >
               {tab.label}

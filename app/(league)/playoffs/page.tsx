@@ -79,17 +79,8 @@ export default function PlayoffsPage() {
   const roast = chewyReport(bracket.semis);
   return (
     <>
-      <PageHeader
-        eyebrow={`${LEAGUE.season} season · Week ${LEAGUE.week}`}
-        title="Playoff bracket"
-        action={
-          <p className="flex items-center gap-2 text-[13px] font-semibold text-slate-600">
-            <span className="size-2 rounded-full bg-turf ring-4 ring-turf/10" />
-            {LEAGUE.statusLabel}
-          </p>
-        }
-      />
-      <section aria-label="Winners bracket" className="overflow-hidden rounded-3xl bg-navy yard-lines text-white shadow-md">
+      <PageHeader eyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel} title="Playoff bracket" />
+      <section aria-label="Winners bracket" className="overflow-hidden rounded-xl bg-navy text-white">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-4 sm:px-6">
           <h2 className="flex items-center gap-2 font-display text-[22px] leading-none font-bold tracking-wide uppercase">
             <Trophy className="size-5 text-amber-300" aria-hidden /> Winners bracket
@@ -107,13 +98,11 @@ export default function PlayoffsPage() {
           ))}
           <Championship bracket={bracket} />
         </div>
-        <p className="px-5 pb-5 text-center text-[13px] font-medium text-slate-300">
-          Week {SEMIS} semifinals span NFL Weeks {bracket.scoringPeriods.join("–")}. Both weeks count toward the final score.
-        </p>
+
         {roast && (
           <div className="flex items-start gap-2.5 border-t border-white/10 bg-white/5 px-4 py-4 text-sm leading-snug text-slate-100 sm:items-center sm:px-6">
             <Flame aria-hidden className="size-5 shrink-0 text-amber-300" />
-            <p><b className="mr-2 font-display text-base tracking-wide text-amber-300 uppercase">Group chat</b> {roast}</p>
+            <p>{roast}</p>
           </div>
         )}
       </section>

@@ -30,44 +30,12 @@ export function SlotChip({ slot, className }: { slot: string; className?: string
 }
 
 export function StateBadge({ state, onDark = false, className }: { state: MatchupState; onDark?: boolean; className?: string }) {
-  if (state === "live") {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-          onDark
-            ? "bg-emerald-500/20 text-emerald-200 ring-emerald-400/35"
-            : "bg-turf-light text-turf-dark ring-turf-border",
-          className,
-        )}
-      >
-        <span className={cn("size-1.5 rounded-full animate-pulse", onDark ? "bg-emerald-300" : "bg-turf")} aria-hidden />
-        In progress
-      </span>
-    );
-  }
-  if (state === "final") {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-          onDark ? "bg-white/15 text-white ring-white/20" : "bg-navy text-white ring-navy",
-          className,
-        )}
-      >
-        Final
-      </span>
-    );
-  }
+  const live = state === "live";
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-        onDark ? "bg-white/10 text-white/85 ring-white/15" : "bg-surface-muted text-slate-600 ring-line",
-        className,
-      )}
-    >
-      Pregame
+    <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold",
+      onDark ? live ? "text-emerald-300" : "text-white/80" : live ? "text-turf" : "text-slate-600", className)}>
+      {live && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
+      {live ? "Live" : state === "projected" ? "Pregame · projected" : "Final"}
     </span>
   );
 }

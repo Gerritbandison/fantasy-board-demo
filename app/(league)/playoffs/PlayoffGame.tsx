@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Skull, Zap } from "lucide-react";
+import { Skull } from "lucide-react";
 import { TeamAvatar } from "@/components/league/ui";
 import { formatPoints, matchupFor, matchupPath, teamPath } from "@/lib/league";
 import { keyStarter, openingStory, type Contest } from "@/lib/playoff-bracket";
@@ -33,7 +33,7 @@ export function ScoreRows({ game }: { game: Contest }) {
                 <TeamAvatar teamId={team.id} size="sm" />
                 <div className="min-w-0">
                   <div className="mb-1 flex items-center gap-1.5 text-[11px] leading-none font-bold tabular-nums">
-                    <span className="rounded bg-navy px-1.5 py-0.5 text-white">#{team.seed}</span>
+                    <span className="text-navy">#{team.seed}</span>
                     <span className="text-slate-600">{team.record}</span>
                   </div>
                   <p className="font-display text-[19px] leading-[1.05] font-bold break-words text-navy group-hover:underline">{team.name}</p>
@@ -52,7 +52,6 @@ export function ScoreRows({ game }: { game: Contest }) {
             </div>
             {key && (
               <p className="mt-2 flex items-center gap-1 text-xs leading-tight text-slate-600">
-                <Zap aria-hidden className="size-3 shrink-0 text-gold-ink" />
                 <span><b className="font-semibold text-slate-700">{key.player.name}</b> · {formatPoints(key.value)} {key.label}</span>
               </p>
             )}
@@ -74,19 +73,19 @@ export function GameCard({ title, game, opening = true, toilet = false }: {
   const active = matchup && [matchup.homeId, matchup.awayId].includes(b.team.id);
   const live = game.state === "live";
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white text-navy shadow-sm ring-1 ring-black/5">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-white text-navy">
       <div className={cn("flex items-center justify-between gap-1 border-b px-3.5 py-2.5 sm:px-4", toilet ? "border-loss-border bg-loss-light text-loss" : "border-line bg-surface-subtle")}>
         <h3 className="flex items-center gap-1.5 font-display text-base leading-tight font-bold tracking-[0.06em] uppercase">
           {toilet && <Skull className="size-4" aria-hidden />}{title}
         </h3>
-        <span className={cn("flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] leading-none font-bold tracking-wider uppercase", live ? "bg-turf-light text-turf-dark" : "bg-slate-200 text-slate-700")}>
+        <span className={cn("flex items-center gap-1.5 text-xs font-semibold capitalize", live ? "text-turf" : "text-slate-600")}>
           {live && <span className="size-1.5 rounded-full bg-turf" />}
           {game.state === "projected" ? "Upcoming" : game.state}
         </span>
       </div>
       <ScoreRows game={game} />
       {opening && <p className="mx-3.5 flex-1 border-t border-line py-3 text-[13px] leading-snug font-medium text-slate-700 sm:mx-4">{openingStory(game)}</p>}
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 border-t border-line bg-surface-subtle px-3.5 text-xs font-bold sm:px-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 px-3.5 text-xs font-bold sm:px-4">
         <span className="py-3 tabular-nums">{edge(game)}</span>
         {active && <Link className="py-3 text-turf hover:underline" href={matchupPath(matchup)} aria-label={`${title} matchup`}>Matchup →</Link>}
       </div>

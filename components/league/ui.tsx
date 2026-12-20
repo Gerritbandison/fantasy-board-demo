@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { getTeam } from "@/lib/league";
-import { LUCK_LABEL, TRAIL_RANGE, type Luck } from "@/lib/stats";
+import { TRAIL_RANGE } from "@/lib/stats";
 
 export function Card({
   title,
@@ -23,7 +23,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-line",
+        "relative min-w-0 overflow-hidden rounded-xl bg-white",
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function Card({
       {(title || action) && (
         <header
           className={cn(
-            "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-surface-subtle px-4 py-3 sm:px-5",
+            "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-4 sm:px-6",
             accent && "pt-3.5",
           )}
         >
@@ -43,7 +43,7 @@ export function Card({
           {action && <div className="text-xs font-semibold text-slate-600">{action}</div>}
         </header>
       )}
-      <div className={cn("p-4 sm:p-5", !title && !action && accent && "pt-5", bodyClassName)}>{children}</div>
+      <div className={cn("p-4 sm:p-6", !title && !action && accent && "pt-5", bodyClassName)}>{children}</div>
     </Tag>
   );
 }
@@ -64,7 +64,6 @@ export function PageHeader({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 font-display text-xs font-bold tracking-[0.14em] text-turf uppercase">
-            <span className="h-0.5 w-6 shrink-0 bg-gold" aria-hidden />
             <span>{eyebrow}</span>
           </p>
           <h1 className="mt-1.5 font-display text-4xl leading-none font-extrabold tracking-tight wrap-anywhere text-navy sm:text-5xl">
@@ -93,8 +92,7 @@ export function SectionHeading({
   return (
     <div id={id} className="flex flex-wrap items-center justify-between gap-3 pt-1">
       <h2 id={headingId} className="flex items-center gap-2.5 font-display text-xl font-bold tracking-[0.03em] text-navy uppercase sm:text-[1.35rem]">
-        <span className="h-5 w-1 shrink-0 rounded-full bg-turf" aria-hidden />
-        <span>{title}</span>
+          <span>{title}</span>
       </h2>
       <span className="hidden h-px flex-1 bg-line sm:block" aria-hidden />
       {action && <div className="min-w-0 max-w-full text-xs font-semibold tracking-wide text-slate-600 uppercase">{action}</div>}
@@ -141,14 +139,12 @@ export function RankBadge({
 }) {
   const tone =
     highlight === "gold" || (highlight == null && rank === 1)
-      ? "bg-gold-light text-gold-ink ring-gold-border"
-      : highlight === "turf"
-        ? "bg-turf-light text-turf-dark ring-turf-border"
-        : "bg-surface-muted text-slate-700 ring-line";
+      ? "text-gold-ink"
+      : highlight === "turf" ? "text-turf" : "text-slate-500";
   return (
     <span
       className={cn(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold tabular-nums ring-1 ring-inset",
+        "inline-flex w-6 shrink-0 items-center justify-center font-display text-lg font-bold",
         tone,
         className,
       )}
@@ -161,19 +157,19 @@ export function RankBadge({
 type PillTone = "turf" | "gold" | "loss" | "slate" | "sky" | "navy";
 
 const PILL: { [t in PillTone]: string } = {
-  turf: "bg-turf-light text-turf-dark ring-turf-border",
-  gold: "bg-gold-light text-gold-ink ring-gold-border",
-  loss: "bg-loss-light text-loss ring-loss-border",
-  slate: "bg-surface-muted text-slate-700 ring-line",
-  sky: "bg-sky-50 text-sky-800 ring-sky-200",
-  navy: "bg-navy text-white ring-navy",
+  turf: "text-turf",
+  gold: "text-gold-ink",
+  loss: "text-loss",
+  slate: "text-slate-600",
+  sky: "text-sky-800",
+  navy: "text-navy",
 };
 
 export function Pill({ tone = "slate", className, children }: { tone?: PillTone; className?: string; children: React.ReactNode }) {
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-md px-2 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
+        "inline-flex items-center gap-1 text-xs font-semibold",
         PILL[tone],
         className,
       )}
@@ -207,31 +203,6 @@ export function Stat({
   );
 }
 
-const LUCK_TONES: Record<Luck["label"], string> = {
-  lucky: "bg-gold-light text-gold-ink ring-gold-border",
-  even: "bg-surface-muted text-slate-700 ring-line",
-  unlucky: "bg-sky-50 text-sky-800 ring-sky-200",
-};
-
-/** `compact` drops the word label below `sm` (the delta and color carry it) for narrow table cells. */
-export function LuckBadge({ row, withRanks, compact }: { row: Luck; withRanks?: boolean; compact?: boolean }) {
-  const l = LUCK_LABEL[row.label];
-  const delta = row.delta > 0 ? `+${row.delta}` : `−${Math.abs(row.delta)}`;
-  return (
-    <span
-      title={`Points-for rank ${row.pfRank}, standings rank ${row.recordRank}`}
-      className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-md px-2 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
-        LUCK_TONES[row.label],
-      )}
-    >
-      <span className={cn(compact && row.delta !== 0 && "max-sm:hidden")}>{l.text}</span>
-      {row.delta !== 0 && <span className="font-bold tabular-nums">{delta}</span>}
-      {withRanks && <span className="font-medium opacity-85">· PF #{row.pfRank}</span>}
-    </span>
-  );
-}
-
 export function ResultChip({ result, className }: { result: string; className?: string }) {
   return (
     <span
@@ -262,5 +233,19 @@ export function RangeBar({ low, median, high, color }: { low: number; median: nu
       />
       <span className="absolute -inset-y-0.5 w-1.5 -translate-x-1/2 rounded-full ring-1 ring-white" style={{ left: pos(median), background: color }} />
     </div>
+  );
+}
+
+/** Keep supporting material in the document so links to sections still work. */
+export function MoreStats({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="group/stats border-t border-line-strong">
+      <summary className="flex min-h-13 list-none items-center justify-between gap-4 py-3 font-display text-xl font-bold text-navy hover:text-turf [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="text-xl font-medium text-slate-500 group-open/stats:hidden">+</span>
+        <span aria-hidden className="hidden text-xl font-medium text-slate-500 group-open/stats:inline">−</span>
+      </summary>
+      <div className="grid min-w-0 grid-cols-1 gap-5 pb-4">{children}</div>
+    </details>
   );
 }

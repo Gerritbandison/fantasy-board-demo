@@ -122,12 +122,6 @@ export function luck(teamId: number): Luck {
   };
 }
 
-export const LUCK_LABEL: { [l in LuckLabel]: { text: string; tone: string } } = {
-  lucky: { text: "Lucky", tone: "bg-amber-100 text-amber-800 ring-amber-300" },
-  even: { text: "Even", tone: "bg-slate-100 text-slate-600 ring-slate-200" },
-  unlucky: { text: "Unlucky", tone: "bg-sky-100 text-sky-800 ring-sky-300" },
-};
-
 export function closeGameRecord(teamId: number) {
   const close = team(teamId).weekly.filter((w) => Math.abs(w.pf - w.pa) < CLOSE_GAME_MARGIN);
   const wins = close.filter((w) => w.result === "W").length;

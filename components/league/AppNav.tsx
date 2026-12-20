@@ -10,7 +10,7 @@ const PRIMARY = [
 ];
 
 const MORE = ["Squads", "Waivers", "Insights", "Luck", "Trades", "History"].map(
-  (label) => ({ href: `/${label.toLowerCase()}`, label, also: [] }),
+  (label) => ({ href: `/${label.toLowerCase()}`, label }),
 );
 
 function FootballCrest({ className }: { className?: string }) {
@@ -27,16 +27,16 @@ function FootballCrest({ className }: { className?: string }) {
 
 export function TopBar({ week, season, live = false }: { week: number; season: number; live?: boolean }) {
   return (
-    <header className="app-chrome sticky top-0 z-30 border-b border-white/10 bg-navy yard-lines pt-[env(safe-area-inset-top)] text-white shadow-[0_1px_8px_rgba(12,25,44,0.22)]">
+    <header className="app-chrome sticky top-0 z-30 border-b border-white/10 bg-navy pt-[env(safe-area-inset-top)] text-white">
       <div className="mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]">
         <Link href="/matchups" className="group flex min-w-0 items-center gap-2.5 rounded-lg py-1">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-navy-2 ring-1 ring-white/15 transition-colors group-hover:ring-gold/50">
-            <FootballCrest className="size-6" />
+          <span className="flex shrink-0 items-center">
+            <FootballCrest className="size-8" />
           </span>
           <span className="min-w-0 leading-none">
             <span className="block wrap-anywhere font-display text-[1.3rem] font-extrabold tracking-[0.03em] uppercase">Chicken League</span>
             <span className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white/75">
-              {live && <span className="hidden text-emerald-300 lg:inline">LIVE · </span>}
+              {live && <span className="text-emerald-300">LIVE · </span>}
               <span>
                 Week {week} · {season}
               </span>
@@ -49,18 +49,14 @@ export function TopBar({ week, season, live = false }: { week: number; season: n
           className="hidden lg:block"
         >
           <div className="ml-auto flex w-max items-center gap-0.5 lg:gap-1">
-            {[...PRIMARY, ...MORE].map((item) => (
+            {PRIMARY.map((item) => (
               <TopNavLink key={item.href} href={item.href} also={item.also}>
                 {item.label}
               </TopNavLink>
             ))}
+            <MoreMenu items={MORE} />
           </div>
         </nav>
-
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-navy-2 px-2.5 py-1 font-display text-xs font-bold tracking-wider text-white uppercase ring-1 ring-white/15 lg:hidden">
-          {live && <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />}
-          {live ? "Live" : `Wk ${week}`}
-        </span>
       </div>
     </header>
   );
