@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Swords, Trophy, Users, ListOrdered, Ellipsis } from "lucide-react";
+import { TopBarLiveTag } from "./LiveScores";
 import { BottomNavLink, MoreMenu, TopNavLink } from "./NavLink";
 
 const PRIMARY = [
@@ -36,7 +37,7 @@ export function TopBar({ week, season, live = false }: { week: number; season: n
           <span className="min-w-0 leading-none">
             <span className="block wrap-anywhere font-display text-[1.3rem] font-extrabold tracking-[0.03em] uppercase">Chicken League</span>
             <span className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-white/75">
-              {live && <span className="text-emerald-300">LIVE · </span>}
+              <TopBarLiveTag defaultLive={live} />
               <span>
                 Week {week} · {season}
               </span>

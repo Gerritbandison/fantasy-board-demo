@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flame, Medal, Trophy } from "lucide-react";
+import { LiveScoreIndicator } from "@/components/league/LiveScores";
 import { PageHeader, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { LEAGUE, teamPath } from "@/lib/league";
 import { buildBracket, chewyReport, FINALS, SEMIS } from "@/lib/playoff-bracket";
@@ -21,7 +22,7 @@ function Championship({ bracket }: { bracket: ReturnType<typeof buildBracket> })
       <h3 className="mt-1 text-center font-display text-[1.7rem] leading-none font-extrabold tracking-wide text-amber-300 uppercase">Championship</h3>
       <p className="mt-1.5 mb-4 text-center text-xs font-semibold text-slate-300">Week {FINALS} · NFL Week {finalWeek}</p>
       {championship ? (
-        <div><GameCard game={championship} title={championship.winner ? `${championship.winner.abbrev} · Champion` : "Title game"} opening={false} /></div>
+        <div><GameCard game={championship} title={championship.winner ? `${championship.winner.abbrev} · Champion` : "Title game"} opening={false} championTitle /></div>
       ) : (
         <div className="divide-y divide-white/15 overflow-hidden rounded-xl border border-amber-300/50 bg-navy-2">
           {finalists.map((team, i) => (
@@ -79,7 +80,7 @@ export default function PlayoffsPage() {
   const roast = chewyReport(bracket.semis);
   return (
     <>
-      <PageHeader eyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel} title="Playoff bracket" />
+      <PageHeader eyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel} title="Playoff bracket" action={<LiveScoreIndicator />} />
       <section aria-label="Winners bracket" className="overflow-hidden rounded-xl bg-navy text-white">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-4 sm:px-6">
           <h2 className="flex items-center gap-2 font-display text-[22px] leading-none font-bold tracking-wide uppercase">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GameSummary } from "@/components/league/GameSummary";
+import { LiveScoreIndicator, LiveWeekEyebrow } from "@/components/league/LiveScores";
 import { SinceUpdate } from "@/components/league/ScoreStrips";
 import { Card, MoreStats, PageHeader, ResultChip, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { cn } from "@/lib/utils";
@@ -60,15 +61,24 @@ export default function MatchupsPage() {
   return (
     <>
       <PageHeader
-        eyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel}
+        eyebrow={
+          <LiveWeekEyebrow
+            defaultEyebrow={LEAGUE.roundLabel ?? LEAGUE.statusLabel}
+            preserveDefault={Boolean(LEAGUE.roundLabel)}
+            week={LEAGUE.week}
+          />
+        }
         title="Scores"
         action={
-          <Link
-            href="/share"
-            className="py-2 text-sm font-semibold text-turf hover:underline"
-          >
-            Share scores →
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <LiveScoreIndicator />
+            <Link
+              href="/share"
+              className="py-2 text-sm font-semibold text-turf hover:underline"
+            >
+              Share scores →
+            </Link>
+          </div>
         }
       >
         {MATCHUPS.some((m) => m.twoWeek) && <p className="mt-2 text-sm text-slate-600">Two-week scores · Single-week projections</p>}

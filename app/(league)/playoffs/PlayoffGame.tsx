@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Skull } from "lucide-react";
+import { LivePlayoffGameCard, type PlayoffCardSide } from "@/components/league/LiveScores";
 import { TeamAvatar } from "@/components/league/ui";
 import { formatPoints, matchupFor, matchupPath, teamPath } from "@/lib/league";
 import { keyStarter, openingStory, type Contest } from "@/lib/playoff-bracket";
@@ -62,15 +63,56 @@ export function ScoreRows({ game }: { game: Contest }) {
   );
 }
 
-export function GameCard({ title, game, opening = true, toilet = false }: {
+export function GameCard({ title, game, opening = true, toilet = false, championTitle = false }: {
   title: string;
   game: Contest;
   opening?: boolean;
   toilet?: boolean;
+  championTitle?: boolean;
 }) {
   const [a, b] = game.sides;
   const matchup = matchupFor(a.team.id);
   const active = matchup && [matchup.homeId, matchup.awayId].includes(b.team.id);
+
+  if (active) {
+    const toCardSide = (entry: Contest["sides"][number]): PlayoffCardSide => {
+      const key = keyStarter(entry.team.roster.starters);
+      return {
+        teamId: entry.team.id,
+        name: entry.team.name,
+        abbrev: entry.team.abbrev,
+        color: entry.team.color,
+        seed: entry.team.seed,
+        record: entry.team.record,
+        href: teamPath(entry.team.id),
+        points: entry.points,
+        projected: entry.projected,
+        keyLine: key
+          ? { playerName: key.player.name, valueText: formatPoints(key.value), label: key.label }
+          : undefined,
+      };
+    };
+
+    return (
+      <LivePlayoffGameCard
+        title={title}
+        toilet={toilet}
+        championTitle={championTitle}
+        target={{
+          homeId: matchup.homeId,
+          awayId: matchup.awayId,
+          period: matchup.period,
+          week: matchup.week,
+        }}
+        initialState={game.state}
+        initialWinnerId={game.winner?.id}
+        sides={[toCardSide(a), toCardSide(b)]}
+        storyText={opening ? openingStory(game) : undefined}
+        matchupHref={matchupPath(matchup)}
+      />
+    );
+  }
+
   const live = game.state === "live";
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-white text-navy">

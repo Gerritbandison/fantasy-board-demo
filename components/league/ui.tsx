@@ -54,7 +54,7 @@ export function PageHeader({
   action,
   children,
 }: {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: React.ReactNode;
   action?: React.ReactNode;
   children?: React.ReactNode;
