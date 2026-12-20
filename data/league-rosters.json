@@ -176,7 +176,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "ATL",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.9,
       "gp": 12
     },
@@ -518,7 +518,7 @@
       "id": "15847",
       "name": "Travis Kelce",
       "pos": "TE",
-      "slot": "Bench",
+      "slot": "TE",
       "team": "KC",
       "inj": null,
       "own": 95.52,
@@ -578,7 +578,7 @@
       "id": "4036133",
       "name": "T.J. Hockenson",
       "pos": "TE",
-      "slot": "TE",
+      "slot": "Bench",
       "team": "MIN",
       "inj": "Questionable",
       "own": 92.52,
@@ -590,7 +590,7 @@
       "pos": "RB",
       "slot": "RB",
       "team": "CIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 96.91,
       "gp": 12
     },
@@ -682,7 +682,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "ATL",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.12,
       "gp": 12
     },
@@ -1364,7 +1364,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "TEN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 91.8,
       "gp": 10
     },
