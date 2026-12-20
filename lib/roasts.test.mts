@@ -55,6 +55,7 @@ test("normalizeRoastText uses the app abbreviations", () => {
 
 test("a roast card is dropped when its score no longer matches the scoreboard", () => {
   assert.equal(roastMatchesScoreboard(114.92, 97.66, 114.92, 97.66), true);
+  assert.equal(roastMatchesScoreboard(114.92, 97.66, 114.91, 97.66), false);
   assert.equal(roastMatchesScoreboard(83.82, 79.96, 114.92, 97.66), false);
   assert.equal(roastMatchesScoreboard(179.26, 89.36, null, 89.36), false);
 });
@@ -77,7 +78,7 @@ test("parseRoastTag splits Lock, Upset alert, and Toss-up", () => {
   });
 });
 
-test("week 8 roast cards stay on the app's names", () => {
+test("approved roast cards stay on the app's names", () => {
   const roasts = JSON.parse(readFileSync(join(root, "data/week-roasts.json"), "utf8")) as RoastFile;
   const league = JSON.parse(readFileSync(join(root, "data/league-all-teams.json"), "utf8")) as LeagueFile;
   const completed = latestCompletedWeek(league);

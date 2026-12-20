@@ -1,15 +1,12 @@
 import {
   CHAMPIONS,
   GAMES,
-  LEAGUE,
   loserSide,
   MATCHUPS,
   STANDINGS,
   TEAMS,
   team,
   WEEKS_PLAYED,
-  winnerSide,
-  type Game,
   type Team,
 } from "./league.ts";
 
@@ -190,10 +187,15 @@ export interface H2HCell {
   won: boolean;
 }
 
-/** 2026 head-to-head results keyed `${rowTeam}-${colTeam}`. */
+/** Most recent head-to-head results keyed `${rowTeam}-${colTeam}`. */
 export const H2H = (() => {
   const m = new Map<string, H2HCell>();
-  for (const s of ALL_SCORES) m.set(`${s.teamId}-${s.oppId}`, { week: s.week, score: s.score, oppScore: s.oppScore, won: s.won });
+  for (const s of ALL_SCORES) {
+    const key = `${s.teamId}-${s.oppId}`;
+    if ((m.get(key)?.week ?? 0) < s.week) {
+      m.set(key, { week: s.week, score: s.score, oppScore: s.oppScore, won: s.won });
+    }
+  }
   return m;
 })();
 
@@ -274,10 +276,4 @@ export function championSeedSummary() {
   return { seeds, modeSeed, modeCount, total: seeds.length, topSeedWins };
 }
 
-export function gameLabel(g: Game) {
-  return { winner: winnerSide(g), loser: loserSide(g) };
-}
-
 export const SEASONS_WITH_HISTORY = [...new Set(TEAMS.flatMap((t) => t.history.seasons.map((s) => s.season)))].sort((a, b) => a - b);
-
-export const CURRENT_SEASON = LEAGUE.season;

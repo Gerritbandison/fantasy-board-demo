@@ -1,12 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { gamesForWeek, matchupState, projectionActual, recordBookLabel, selectScoreboard, type WeekGame } from "./week-state.ts";
-import { WEEKS_PLAYED } from "./league.ts";
-
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { gamesForWeek, matchupState, projectionActual, recordBookLabel, scoredGame, selectScoreboard, weekSummary, type WeekGame } from "./week-state.ts";
+import { LEAGUE, MATCHUPS, recordBook } from "./league.ts";
 
 const finalWeek8: WeekGame = {
   homeTeamId: 1,
@@ -78,7 +73,6 @@ test("record book label uses the weeks present on the finals", () => {
   assert.equal(recordBookLabel([1, 2, 3, 4, 5, 6, 7]), "Weeks 1–7");
   assert.equal(recordBookLabel([8]), "Week 8");
   assert.equal(recordBookLabel([]), "No finals yet");
-  assert.equal(recordBookLabel(WEEKS_PLAYED), `Weeks ${Math.min(...WEEKS_PLAYED)}–${Math.max(...WEEKS_PLAYED)}`);
 });
 
 test("projection gap is actual minus projected and skips a side that has no actual", () => {
@@ -98,42 +92,53 @@ test("projection gap is actual minus projected and skips a side that has no actu
   assert.equal(rows[0].awayDelta, -32.3);
 });
 
-test("the committed schedule selects the current week, and next week when that slate exists", () => {
-  const league = JSON.parse(readFileSync(join(root, "data/league-all-teams.json"), "utf8")) as {
-    meta: { currentWeek: number };
-    schedule: { [key: string]: unknown };
-  };
-  const model = JSON.parse(readFileSync(join(root, "data/playoff-model.json"), "utf8")) as {
-    games: { week: number; homeId: number; awayId: number; homeProj: number; awayProj: number; counted?: boolean }[];
-  };
-  const extras = [...new Set(model.games.map((game) => game.week))]
-    .filter((week) => week > league.meta.currentWeek)
-    .map((week) => ({
-      week,
-      games: model.games
-        .filter((game) => game.week === week && !game.counted)
-        .map((game) => ({
-          homeTeamId: game.homeId,
-          awayTeamId: game.awayId,
-          homeProjected: game.homeProj,
-          awayProjected: game.awayProj,
-        })),
-    }));
-  const board = selectScoreboard(league.schedule, league.meta.currentWeek, extras);
-  assert.equal(board.currentWeek, league.meta.currentWeek);
-  assert.deepEqual(board.current, gamesForWeek(league.schedule, league.meta.currentWeek));
-  assert.ok(board.current && board.current.length > 0);
-  const week8 = gamesForWeek(league.schedule, 8);
-  assert.equal(week8?.length, board.current.length);
-  assert.ok(week8?.every((game) => matchupState(game) === "final"));
-  if (league.meta.currentWeek !== 8) assert.notDeepEqual(board.current, week8);
-  assert.equal(board.nextWeek, league.meta.currentWeek + 1);
-  if (board.next == null) {
-    assert.equal(gamesForWeek(league.schedule, board.nextWeek), null);
-    const modeled = extras.find((row) => row.week === board.nextWeek)?.games;
-    assert.ok(modeled == null || modeled.length === 0);
-  } else {
-    assert.equal(board.next.length, board.current.length);
-    assert.ok(board.next.every((game) => game.homeProjected != null && game.awayProjected != null));
-  }
+const scheduled = {
+  homeTeamId: 5, awayTeamId: 6, status: "not-started", winner: "UNDECIDED",
+  homeCurrentPoints: 0, awayCurrentPoints: 0, homeProjected: 112.28, awayProjected: 108.65,
+};
+
+test("pregame zeroes are placeholders; a live zero or a negative score is real, missing is not", () => {
+  const active = { ...scheduled, status: "in-progress", homeCurrentPoints: -1.4, homeScore: 0, awayScore: 0 };
+  assert.equal(scoredGame(scheduled).home.points, undefined);
+  assert.equal(scoredGame(active).home.points, -1.4);
+  assert.equal(scoredGame(active).away.points, 0);
+  assert.equal(scoredGame({ ...active, awayCurrentPoints: null }).away.points, undefined);
+  assert.equal(matchupState({ ...active, status: undefined }), "live");
+  assert.deepEqual(projectionActual([scheduled, { ...active, awayCurrentPoints: null }]), []);
+  assert.equal(projectionActual([active])[0].awayDelta, -108.65);
+});
+
+test("summary distinguishes scheduled, mixed live, final and missing slates", () => {
+  const summary = (games: WeekGame[]) => weekSummary(selectScoreboard({ week8: games }, 8));
+  assert.deepEqual(summary([scheduled]), { statusLabel: "Week 8 scheduled", live: false, roundLabel: undefined });
+  assert.equal(summary([scheduled, { ...finalWeek8, status: "in-progress", winner: "UNDECIDED" }]).live, true);
+  assert.equal(summary([finalWeek8]).statusLabel, "Week 8 final");
+  assert.equal(summary([]).statusLabel, "Week 8 not posted");
+  assert.equal(LEAGUE.live, MATCHUPS.some((game) => game.state === "live"));
+  assert.ok(LEAGUE.statusLabel.includes(`Week ${LEAGUE.week}`));
+});
+
+test("the second NFL leg updates the same series, never a second fixture or a two-week projection", () => {
+  const first = { ...scheduled, status: "in-progress", homeCurrentPoints: 108.26, awayCurrentPoints: 96.2, matchupPeriod: 15, scoringPeriods: [15, 16] };
+  const second = { ...first, homeCurrentPoints: 141.6, awayCurrentPoints: 135.4, matchupPeriod: undefined };
+  const title = { ...scheduled, homeTeamId: 2, awayTeamId: 4, matchupPeriod: 16, scoringPeriods: [17] };
+  const nflKeys = { week15: [first], week16: [second], week17: [title] };
+  const board = selectScoreboard(nflKeys, 15);
+  assert.equal(board.current?.[0].homeCurrentPoints, 141.6);
+  assert.equal(board.next, null);
+  assert.deepEqual(projectionActual(board.current!), []);
+  assert.equal(weekSummary(selectScoreboard(nflKeys, 16)).roundLabel, "Semifinals · NFL Weeks 15–16");
+  assert.equal(weekSummary(selectScoreboard(nflKeys, 17)).roundLabel, "Championship · NFL Week 17");
+  assert.equal(weekSummary(selectScoreboard({ week15: [first], week16: [title] }, 16)).roundLabel, "Championship · NFL Week 17");
+});
+
+test("a partial archive fills each final once, with no invented scores or provisional results", () => {
+  const archived = { week: 8, homeTeamId: 2, awayTeamId: 1, homeScore: 5, awayScore: 10, winnerTeamId: 1, margin: 5 };
+  const decided = { ...scheduled, status: "final", winner: "AWAY", awayCurrentPoints: 102.4 };
+  const missing = { ...decided, homeTeamId: 3, awayTeamId: 4, homeCurrentPoints: null };
+  const board = selectScoreboard({ week8: [finalWeek8, decided, missing] }, 8);
+  assert.deepEqual(recordBook([archived], board, false), []);
+  const games = recordBook([archived], board, true);
+  assert.deepEqual(games.map((game) => game.winnerId), [1, 6]);
+  assert.equal(games[1].home.score, 0);
 });

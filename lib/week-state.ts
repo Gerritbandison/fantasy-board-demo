@@ -12,6 +12,13 @@ export interface WeekGame {
   status?: string | null;
   week?: number;
   margin?: number | null;
+  matchupPeriod?: number;
+  scoringPeriods?: number[];
+  playoffTierType?: string;
+  homeScore?: number | null;
+  awayScore?: number | null;
+  homeTotalPoints?: number | null;
+  awayTotalPoints?: number | null;
 }
 
 export interface WeekPairings {
@@ -60,12 +67,45 @@ export function selectScoreboard(
   const nextWeek = currentWeek + 1;
   const scheduledNext = gamesForWeek(schedule, nextWeek);
   const extra = extras.find((row) => row.week === nextWeek)?.games;
-  return {
-    currentWeek,
-    current: gamesForWeek(schedule, currentWeek),
-    nextWeek,
-    next: scheduledNext ?? (extra && extra.length > 0 ? extra : null),
-  };
+  let current = gamesForWeek(schedule, currentWeek);
+  let next = scheduledNext ?? (extra?.length ? extra : null);
+  // Some refreshes use NFL weeks as keys, others use ESPN matchup periods.
+  // The second leg is an updated cumulative score, not another game.
+  if (currentWeek === 15 || currentWeek === 16) {
+    const opening = gamesForWeek(schedule, 15);
+    const second = gamesForWeek(schedule, 16);
+    if (opening && second) {
+      const continuation = (game: WeekGame) => game.matchupPeriod === 15 ||
+        (game.matchupPeriod == null && opening.some((first) => sameTeams(first, game)));
+      const updates = second.filter(continuation);
+      if (updates.length) {
+        current = opening.map((first) => {
+          const update = updates.find((g) => sameTeams(first, g));
+          return update && matchupState(update) !== "projected"
+            ? { ...update, matchupPeriod: 15, scoringPeriods: first.scoringPeriods ?? [15, 16], playoffTierType: first.playoffTierType }
+            : first;
+        });
+        if (currentWeek === 15) next = null;
+      }
+    }
+  }
+  return { currentWeek, current, nextWeek, next };
+}
+
+export function sameTeams(a: WeekGame, b: WeekGame) {
+  return (a.homeTeamId === b.homeTeamId && a.awayTeamId === b.awayTeamId)
+    || (a.homeTeamId === b.awayTeamId && a.awayTeamId === b.homeTeamId);
+}
+
+export function weekSummary({ current, currentWeek }: ScoreboardSelection) {
+  const states = current?.map(matchupState) ?? [];
+  const live = states.includes("live");
+  const phase = !states.length ? "not posted" : states.every((s) => s === "final") ? "final"
+    : live || states.includes("final") ? "in progress" : "scheduled";
+  const period = current?.[0]?.matchupPeriod ?? currentWeek;
+  const roundLabel = period === 15 ? "Semifinals · NFL Weeks 15–16"
+    : period === 16 || currentWeek === 17 ? "Championship · NFL Week 17" : undefined;
+  return { statusLabel: `Week ${currentWeek} ${phase}`, live, roundLabel };
 }
 
 /** Projected until the row says the week started. A decided winner or status "final" is final. */
@@ -73,10 +113,22 @@ export function matchupState(game: WeekGame): MatchupState {
   const winner = (game.winner ?? "").toUpperCase();
   if (winner === "HOME" || winner === "AWAY") return "final";
   const status = (game.status ?? "").toLowerCase();
-  if (status === "final") return "final";
+  if (status === "final") return game.scoringPeriods && game.scoringPeriods.length > 1 && winner === "UNDECIDED" ? "live" : "final";
   if (status === "in-progress" || status === "live") return "live";
-  if ((game.homeCurrentPoints ?? 0) > 0 || (game.awayCurrentPoints ?? 0) > 0) return "live";
+  if (game.homeCurrentPoints || game.awayCurrentPoints) return "live";
   return "projected";
+}
+
+/** ESPN totalPoints can be zero throughout a live game. Never use it as a live fallback. */
+export function scoredGame(game: WeekGame) {
+  const state = matchupState(game);
+  const side = (key: "home" | "away") => ({
+    teamId: game[`${key}TeamId`],
+    projected: game[`${key}Projected`] ?? undefined,
+    points: state === "projected" ? undefined : game[`${key}CurrentPoints`] ??
+      (state === "final" ? game[`${key}Score`] ?? game[`${key}TotalPoints`] ?? undefined : undefined),
+  });
+  return { state, home: side("home"), away: side("away") };
 }
 
 /** Label for the record book from the weeks that are actually in the finals, not currentWeek - 1. */
@@ -90,6 +142,7 @@ export function recordBookLabel(weeks: number[]) {
 /** Actual minus projected, only for games that already have both numbers. */
 export function projectionActual(games: WeekGame[]): ProjectionActual[] {
   return games.flatMap((game) => {
+    if (matchupState(game) === "projected" || (game.scoringPeriods?.length ?? 0) > 1) return [];
     const homeProjected = game.homeProjected;
     const awayProjected = game.awayProjected;
     const homeActual = game.homeCurrentPoints;

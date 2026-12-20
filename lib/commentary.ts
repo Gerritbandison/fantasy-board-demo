@@ -34,7 +34,7 @@ export interface GameCommentary {
 }
 
 const points = (n: number) => n.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
-const one = (n: number) => n.toFixed(1);
+const one = (n: number) => n !== 0 && Math.abs(n) < 0.05 ? n.toFixed(2) : n.toFixed(1);
 const record = (side: SideInput) => `${side.wins}-${side.losses}`;
 const pick = <T,>(options: T[], seed: number) => options[Math.abs(seed) % options.length];
 
@@ -63,9 +63,9 @@ function read(game: GameInput) {
   };
 }
 
-/** Which cut the week earns. Final and live games use the score; a game that has not started or is tied does not. */
+/** Which cut the week earns. Only decide a result once the game is final. */
 export function classifyGame(game: GameInput): CommentaryBranch {
-  if (game.state === "projected" || game.left.points === game.right.points) return "result";
+  if (game.state !== "final" || game.left.points === game.right.points || game.left.projected == null || game.right.projected == null || game.left.projected === game.right.projected) return "result";
   const { winner, favorite, loser, margin } = read(game);
   const miss = (favorite.projected ?? 0) - favorite.points;
   if (favorite !== winner && miss >= 15) return "projection-collapse";
@@ -80,10 +80,17 @@ export function classifyGame(game: GameInput): CommentaryBranch {
 /** The score bar under a matchup. Final games compare the result with the projection. */
 export function resultCallout(game: GameInput) {
   const { favorite, dog, winner, projMargin, margin, hasProjection } = read(game);
-  if (!hasProjection) return `${winner.name} won by ${one(margin)}.`;
-  if (game.state === "projected" || game.state === "live") {
+  const edge = hasProjection && projMargin > 0;
+  if (game.state === "live") {
+    const lead = margin ? `${winner.name} leads by ${points(margin)}.` : `Tied at ${points(winner.points)}.`;
+    return edge ? `${lead} Weekly projection: ${favorite.name} by ${one(projMargin)}.` : lead;
+  }
+  if (game.state === "projected") {
+    if (!edge) return hasProjection ? "Even weekly projections." : "Waiting for both projections.";
     return `${favorite.name} is favored by ${one(projMargin)}, ${points(favorite.projected ?? 0)} to ${points(dog.projected ?? 0)}.`;
   }
+  if (!margin) return `Tied at ${points(winner.points)}.`;
+  if (!edge) return `${winner.name} won by ${points(margin)}.`;
   if (favorite === winner) return `${favorite.name} was favored by ${one(projMargin)} and won by ${one(margin)}.`;
   return `${favorite.name} was favored by ${one(projMargin)} and lost by ${one(margin)}.`;
 }
@@ -140,15 +147,10 @@ function linesFor(game: GameInput, branch: CommentaryBranch): string[] {
     ];
   }
   if (branch === "upset") {
+    const gap = miss === 0 ? "right on" : `${one(Math.abs(miss))} ${miss > 0 ? "below" : "above"}`;
     return [
-      `${dog.name} ${points(dog.points)}, ${favorite.name} ${points(favorite.points)}.`,
-      pick(
-        [
-          `${favorite.name} was favored by ${one(projMargin)} and lost. They finished ${one(miss)} below the projection. The lower projection won.`,
-          `The lower projection won. ${favorite.name} missed by ${one(miss)} and lost by ${one(margin)}.`,
-        ],
-        game.seed,
-      ),
+      `${points(dog.points)}–${points(favorite.points)} to ${dog.name}.`,
+      `${favorite.name} finished ${gap} the projection and still lost by ${one(margin)}.`,
     ];
   }
   if (branch === "close-game") {
@@ -163,10 +165,7 @@ function linesFor(game: GameInput, branch: CommentaryBranch): string[] {
       ),
     ];
   }
-  return [
-    `${points(winner.points)}–${points(loser.points)}.`,
-    `${favorite.name} was favored by ${one(projMargin)}. The margin was ${one(margin)}.`,
-  ];
+  return [resultCallout(game)];
 }
 
 export function gameCommentary(game: GameInput): GameCommentary {
