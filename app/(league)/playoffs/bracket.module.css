@@ -41,10 +41,24 @@
 
 .final::before {
   right: -0.8rem;
-  width: calc(50% - 4.5rem);
+  width: calc(50% - 3.75rem);
   height: 3.5rem;
   border-width: 0 2px 2px 0;
   border-bottom-right-radius: 8px;
+}
+
+@media (width < 40rem) {
+  .final::after {
+    content: "";
+    position: absolute;
+    top: calc(3.5rem - 5px);
+    left: calc(50% + 4.55rem);
+    width: 8px;
+    height: 8px;
+    border-bottom: var(--wire);
+    border-left: var(--wire);
+    transform: rotate(45deg);
+  }
 }
 
 @media (min-width: 40rem) {

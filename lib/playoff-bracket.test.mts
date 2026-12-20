@@ -77,7 +77,9 @@ test("spotlights use actual starter production, otherwise the largest available 
 test("opening stories use regular-season numbers, not live margins or stale weekly copy", () => {
   const { semis, ladder } = buildBracket({ week15: games }, []);
   assert.match(openingStory(semis[0]), /7-7.*Chewy.*31\.68/);
-  assert.match(chewyReport(semis), /2024.*2025.*1,870\.66/);
+  const roast = chewyReport(semis);
+  assert.ok(roast);
+  assert.match(roast, /2024.*2025.*1,870\.66/);
   assert.match(openingStory(semis[1]), /99\.84.*75\.88/);
   assert.match(openingStory(ladder[0]), /0\.64/);
   assert.match(openingStory(ladder[1]), /0-2/);
