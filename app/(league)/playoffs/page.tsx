@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Flame, Medal, Trophy } from "lucide-react";
 import { PageHeader, SectionHeading, TeamAvatar } from "@/components/league/ui";
 import { LEAGUE, teamPath } from "@/lib/league";
-import { buildBracket, chewyReport, FINALS, SEMIS, type Contest } from "@/lib/playoff-bracket";
+import { buildBracket, chewyReport, FINALS, SEMIS } from "@/lib/playoff-bracket";
 import { LeagueCup } from "./LeagueCup";
 import { GameCard } from "./PlayoffGame";
 import styles from "./bracket.module.css";
@@ -59,15 +59,15 @@ function Championship({ bracket }: { bracket: ReturnType<typeof buildBracket> })
   );
 }
 
-function Ladder({ games, opening }: { games: Contest[]; opening: boolean }) {
+function Ladder({ games, opening }: { games: ReturnType<typeof buildBracket>["ladder"]; opening: boolean }) {
   return (
     <section aria-label={`Losers ladder week ${opening ? SEMIS : FINALS}`}>
       <SectionHeading title="Losers ladder" action={`Week ${opening ? SEMIS : FINALS}`} />
       {opening && <p className="mt-1.5 text-sm text-slate-600">Win and climb. Lose and slide. The bottom two are playing to dodge last place.</p>}
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {games.map((game, i) => (
+        {games.map((game) => (
           <GameCard key={game.sides[0].team.id} game={game} opening={opening}
-            title={["Top rung", "Middle rung", "Toilet Bowl"][i]} toilet={i === 2} />
+            title={["Top rung", "Middle rung", "Toilet Bowl"][game.rung]} toilet={game.rung === 2} />
         ))}
       </div>
     </section>

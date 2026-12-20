@@ -59,19 +59,31 @@ function samePair(game: PlayoffGame, a: number, b: number) {
   return (game.homeTeamId === a && game.awayTeamId === b) || (game.homeTeamId === b && game.awayTeamId === a);
 }
 
-/** A later pull can replace a live row, or move the whole round to schedule.completed. */
-function round(schedule: Record<string, unknown>, completed: Game[], period: number) {
-  const rows = new Map<string, PlayoffGame>();
-  const pair = (a: number, b: number) => [a, b].sort().join("-");
+const pair = (a: number, b: number) => [a, b].sort().join("-");
+
+/** A pull can use either ESPN matchup periods or NFL weeks as schedule keys.
+ * The same two teams cannot meet again in the next round of this format. */
+function rounds(schedule: Record<string, unknown>, completed: Game[], openingPairs: Set<string>) {
+  const first = new Map<string, PlayoffGame>();
+  const last = new Map<string, PlayoffGame>();
+  function store(week: number, row: PlayoffGame) {
+    const key = pair(row.homeTeamId, row.awayTeamId);
+    const period = row.matchupPeriod ?? (week === FINALS + 1 || !openingPairs.has(key) ? FINALS : SEMIS);
+    const rows = period === SEMIS ? first : last;
+    if (rows.has(key) && matchupState(row) === "projected") return;
+    rows.set(key, { ...row, week });
+  }
   for (const week of [SEMIS, FINALS, FINALS + 1]) {
     const slate = (schedule[`week${week}`] ?? []) as PlayoffGame[];
-    for (const row of slate) {
-      if ((row.matchupPeriod ?? week) === period) rows.set(pair(row.homeTeamId, row.awayTeamId), row);
-    }
+    for (const row of slate) store(week, row);
+  }
+  for (const week of [SEMIS, FINALS, FINALS + 1]) {
     for (const g of completed.filter((g) => g.week === week)) {
-      const row = slate.find((r) => samePair(r, g.home.teamId, g.away.teamId));
-      if ((row?.matchupPeriod ?? week) !== period) continue;
-      rows.set(pair(g.home.teamId, g.away.teamId), {
+      const key = pair(g.home.teamId, g.away.teamId);
+      const row = first.get(key) ?? last.get(key);
+      // Don't overwrite the live two-week matchup with an archived first leg.
+      if (week === SEMIS && row && (row.week === FINALS || (!last.size && row.winner === "UNDECIDED"))) continue;
+      store(week, {
         ...row,
         homeTeamId: g.home.teamId, awayTeamId: g.away.teamId,
         homeCurrentPoints: g.home.score, awayCurrentPoints: g.away.score,
@@ -82,24 +94,21 @@ function round(schedule: Record<string, unknown>, completed: Game[], period: num
       });
     }
   }
-  return [...rows.values()];
+  return { first: [...first.values()], last: [...last.values()] };
 }
 
 export function buildBracket(schedule: Record<string, unknown> = raw.schedule, completed: Game[] = GAMES) {
-  const first = round(schedule, completed, SEMIS);
-  const last = round(schedule, completed, FINALS);
   const seeds = new Map<number, number>();
   for (const game of (schedule.week15 ?? []) as PlayoffGame[]) {
     if (game.homeSeed) seeds.set(game.homeTeamId, game.homeSeed);
     if (game.awaySeed) seeds.set(game.awayTeamId, game.awaySeed);
   }
   const field = STANDINGS.map((t) => entrant(t, seeds.get(t.id) ?? t.seed)).sort((a, b) => a.seed - b.seed);
-  const opener = (left: number, right: number) => {
-    const a = field[left - 1], b = field[right - 1];
-    return contest(a, b, first.find((g) => samePair(g, a.id, b.id)));
-  };
-  const semis = [opener(1, 4), opener(2, 3)];
-  const ladder = [opener(5, 6), opener(7, 8), opener(9, 10)];
+  const pairs = [[1, 4], [2, 3], [5, 6], [7, 8], [9, 10]].map(([a, b]) => [field[a - 1], field[b - 1]]);
+  const { first, last } = rounds(schedule, completed, new Set(pairs.map(([a, b]) => pair(a.id, b.id))));
+  const opening = pairs.map(([a, b]) => contest(a, b, first.find((g) => samePair(g, a.id, b.id))));
+  const semis = opening.slice(0, 2);
+  const ladder = opening.slice(2).map((game, rung) => ({ ...game, rung }));
   const finalists = semis.map((g) => g.winner);
   const thirdPlaceTeams = semis.map((g) => g.loser);
   const placement = ([a, b]: (Entrant | undefined)[], tier: string) => {
@@ -115,10 +124,24 @@ export function buildBracket(schedule: Record<string, unknown> = raw.schedule, c
     )?.team);
     if (teams[0] && teams[1]) return contest(teams[0], teams[1], posted);
   };
-  const nextLadder = last.flatMap((g) => {
-    const pair = field.filter((t) => t.seed > 4 && (t.id === g.homeTeamId || t.id === g.awayTeamId));
-    return pair.length === 2 ? [contest(pair[0], pair[1], g)] : [];
-  }).sort((a, b) => a.sides[0].team.seed - b.sides[0].team.seed);
+  // Winners climb and losers slide. A posted pairing also identifies its
+  // rung by the two source games, even if only part of the archive is in.
+  const paths = [
+    [0, "winner", 1, "winner"],
+    [0, "loser", 2, "winner"],
+    [1, "loser", 2, "loser"],
+  ] as const;
+  const nextLadder = paths.flatMap(([left, leftResult, right, rightResult], rung) => {
+    const sources = [ladder[left], ladder[right]];
+    for (const game of last) {
+      const [x, y] = sources.map((source) => source.sides.find(({ team }) =>
+        team.id === game.homeTeamId || team.id === game.awayTeamId,
+      )?.team);
+      if (x && y) return [{ ...contest(x, y, game), rung }];
+    }
+    const a = ladder[left][leftResult], b = ladder[right][rightResult];
+    return a && b ? [{ ...contest(a, b), rung }] : [];
+  });
   const scoringPeriods = (schedule.week15 as PlayoffGame[] | undefined)?.[0]?.scoringPeriods ?? [15, 16];
   return {
     semis, ladder, nextLadder, finalists, thirdPlaceTeams, scoringPeriods,

@@ -26,6 +26,7 @@ Every one of those refreshes updates the files below **together**. A page that r
    - Each team: `record`, `pointsFor`, `pointsAgainst`, `rank`, `playoffSeed`, the `weekly` row for that week, `week{N}` (opponent and projections), `roster` (starters, bench, IR, lineup slot, injury, bye, `percentOwnedEspnWide`), and `recentTransactions`.
    - Optional roster fields the lineup table already reads, when the pull has them: `projection`, `score`, `opponent`, `gameStatus`, `opponentRank`, `percentStarted`, `seasonRank`, `seasonPoints`, `seasonAverage`, `lastPoints`, and `playerId`. Leave a field off rather than inventing it. The table prints `--` until it arrives. `percentOwnedEspnWide` is the ESPN-wide roster rate.
    - Do not invent a result from a score that is still in progress. While `weekInProgress.final` is `false`, the live leader is provisional.
+   - For `/playoffs`, keep the opening `schedule.week15` seeds and preserve `matchupPeriod`, `scoringPeriods`, and `playoffTierType` on the slate. In 2026, ESPN period 15 covers NFL weeks 15–16; period 16 is NFL week 17. Use the matchup's running points (not just the second leg), weekly projections, and `winner: "UNDECIDED"` until ESPN decides the full matchup. Archive the round once, not its individual legs. The bracket reads the latest totals, never sums snapshots, and advances the official winners and losers.
 
 2. `data/league-h2h-history.json` — series, franchise records, and the scope label. Head-to-head pages read this file, not the scoreboard, so a new final has to land here in the same refresh.
 
@@ -39,7 +40,7 @@ Every one of those refreshes updates the files below **together**. A page that r
 
 5. `data/playoff-model.json` — projections for every remaining week (weeks 9–14 until those weeks are played). Mark a finished game `counted: true` and set `homeCurrent` / `awayCurrent`. Update team `wins`, `losses`, and `pf`. Update `biasNote` when the sample window moves (it is the sentence on the simulator). Update `presets` when a named window such as "Weeks 4–7" is no longer the one on the slider. `source` stays the long method note.
 
-6. `data/projected-standings.json` — playoff odds, expected record, expected points, average seed, and `asOf`. The playoff table and the odds-movement number read this file.
+6. `data/projected-standings.json` — playoff odds, expected record, expected points, average seed, and `asOf`. Snapshots still use this baseline; the playoff bracket does not.
 
 7. Transactions — `teams[].recentTransactions` inside `data/league-all-teams.json`. The waivers page is that list, newest first. Types are `waiver`, `add`, and `drop`. Do not add a second transactions file unless this array is removed in the same refresh.
 

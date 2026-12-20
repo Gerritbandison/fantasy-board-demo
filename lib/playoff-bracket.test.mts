@@ -63,7 +63,31 @@ test("a second NFL week in matchup period 15 is not the championship", () => {
   assert.deepEqual(bracket.finalists.map((t) => t?.seed), [1, 2]);
   assert.equal(bracket.championship, undefined);
   assert.equal(bracket.semis[0].sides[0].points, 214);
-  assert.equal(bracket.nextLadder.length, 0);
+  assert.deepEqual(bracket.nextLadder.map((g) => g.sides.map((s) => s.team.seed)), [[5, 7], [6, 9], [8, 10]]);
+});
+
+test("a future leg cannot erase a live score or advance a weekly archive leader", () => {
+  const week16 = games.map((g) => ({ ...g, status: "not-started", awayCurrentPoints: 0 }));
+  const archived = { week: 15, home: { teamId: id(1), score: 80 }, away: { teamId: id(4), score: 90 }, winnerId: id(4), margin: 10 };
+  const bracket = buildBracket({ week15: games, week16 }, [archived]);
+  assert.equal(bracket.semis[1].state, "live");
+  assert.equal(bracket.semis[1].sides[1].points, 31.3);
+  assert.equal(bracket.finalists[0], undefined);
+  assert.equal(buildBracket({ week15: games }, [archived]).finalists[0], undefined);
+});
+
+test("NFL-keyed refreshes keep rematches in the semis and advance upset winners up the ladder", () => {
+  const week16 = games.map((g) => ({ ...g, matchupPeriod: undefined, status: "final", winner: "AWAY" }));
+  const week17 = [[7, 9], [5, 10], [6, 8], [3, 4], [2, 1]].map(([a, b]) => ({
+    homeTeamId: id(a), awayTeamId: id(b), homeCurrentPoints: 79, awayCurrentPoints: 88, winner: "AWAY",
+  }));
+  const bracket = buildBracket({ week15: games, week16, week17 }, []);
+  assert.equal(bracket.championship?.winner?.seed, 4);
+  assert.equal(bracket.thirdPlace?.winner?.seed, 1);
+  assert.deepEqual(bracket.nextLadder.map((g) => g.sides.map((s) => s.team.seed)), [[6, 8], [5, 10], [7, 9]]);
+  assert.equal(bracket.nextLadder[2].winner?.seed, 9);
+  const partial = buildBracket({ week15: games, week17: [week17[0]] }, []);
+  assert.equal(partial.nextLadder[0].rung, 2);
 });
 
 test("spotlights use actual starter production, otherwise the largest available projection", () => {
