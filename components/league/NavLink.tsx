@@ -22,7 +22,7 @@ export function TopNavLink({ href, also = [], children }: { href: string; also?:
       href={href}
       aria-current={on ? "page" : undefined}
       className={cx(
-        "flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-2.5",
+        "flex h-9 items-center gap-1.5 rounded-lg px-1 text-xs font-semibold transition-colors min-[900px]:px-2 min-[900px]:text-sm xl:px-2.5",
         on ? "bg-white text-navy shadow-xs" : "text-white/80 hover:bg-white/10 hover:text-white",
       )}
     >
@@ -44,10 +44,10 @@ export function BottomNavLink({ href, also = [], label, icon }: { href: string; 
         on ? "text-turf-dark [&_svg]:stroke-[2.25]" : "text-slate-600 hover:text-navy active:text-navy",
       )}
     >
-      <span className={cx("flex h-7 w-12 items-center justify-center rounded-full transition-colors", on ? "bg-turf-light text-turf-dark" : "text-slate-600")}>
+      <span className={cx("flex h-7 w-12 max-w-full items-center justify-center rounded-full transition-colors", on ? "bg-turf-light text-turf-dark" : "text-slate-600")}>
         {icon}
       </span>
-      <span className="max-w-full truncate px-0.5">{label}</span>
+      <span className="max-w-full truncate px-0.5 max-[360px]:text-[10px] max-[360px]:tracking-normal">{label}</span>
     </Link>
   );
 }

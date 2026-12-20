@@ -84,10 +84,10 @@ export default async function TeamLayout({ children, params }: LayoutProps<"/tea
           </div>
 
           <Link
-            href={t.isUser ? "/playoffs" : `/playoffs?team=${t.id}`}
+            href="/playoffs"
             className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-surface-subtle px-3 text-xs font-bold tracking-wide text-navy uppercase ring-1 ring-line transition-colors hover:bg-surface-muted hover:ring-line-strong"
           >
-            <span>Playoff odds</span>
+            <span>Playoff bracket</span>
             <span aria-hidden>→</span>
           </Link>
         </div>

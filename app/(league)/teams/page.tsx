@@ -135,7 +135,7 @@ export default function HomePage() {
                   href="/playoffs"
                   className="mt-3 flex h-9 items-center justify-between rounded-lg bg-turf-light/70 px-3 text-xs font-bold tracking-wide text-turf-dark uppercase ring-1 ring-turf-border transition-colors hover:bg-turf-light"
                 >
-                  <span>Playoff simulator</span>
+                  <span>Playoff bracket</span>
                   <span aria-hidden>→</span>
                 </Link>
               )}

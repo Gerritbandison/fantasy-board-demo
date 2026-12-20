@@ -51,6 +51,13 @@ export function franchiseName(teamId: number, displayName: string, espnName?: st
   return cleanName(displayName);
 }
 
+/** The bracket carries the full sponsor credit only while it matches the approved spelling. */
+export function playoffName(teamId: number, displayName: string, espnName?: string | null) {
+  const name = franchiseName(teamId, displayName, espnName);
+  const sponsored = `${name} X KASE Capital`;
+  return teamId === 1 && collapseName(espnName ?? "") === sponsored ? sponsored : name;
+}
+
 /**
  * Current franchise abbreviation. Team 7 stays MAYE when that is also ESPN's abbreviation,
  * and uses ESPN's own abbreviation when the two differ.
