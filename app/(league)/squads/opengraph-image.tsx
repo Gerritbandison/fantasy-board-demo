@@ -28,13 +28,13 @@ export default function SquadImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
         <div style={{ display: "flex", fontSize: 42, fontWeight: 700, color: "#e6b325" }}>Who&apos;s got the best squad</div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: 68, fontWeight: 800, lineHeight: 1 }}>{leader?.name ?? "Five squads"}</div>
+        <div style={{ display: "flex", marginTop: 18, fontSize: 68, fontWeight: 800, lineHeight: 1 }}>{leader?.name ?? "Squad rankings"}</div>
         <div style={{ display: "flex", marginTop: 24, fontSize: 32, lineHeight: 1.3 }}>
           {leader
             ? `Last 3 ${squadPoints(leader.last3Total)} · Last 5 ${squadPoints(leader.last5Total)} · ${trendWord(leader.trend) ?? "no read"}`
-            : "Five squads, recent form only."}
+            : "Waiting for player scores."}
         </div>
-        <div style={{ display: "flex", marginTop: 16, fontSize: 26, color: "#e6b325" }}>Recent form only. No odds.</div>
+        <div style={{ display: "flex", marginTop: 16, fontSize: 26, color: "#e6b325" }}>Form · Weeks {report.recentWeeks.join(", ")}</div>
       </div>
     </div>,
     { ...size },

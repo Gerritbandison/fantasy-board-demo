@@ -4,7 +4,6 @@ import { Trophy } from "lucide-react";
 import { Card, LuckBadge, PageHeader, Pill, TeamAvatar } from "@/components/league/ui";
 import { MiniTrail } from "@/components/league/trail";
 import { TeamsTabs } from "@/components/league/TeamsTabs";
-import { FindNav } from "@/components/league/FindNav";
 import { ProvisionalNote } from "@/components/league/ProvisionalNote";
 import { formatPoints, formatRecord, LEAGUE, matchupFor, ordinal, STANDINGS, team, teamPath } from "@/lib/league";
 import { rosterOutlookFor } from "@/lib/ros";
@@ -30,7 +29,6 @@ export default function HomePage() {
             <ProvisionalNote />
           </div>
         )}
-        <FindNav />
       </PageHeader>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

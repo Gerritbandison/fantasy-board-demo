@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { LEAGUE } from "@/lib/league";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ScenarioBoard } from "@/components/league/scenario-grid";
@@ -9,7 +11,6 @@ import { scenarioDescription, scenarioSetup } from "@/lib/scenarios";
 const setup = scenarioSetup();
 const description = scenarioDescription(setup);
 const title = `Week ${setup.scenarioWeek} playoff scenarios`;
-const board = plainScenarios(setup);
 
 export const metadata: Metadata = {
   title,
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
 };
 
 export default function ScenariosPage() {
+  if (LEAGUE.roundLabel) redirect("/playoffs");
+  const board = plainScenarios(setup);
   return (
     <>
       <PageHeader

@@ -5,8 +5,8 @@ import { LEAGUE } from "@/lib/league";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col overflow-x-clip bg-field">
-      <TopBar week={LEAGUE.week} season={LEAGUE.season} live={LEAGUE.provisionalLabel != null} />
+    <div className="relative flex min-h-dvh w-full flex-col bg-field">
+      <TopBar week={LEAGUE.week} season={LEAGUE.season} live={LEAGUE.live} />
       <main id="content" className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-12">
         <Card className="max-w-xl" accent="#15803d">
           <p className="font-display text-xs font-bold tracking-[0.14em] text-turf uppercase">404 · Not on the board</p>

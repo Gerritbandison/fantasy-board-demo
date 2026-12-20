@@ -7,9 +7,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
-      { source: "/bibis", destination: "/matchups/bib-chw", permanent: false },
-      { source: "/", destination: "/matchups", permanent: false },
-      { source: "/thursday", destination: "/matchups", permanent: false },
+      { source: "/bibis", destination: "/matchups/bibis", permanent: false },
+      { source: "/moves", destination: "/waivers", permanent: false },
       { source: "/thursday/:path*", destination: "/matchups", permanent: false },
       { source: "/simulator", destination: "/playoffs", permanent: false },
     ];

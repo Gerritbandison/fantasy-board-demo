@@ -29,7 +29,7 @@ export default function MovesPage() {
         }
       >
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Completed waiver claims, free-agent adds, and roster drops across all ten franchises, newest first.
+          Completed waiver claims, free-agent adds, and roster drops from {teams.length} franchises, newest first.
         </p>
       </PageHeader>
 

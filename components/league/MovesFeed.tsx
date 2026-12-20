@@ -54,8 +54,8 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
 
   return (
     <section className="relative overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(12,25,44,0.05)] ring-1 ring-line">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line/80 bg-surface-subtle/75 px-4 py-3 sm:px-5">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by transaction type">
+      <header className="flex flex-wrap items-center justify-between gap-3 yard-lines bg-navy p-4 text-white sm:p-5">
+        <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-4" role="group" aria-label="Filter by transaction type">
           {(
             [
               ["all", `All (${counts.all})`],
@@ -72,8 +72,8 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
                 aria-pressed={on}
                 onClick={() => setTypeFilter(key)}
                 className={cx(
-                  "h-8 cursor-pointer rounded-lg px-2.5 text-xs font-semibold",
-                  on ? "bg-navy text-white shadow-xs" : "bg-white text-slate-700 ring-1 ring-line hover:bg-surface-muted",
+                  "h-11 rounded-lg px-2.5 font-display text-base font-bold uppercase",
+                  on ? "bg-gold-light text-navy" : "text-white ring-1 ring-white/25 hover:bg-white/10",
                 )}
               >
                 {label}
@@ -82,7 +82,7 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
           <label htmlFor="moves-team-filter" className="sr-only">
             Filter by team
           </label>
@@ -90,9 +90,9 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
             id="moves-team-filter"
             value={teamFilter === "all" ? "all" : String(teamFilter)}
             onChange={(e) => setTeamFilter(e.target.value === "all" ? "all" : Number(e.target.value))}
-            className="h-8 cursor-pointer rounded-lg bg-white px-2.5 text-xs font-semibold text-navy ring-1 ring-line hover:bg-surface-subtle"
+            className="min-h-10 max-w-full cursor-pointer rounded-lg bg-white px-2.5 text-xs font-semibold text-navy ring-1 ring-line hover:bg-surface-subtle"
           >
-            <option value="all">All 10 teams</option>
+            <option value="all">All {teams.length} teams</option>
             {teams.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
@@ -106,7 +106,7 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
                 setTypeFilter("all");
                 setTeamFilter("all");
               }}
-              className="h-8 cursor-pointer rounded-lg bg-surface-muted px-2.5 text-xs font-semibold text-slate-700 hover:text-navy"
+              className="min-h-10 max-w-full cursor-pointer rounded-lg bg-surface-muted px-2.5 text-xs font-semibold text-slate-700 hover:text-navy"
             >
               Reset
             </button>
@@ -126,7 +126,7 @@ export function MovesFeed({ moves, teams }: { moves: TransactionRow[]; teams: Mo
             return (
               <li
                 key={`${move.teamId}-${move.date ?? "nodate"}-${move.type}-${index}`}
-                className="flex flex-col gap-2.5 px-4 py-3.5 transition-colors hover:bg-surface-subtle/60 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:px-5"
+                className="flex flex-col gap-2.5 px-4 py-3.5 transition-colors hover:bg-surface-subtle/60 sm:grid sm:grid-cols-[2fr_3fr] sm:items-center sm:gap-4 sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <span

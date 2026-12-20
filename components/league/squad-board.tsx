@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ByeChip, SlotChip, StatusChip } from "@/components/league/bits";
 import { PlayerHeadshot } from "@/components/league/PlayerHeadshot";
-import { Card, Pill, RankBadge, TeamAvatar } from "@/components/league/ui";
+import { Card, RankBadge, TeamAvatar } from "@/components/league/ui";
 import { formRate, playerTrend, recentSample, squadPoints, trendWord, type LineupSlot, type SquadPlayer, type SquadReport, type SquadSide, type Trend } from "@/lib/squads";
 import { cn } from "@/lib/utils";
 
@@ -27,12 +27,6 @@ function TrendMark({ trend }: { trend: Trend | null }) {
 
 function pointsText(value: number | undefined) {
   return value == null ? "—" : squadPoints(value);
-}
-
-function raceTone(race: string | undefined) {
-  if (race === "Already in") return "turf" as const;
-  if (race === "Out") return "loss" as const;
-  return "gold" as const;
 }
 
 function Stat({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
@@ -116,7 +110,6 @@ function SquadCard({ squad, report }: { squad: SquadSide; report: SquadReport })
               <Link href={`/teams/${squad.id}`} className="font-display text-xl leading-tight font-extrabold tracking-tight text-navy uppercase hover:underline sm:text-2xl">
                 {squad.name}
               </Link>
-              {squad.race ? <Pill tone={raceTone(squad.race)}>{squad.race}</Pill> : null}
             </div>
             <p className="mt-1 flex flex-wrap items-center gap-2 font-display text-sm font-bold tracking-wide text-slate-600 uppercase">
               <span>{squad.record}</span>
@@ -145,7 +138,7 @@ function SquadCard({ squad, report }: { squad: SquadSide; report: SquadReport })
           </ul>
         ) : null}
       </div>
-      <details className="group border-t border-line" open={squad.rank === 1}>
+      <details className="group border-t border-line">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-navy [&::-webkit-details-marker]:hidden">
           <span>Full roster, {squad.players.length} players</span>
           <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase group-open:hidden">Show</span>
@@ -173,88 +166,31 @@ function SquadCard({ squad, report }: { squad: SquadSide; report: SquadReport })
 
 export function SquadBoard({ report }: { report: SquadReport }) {
   return (
-    <div className="flex min-w-0 flex-col gap-6">
-      <ol className="flex flex-col gap-4">
-        {report.squads.map((squad) => (
-          <li key={squad.id}>
-            <SquadCard squad={squad} report={report} />
-          </li>
-        ))}
-      </ol>
-
-      <section className="flex min-w-0 flex-col gap-3">
-        <h2 className="flex items-center gap-2.5 font-display text-xl font-bold tracking-[0.03em] text-navy uppercase">
-          <span className="h-5 w-1 shrink-0 rounded-full bg-turf" aria-hidden />
-          Spot by spot
-        </h2>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-          Each column is that team&apos;s best recent lineup, in rank order. Gold is the highest form at that spot. The smaller numbers are that player&apos;s last three and last five weeks.
-        </p>
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {report.compare.map((row) => {
-            const leaders = row.cells.filter((cell) => cell.leads);
+    <>
+      <Card title="By position" action="Weighted form">
+        <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {report.compare.map(({ key, cells }) => {
+            const sorted = [...cells].sort((a, b) => (b.rate ?? 0) - (a.rate ?? 0));
             return (
-              <li key={row.key} className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-line">
-                <p className="font-display text-xs font-bold tracking-[0.12em] text-slate-500 uppercase">{row.label}</p>
-                {leaders.map((cell) => {
-                  const team = report.squads.find((squad) => squad.id === cell.teamId);
-                  return (
-                    <p key={cell.teamId} className="mt-1 text-sm leading-snug text-navy">
-                      <span className="font-semibold">{cell.name}</span>
-                      <span className="text-slate-600">
-                        {" "}
-                        · {team?.abbrev} · {cell.rate == null ? "—" : squadPoints(cell.rate)}
-                      </span>
-                    </p>
-                  );
-                })}
-              </li>
+              <details key={key} className="rounded-lg bg-surface-subtle p-3 ring-1 ring-line">
+                <summary className="font-semibold text-navy">
+                  <b className="mr-2 font-display text-lg text-turf">{key}</b>
+                  {sorted[0]?.name ?? "Open slot"}
+                </summary>
+                {sorted.map((cell) => (
+                  <a key={cell.teamId} href={`#squad-${cell.teamId}`} className="mt-2 flex justify-between gap-2 border-t border-line pt-2 text-sm hover:underline">
+                    <span>{report.squads.find((row) => row.id === cell.teamId)?.abbrev} · {cell.name ?? "—"}</span>
+                    <b className={cell.leads ? "text-turf" : "text-navy"}>{cell.rate?.toFixed(2) ?? "—"}</b>
+                  </a>
+                ))}
+              </details>
             );
           })}
-        </ul>
-        <div className="overflow-x-auto rounded-2xl bg-white ring-1 ring-line">
-          <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
-            <caption className="sr-only">Best recent lineup at each position for the five squads</caption>
-            <thead>
-              <tr className="border-b border-line bg-surface-subtle">
-                <th scope="col" className="sticky left-0 z-10 bg-surface-subtle px-3 py-2 font-display text-xs font-bold tracking-wide text-slate-500 uppercase">
-                  Spot
-                </th>
-                {report.squads.map((squad) => (
-                  <th key={squad.id} scope="col" className="px-3 py-2 font-display text-sm font-bold text-navy">
-                    <span className="block">{squad.abbrev}</span>
-                    <span className="block text-[10px] font-semibold tracking-wide text-slate-500">#{squad.rank}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {report.compare.map((row) => (
-                <tr key={row.key} className="border-b border-line/80 last:border-0">
-                  <th scope="row" className="sticky left-0 z-10 bg-white px-3 py-2.5 font-display text-xs font-bold tracking-wide text-slate-600 uppercase">
-                    {row.label}
-                  </th>
-                  {row.cells.map((cell) => (
-                    <td key={cell.teamId} className={cn("px-3 py-2.5 align-top", cell.leads && "bg-gold-light")}>
-                      <p className="flex flex-wrap items-center gap-1 font-semibold text-navy">
-                        {cell.name ?? "—"}
-                        <StatusChip status={cell.status} />
-                      </p>
-                      <p className="flex flex-wrap items-center gap-1 text-xs font-semibold text-slate-600 tabular-nums">
-                        {cell.rate == null ? "—" : squadPoints(cell.rate)}
-                        <TrendMark trend={cell.trend} />
-                      </p>
-                      <p className="text-[11px] text-slate-500 tabular-nums">
-                        3w {cell.last3 == null ? "—" : squadPoints(cell.last3)} · 5w {cell.last5 == null ? "—" : squadPoints(cell.last5)}
-                      </p>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
-      </section>
-    </div>
+      </Card>
+      {report.squads.map((squad) => (
+        <div key={squad.id} id={`squad-${squad.id}`}><SquadCard squad={squad} report={report} /></div>
+      ))}
+    </>
   );
 }

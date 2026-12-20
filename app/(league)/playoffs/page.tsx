@@ -85,7 +85,7 @@ export default function PlayoffsPage() {
         action={
           <p className="flex items-center gap-2 text-[13px] font-semibold text-slate-600">
             <span className="size-2 rounded-full bg-turf ring-4 ring-turf/10" />
-            {LEAGUE.provisionalLabel ?? `Week ${LEAGUE.week} final`}
+            {LEAGUE.statusLabel}
           </p>
         }
       />

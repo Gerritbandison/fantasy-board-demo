@@ -13,7 +13,6 @@ export interface StandingsRowData {
   isUser: boolean;
   rank: number;
   record: string;
-  wins: number;
   pointsFor: number;
   pointsAgainst: number;
   diff: number;
@@ -88,7 +87,7 @@ export function StandingsTable({
       else if (sortKey === "pa") cmp = a.pointsAgainst - b.pointsAgainst;
       else if (sortKey === "diff") cmp = a.diff - b.diff;
       else if (sortKey === "allPlay") cmp = a.allPlayPct - b.allPlayPct || a.pointsFor - b.pointsFor;
-      else if (sortKey === "luck") cmp = a.luckDelta - b.luckDelta || a.rank - b.rank;
+      else if (sortKey === "luck") cmp = a.luckDelta - b.luckDelta;
       return cmp * mult || a.rank - b.rank;
     });
   }, [dir, rows, sortKey]);
@@ -110,7 +109,7 @@ export function StandingsTable({
                 aria-pressed={on}
                 onClick={() => toggleSort(s.key)}
                 className={cx(
-                  "h-7 cursor-pointer rounded-md px-2.5 text-xs font-semibold",
+                  "h-9 cursor-pointer rounded-md px-2.5 text-xs font-semibold",
                   on ? "bg-navy text-white shadow-xs" : "bg-white text-slate-700 ring-1 ring-line hover:bg-surface-muted",
                 )}
               >
@@ -122,7 +121,7 @@ export function StandingsTable({
         </div>
       </div>
 
-      <ol className="divide-y divide-line sm:hidden" aria-label={caption}>
+      <ol className="divide-y divide-line lg:hidden" aria-label={caption}>
         {sorted.map((t) => (
           <li key={t.id} className={cx("flex items-start gap-3 px-4 py-3.5", t.isUser && "bg-turf-light/35")}>
             <span
@@ -165,7 +164,7 @@ export function StandingsTable({
         ))}
       </ol>
 
-      <table className="hidden w-full table-fixed border-collapse text-left sm:table">
+      <table className="hidden w-full table-fixed border-collapse text-left lg:table">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-line bg-surface-subtle text-[11px] font-bold tracking-wider text-slate-600 uppercase">

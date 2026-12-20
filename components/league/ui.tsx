@@ -23,7 +23,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(12,25,44,0.05)] ring-1 ring-line",
+        "relative min-w-0 overflow-hidden rounded-xl bg-white shadow-xs ring-1 ring-line",
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function Card({
       {(title || action) && (
         <header
           className={cn(
-            "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line/80 bg-surface-subtle/75 px-4 py-3 sm:px-5",
+            "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-surface-subtle px-4 py-3 sm:px-5",
             accent && "pt-3.5",
           )}
         >
@@ -64,14 +64,14 @@ export function PageHeader({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 font-display text-xs font-bold tracking-[0.14em] text-turf uppercase">
-            <span className="h-2 w-2 rounded-[2px] bg-turf" aria-hidden />
+            <span className="h-0.5 w-6 shrink-0 bg-gold" aria-hidden />
             <span>{eyebrow}</span>
           </p>
-          <h1 className="mt-1.5 font-display text-3xl leading-[1.02] font-extrabold tracking-tight break-words text-navy sm:text-[2.5rem]">
+          <h1 className="mt-1.5 font-display text-4xl leading-none font-extrabold tracking-tight wrap-anywhere text-navy sm:text-5xl">
             {title}
           </h1>
         </div>
-        {action && <div className="shrink-0">{action}</div>}
+        {action && <div className="min-w-0 max-w-full">{action}</div>}
       </div>
       {children}
     </div>
@@ -91,13 +91,13 @@ export function SectionHeading({
   headingId?: string;
 }) {
   return (
-    <div id={id} className="flex scroll-mt-28 items-center justify-between gap-3 pt-1">
+    <div id={id} className="flex flex-wrap items-center justify-between gap-3 pt-1">
       <h2 id={headingId} className="flex items-center gap-2.5 font-display text-xl font-bold tracking-[0.03em] text-navy uppercase sm:text-[1.35rem]">
         <span className="h-5 w-1 shrink-0 rounded-full bg-turf" aria-hidden />
         <span>{title}</span>
       </h2>
       <span className="hidden h-px flex-1 bg-line sm:block" aria-hidden />
-      {action && <div className="shrink-0 text-xs font-semibold tracking-wide text-slate-600 uppercase">{action}</div>}
+      {action && <div className="min-w-0 max-w-full text-xs font-semibold tracking-wide text-slate-600 uppercase">{action}</div>}
     </div>
   );
 }

@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  --breakpoint-tv: 160rem;
-
   /* Chicken League design tokens — Fieldhouse Press Box palette */
   --color-navy: #0c192c;
   --color-navy-2: #152946;
@@ -36,16 +34,17 @@
 
   --font-sans: var(--font-barlow);
   --font-display: var(--font-barlow-condensed);
-  --font-heading: var(--font-display);
 }
 
 html {
   font-family: var(--font-sans), sans-serif;
   color-scheme: light;
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top));
   text-rendering: optimizeLegibility;
 }
 
 body {
+  font-variant-numeric: tabular-nums;
   background: var(--color-field);
   color: #1e293b;
 }
@@ -83,6 +82,18 @@ body {
   );
 }
 
-html[data-tv] .app-chrome {
-  display: none;
+#content {
+  overflow-wrap: anywhere;
+}
+
+#content > *, :where(article, section, li, summary) {
+  min-width: 0;
+}
+
+summary, button:not(:disabled) {
+  cursor: pointer;
+}
+
+.bg-navy :focus-visible {
+  outline-color: var(--color-gold);
 }
