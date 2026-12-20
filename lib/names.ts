@@ -40,14 +40,12 @@ export function publicSeasonName(currentName: string, season: number, name: stri
 }
 
 /**
- * Current franchise name. Team 7 uses ESPN's spelling when the pull includes it.
+ * Current franchise name. Preserve the approved team 7 spelling across refreshes.
  * Every other franchise goes through the clean-name list.
  */
-export function franchiseName(teamId: number, displayName: string, espnName?: string | null) {
-  if (teamId === USER_TEAM_ID) {
-    const espn = collapseName(espnName ?? "");
-    if (espn) return espn;
-  }
+export function franchiseName(teamId: number, displayName: string, espnName?: string | null): string;
+export function franchiseName(teamId: number, displayName: string) {
+  if (teamId === USER_TEAM_ID) return "Maye i give you a blowj0b";
   return cleanName(displayName);
 }
 

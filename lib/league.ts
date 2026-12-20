@@ -2,7 +2,7 @@ import raw from "../data/league-all-teams.json" with { type: "json" };
 import rosterRaw from "../data/league-rosters.json" with { type: "json" };
 import playoffRaw from "../data/playoff-model.json" with { type: "json" };
 import { franchiseAbbrev, franchiseName, isRetiredSeasonName, publicSeasonName } from "./names.ts";
-import { matchupState, projectionActual, selectScoreboard, type MatchupState, type WeekGame } from "./week-state.ts";
+import { sameTeams, SEMIS, scoredGame, selectScoreboard, weekSummary, type ScoreboardSelection, type MatchupState, type WeekGame } from "./week-state.ts";
 
 /*
  * The committed Flaim/ESPN pull is the single source of truth. For every franchise
@@ -78,7 +78,6 @@ interface RawTeam {
   currentProjectedRank: number | null;
   draftDayProjectedRank: number | null;
   weekly: RawWeek[];
-  week8: { opponentTeamId: number; homeAway: string; projected: number | null; opponentProjected: number | null } | null;
   roster: { starters: RawPlayer[]; bench: RawPlayer[]; ir: RawPlayer[] };
   recentTransactions: { date: string | null; week: number | null; type: string; added: string[]; dropped: string[]; faabBid: number | null }[];
   history: {
@@ -99,26 +98,10 @@ interface RawGame {
   awayTeamId: number;
   homeScore: number;
   awayScore: number;
-  homeProjected: number | null;
-  awayProjected: number | null;
+  homeProjected?: number | null;
+  awayProjected?: number | null;
   winnerTeamId: number | null;
   margin: number;
-}
-
-interface RawWeek8Game {
-  homeTeamId: number;
-  awayTeamId: number;
-  homeProjected: number | null;
-  awayProjected: number | null;
-  /** Fantasy points already scored this week. 0 is a real zero, not "not started". */
-  homeCurrentPoints?: number | null;
-  awayCurrentPoints?: number | null;
-  /** "HOME", "AWAY", or "UNDECIDED". */
-  winner?: string | null;
-  /** "in-progress" once the week has started, even if a team is still on 0. */
-  status?: string | null;
-  week?: number;
-  margin?: number | null;
 }
 
 interface RawChampion {
@@ -139,7 +122,7 @@ interface RawFile {
     weekInProgress?: { week: number; final: boolean; label: string; asOf?: string };
   };
   league: { name: string; size: number; previousSeasons: number[] };
-  schedule: { weeks1to7?: RawGame[]; completed?: RawGame[]; week8?: RawWeek8Game[] } & { [key: string]: unknown };
+  schedule: { weeks1to7?: RawGame[]; completed?: RawGame[] } & { [key: string]: unknown };
   champions: RawChampion[];
   teams: RawTeam[];
 }
@@ -223,7 +206,6 @@ export interface Team {
   projectedRank?: number;
   draftRank?: number;
   weekly: TeamWeek[];
-  week8?: { opponentId: number; projected?: number; opponentProjected?: number };
   roster: { starters: Player[]; bench: Player[]; ir: Player[] };
   moves: Move[];
   history: {
@@ -312,7 +294,6 @@ export const TEAMS: Team[] = file.teams.map((t) => ({
     projected: nn(w.projected),
     provisional: w.provisional ? true : undefined,
   })),
-  week8: currentWeekSide(t),
   roster: { starters: t.roster.starters.map(player), bench: t.roster.bench.map(player), ir: t.roster.ir.map(player) },
   moves: t.recentTransactions.map((m) => ({
     date: nn(m.date),
@@ -358,19 +339,6 @@ export function team(id: number): Team {
 }
 
 export const USER_TEAM = TEAMS.find((t) => t.isUser) ?? team(7);
-
-export const LEAGUE = {
-  id: file.meta.leagueId,
-  name: file.league.name,
-  size: file.league.size,
-  season: file.meta.season,
-  week: file.meta.currentWeek,
-  generatedAt: file.meta.generatedAt,
-  source: file.meta.source,
-  seasonsOnRecord: [...file.league.previousSeasons, file.meta.season].sort((a, b) => a - b),
-  /** Set while the current week is still being played. Records and points for include it. */
-  provisionalLabel: file.meta.weekInProgress?.final === false ? file.meta.weekInProgress.label : null,
-};
 
 export const STANDINGS = [...TEAMS].sort((a, b) => a.rank - b.rank);
 
@@ -419,18 +387,51 @@ function futurePairings(currentWeek: number) {
 
 const scoreboard = selectScoreboard(file.schedule as { [key: string]: unknown }, file.meta.currentWeek, futurePairings(file.meta.currentWeek));
 
-const completedGames = (file.schedule.completed ?? file.schedule.weeks1to7 ?? []) as RawGame[];
+export const LEAGUE = {
+  id: file.meta.leagueId,
+  name: file.league.name,
+  size: file.league.size,
+  season: file.meta.season,
+  week: file.meta.currentWeek,
+  generatedAt: file.meta.generatedAt,
+  source: file.meta.source,
+  seasonsOnRecord: [...file.league.previousSeasons, file.meta.season].sort((a, b) => a - b),
+  ...weekSummary(scoreboard),
+  provisionalLabel: file.meta.weekInProgress?.final === false ? file.meta.weekInProgress.label : null,
+};
 
-export const GAMES: Game[] = [
-  ...completedGames.map((g) => ({
+/** Fill partial archives by pairing. Never count an unfinished slate as a final. */
+export function recordBook(archive: RawGame[], board: ScoreboardSelection, final: boolean): Game[] {
+  const games: Game[] = archive.filter((g) => {
+    if (g.week > board.currentWeek || (g.week === board.currentWeek && !final)) return false;
+    // An archived NFL leg is not a second result for the same matchup.
+    return !board.current?.some((row) => g.week < board.currentWeek &&
+      row.scoringPeriods?.includes(g.week) && row.scoringPeriods.includes(board.currentWeek) && sameTeams(row, g));
+  }).map((g) => ({
     week: g.week,
     home: { teamId: g.homeTeamId, score: g.homeScore, projected: nn(g.homeProjected) },
     away: { teamId: g.awayTeamId, score: g.awayScore, projected: nn(g.awayProjected) },
     winnerId: nn(g.winnerTeamId),
     margin: g.margin,
-  })),
-  ...finalCurrentWeekGames(),
-];
+  }));
+  if (!final) return games;
+  for (const row of board.current ?? []) {
+    const { home, away } = scoredGame(row);
+    const winner = row.winner?.toUpperCase();
+    if (home.points == null || away.points == null || (winner !== "HOME" && winner !== "AWAY")) continue;
+    if (games.some((g) => g.week === board.currentWeek && [g.home.teamId, g.away.teamId].includes(home.teamId))) continue;
+    games.push({
+      week: board.currentWeek,
+      home: { teamId: home.teamId, score: home.points, projected: home.projected },
+      away: { teamId: away.teamId, score: away.points, projected: away.projected },
+      winnerId: winner === "HOME" ? home.teamId : away.teamId,
+      margin: row.margin ?? Math.abs(home.points - away.points),
+    });
+  }
+  return games;
+}
+
+export const GAMES = recordBook(file.schedule.completed ?? file.schedule.weeks1to7 ?? [], scoreboard, file.meta.weekInProgress?.final === true);
 
 export const WEEKS_PLAYED = [...new Set(GAMES.map((g) => g.week))].sort((a, b) => a - b);
 
@@ -457,60 +458,18 @@ export interface Matchup {
   homeId: number;
   awayId: number;
   state: MatchupState;
+  tier?: string;
+  period: number;
+  twoWeek: boolean;
   /** Display order: the user's team first, otherwise away then home. */
   left: MatchupSide;
   right: MatchupSide;
 }
 
-/** Final current-week games join the record book. A week still in progress stays on the scoreboard only. */
-function finalCurrentWeekGames(): Game[] {
-  if (file.meta.weekInProgress?.final !== true) return [];
-  const current = file.meta.currentWeek;
-  if (completedGames.some((game) => game.week === current)) return [];
-  return currentWeekGames().flatMap((game) => {
-    const winner = (game.winner ?? "").toUpperCase();
-    if (winner !== "HOME" && winner !== "AWAY") return [];
-    const homeScore = game.homeCurrentPoints ?? 0;
-    const awayScore = game.awayCurrentPoints ?? 0;
-    return [
-      {
-        week: game.week ?? current,
-        home: { teamId: game.homeTeamId, score: homeScore, projected: nn(game.homeProjected) },
-        away: { teamId: game.awayTeamId, score: awayScore, projected: nn(game.awayProjected) },
-        winnerId: winner === "HOME" ? game.homeTeamId : game.awayTeamId,
-        margin: game.margin ?? Math.abs(homeScore - awayScore),
-      },
-    ];
-  });
-}
-
-function currentWeekGames(): RawWeek8Game[] {
-  return (scoreboard.current ?? []) as RawWeek8Game[];
-}
-
-function currentWeekSide(t: RawTeam) {
-  const bag = t as RawTeam & { [key: string]: RawTeam["week8"] };
-  const raw = bag[`week${file.meta.currentWeek}`];
-  return raw
-    ? { opponentId: raw.opponentTeamId, projected: nn(raw.projected), opponentProjected: nn(raw.opponentProjected) }
-    : undefined;
-}
-
-function toMatchups(games: RawWeek8Game[], week: number): Matchup[] {
+function toMatchups(games: WeekGame[], week: number): Matchup[] {
   return games
     .map((g) => {
-      const state = matchupState(g);
-      const live = state !== "projected";
-      const away: MatchupSide = {
-        teamId: g.awayTeamId,
-        projected: nn(g.awayProjected),
-        points: live ? (g.awayCurrentPoints ?? 0) : undefined,
-      };
-      const home: MatchupSide = {
-        teamId: g.homeTeamId,
-        projected: nn(g.homeProjected),
-        points: live ? (g.homeCurrentPoints ?? 0) : undefined,
-      };
+      const { home, away, state } = scoredGame(g);
       const [left, right] = home.teamId === USER_TEAM.id ? [home, away] : [away, home];
       return {
         slug: `${team(left.teamId).abbrev}-${team(right.teamId).abbrev}`.toLowerCase(),
@@ -518,24 +477,24 @@ function toMatchups(games: RawWeek8Game[], week: number): Matchup[] {
         homeId: home.teamId,
         awayId: away.teamId,
         state,
+        tier: g.playoffTierType,
+        period: g.matchupPeriod ?? g.scoringPeriods?.[0] ?? week,
+        twoWeek: (g.scoringPeriods?.length ?? 0) > 1 || (g.matchupPeriod ?? week) === SEMIS,
         left,
         right,
       };
     })
-    .sort((a, b) => Number(b.left.teamId === USER_TEAM.id) - Number(a.left.teamId === USER_TEAM.id));
+    .sort((a, b) => Math.min(team(a.homeId).seed, team(a.awayId).seed) - Math.min(team(b.homeId).seed, team(b.awayId).seed));
 }
 
 /** True when `schedule.week{currentWeek}` is on the file. False shows the empty scoreboard, not an older week. */
-export const CURRENT_WEEK_POSTED = scoreboard.current != null;
+export const CURRENT_WEEK_POSTED = Boolean(scoreboard.current?.length);
 
-export const MATCHUPS: Matchup[] = toMatchups(currentWeekGames(), LEAGUE.week);
+export const MATCHUPS: Matchup[] = toMatchups(scoreboard.current ?? [], LEAGUE.week);
 
 /** Next week's pairings, once `schedule.week{N+1}` or the playoff model has them. */
 export const UPCOMING_WEEK = scoreboard.nextWeek;
-export const UPCOMING: Matchup[] = toMatchups((scoreboard.next ?? []) as RawWeek8Game[], scoreboard.nextWeek);
-
-/** Actual minus projected for the current week, only where both numbers are already on the game. */
-export const PROJECTION_GAPS = projectionActual(scoreboard.current ?? []);
+export const UPCOMING: Matchup[] = toMatchups(scoreboard.next ?? [], scoreboard.nextWeek);
 
 /** Older URL ids kept working for shared links. */
 const SLUG_ALIASES: { [slug: string]: number } = { "golden-goose": 7, "maye-dim": 7, bibis: 1 };

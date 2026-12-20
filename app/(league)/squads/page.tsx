@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SquadBoard } from "@/components/league/squad-board";
 import { PageHeader } from "@/components/league/ui";
 import { LEAGUE } from "@/lib/league";
 import { squadReport } from "@/lib/squads";
 
 const report = squadReport();
-const title = "Who's got the best squad";
-const description =
-  "Bibi's Boys, Jahmyr I Go Again, Dimes McSorley, Chewy's Warriors, and Easy Peasy Lemon Squeezy, ranked on recent form going into Week 14. Last three weeks count twice. No odds.";
+const title = "Squad rankings";
+const description = "Best available lineups and bench depth by recent scoring form.";
 
 export const metadata: Metadata = {
   title,
@@ -29,38 +27,20 @@ function shortDate(iso: string) {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
 }
 
-const namedOrder = [1, 2, 8, 3, 5];
-
 export default function SquadsPage() {
-  const named = namedOrder.flatMap((id) => {
-    const squad = report.squads.find((row) => row.id === id);
-    return squad ? [squad] : [];
-  });
-
+  const { recentWeeks, squads } = report;
   return (
     <>
-      <PageHeader
-        eyebrow={`${LEAGUE.season} season · Week ${LEAGUE.week}`}
-        title="Who's got the best squad"
-        action={
-          <Link
-            href="/scenarios"
-            className="inline-flex h-9 items-center rounded-lg bg-white px-3.5 text-xs font-bold tracking-wide text-navy uppercase ring-1 ring-line transition-colors hover:bg-surface-subtle"
-          >
-            Scenarios →
-          </Link>
-        }
-      >
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          {named.map((squad) => `${squad.name} (${squad.record})`).join(", ")}. Ranked on what these rosters have done lately. No odds and no win percentages.
-        </p>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-navy">{report.method}</p>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{report.lineupRule}</p>
-        <p className="mt-2 text-xs font-medium text-slate-500">
-          Weeks {report.recentWeeks[0]}–{report.recentWeeks[report.recentWeeks.length - 1]} from the {shortDate(report.recentAsOf)} matchup pull. Rosters from the {shortDate(report.seasonAsOf)} pull. {report.projectionNote}
+      <PageHeader title={title} eyebrow={`${LEAGUE.season} · ${squads.length} rosters`}>
+        <p className="mt-2 text-slate-600">
+          {recentWeeks.length ? `Weeks ${recentWeeks.join(", ")} · Rosters as of ${shortDate(report.seasonAsOf)}.` : "Waiting for player scores."}
         </p>
       </PageHeader>
       <SquadBoard report={report} />
+      <details className="rounded-xl bg-white px-4 py-3 text-sm leading-relaxed ring-1 ring-line">
+        <summary className="font-bold text-navy">How the rankings work</summary>
+        <p className="mt-2">{report.method} {report.lineupRule}</p>
+      </details>
     </>
   );
 }

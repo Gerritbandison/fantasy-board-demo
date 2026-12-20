@@ -1,6 +1,7 @@
+import { SEMIS } from "./week-state.ts";
 import { gameCommentary, type GameInput, type SideInput } from "./commentary.ts";
-import { formatRecord, isFlagged, ordinal, team, winnerSide, type Matchup, type Team } from "./league";
-import { allPlay, meetings, pfRank, teamStats } from "./stats";
+import { formatRecord, isFlagged, ordinal, team, winnerSide, type Matchup, type Team } from "./league.ts";
+import { allPlay, meetings, pfRank, teamStats } from "./stats.ts";
 
 export interface Edge {
   label: string;
@@ -45,8 +46,8 @@ export function matchupFacts(m: Matchup): GameInput {
   return {
     state: m.state,
     seed: m.week * 100 + left.id * 10 + right.id,
-    left: sideInput(left, m.left.points, m.left.projected),
-    right: sideInput(right, m.right.points, m.right.projected),
+    left: sideInput(left, m.left.points, m.twoWeek && m.state === "final" ? undefined : m.left.projected),
+    right: sideInput(right, m.right.points, m.twoWeek && m.state === "final" ? undefined : m.right.projected),
   };
 }
 
@@ -60,12 +61,18 @@ export function buildPreview(m: Matchup): Preview {
   let favoriteId: number | undefined;
   let margin: number | undefined;
 
-  if (lp != null && rp != null) {
+  if (lp != null && rp != null && lp !== rp) {
     const fav = lp >= rp ? L : R;
     favoriteId = fav.id;
     margin = Math.abs(lp - rp);
   }
-  story.push(...gameCommentary(matchupFacts(m)).lines);
+  if (m.state !== "projected" && (m.left.points == null || m.right.points == null)) {
+    story.push("Waiting for both scores.");
+  } else if (m.state === "projected" && m.twoWeek && favoriteId != null) {
+    story.push(`Weekly edge: ${team(favoriteId).name} by ${margin?.toFixed(2)}. Two weeks decide it.`);
+  } else {
+    story.push(...gameCommentary(matchupFacts(m)).lines);
+  }
   story.push(`${placeLine(L)} ${placeLine(R)}`);
   const ls = teamStats(L);
   const rs = teamStats(R);
@@ -127,7 +134,11 @@ export function buildPreview(m: Matchup): Preview {
       return { label: "Health", detail: `${a} vs ${b}` };
   });
 
-  const stakes = [L, R].map(
+  const stakes = m.period >= SEMIS
+    ? [m.tier === "WINNERS_BRACKET"
+      ? m.twoWeek ? "Two weeks, one score. Winners play for the title. Losers play for third." : "The title game. One week decides the championship."
+      : m.tier === "WINNERS_CONSOLATION_LADDER" ? "The winner takes third place." : "Losers ladder. Final places follow the bracket."]
+    : m.state === "final" ? [] : [L, R].map(
     (t) =>
       `${t.name}: a win goes to ${formatRecord({ ...t, wins: t.wins + 1 })}, a loss to ${formatRecord({ ...t, losses: t.losses + 1 })}.`,
   );

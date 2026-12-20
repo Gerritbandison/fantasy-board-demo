@@ -3,7 +3,7 @@ import { LEAGUE, team, teamPath } from "@/lib/league";
 import { liveBoard } from "@/lib/live-board";
 import { diffSnapshot } from "@/lib/snapshot";
 import { loadPriorSnapshot } from "@/lib/snapshot-store";
-import { Card } from "./ui";
+import { MoreStats } from "./ui";
 
 function resultLine(game: { week: number; homeId: number; awayId: number; winnerId: number | null }) {
   if (game.winnerId == null) return `Week ${game.week} is undecided`;
@@ -39,7 +39,7 @@ export function SinceUpdate() {
                       : null,
                   ].filter(Boolean);
                   return (
-                    <li key={row.teamId} className="truncate">
+                    <li key={row.teamId} className="wrap-anywhere">
                       <Link href={teamPath(row.teamId)} className="font-semibold text-navy hover:underline">
                         {team(row.teamId).name}
                       </Link>{" "}
@@ -61,7 +61,7 @@ export function SinceUpdate() {
             content: (
               <ul className="mt-1.5 grid gap-1 text-sm text-slate-700">
                 {diff.newResults.slice(0, 3).map((g) => (
-                  <li key={`${g.week}-${g.homeId}-${g.awayId}`} className="truncate">
+                  <li key={`${g.week}-${g.homeId}-${g.awayId}`} className="wrap-anywhere">
                     {resultLine(g)}
                   </li>
                 ))}
@@ -75,11 +75,11 @@ export function SinceUpdate() {
           {
             key: "adds",
             label: "Latest wire pickups",
-            href: "/moves",
+            href: "/waivers",
             content: (
               <ul className="mt-1.5 grid gap-1 text-sm text-slate-700">
                 {diff.notableAdds.slice(0, 3).map((move, i) => (
-                  <li key={`${move.teamId}-${i}`} className="truncate">
+                  <li key={`${move.teamId}-${i}`} className="wrap-anywhere">
                     <Link href={teamPath(move.teamId)} className="font-semibold text-navy hover:underline">
                       {team(move.teamId).abbrev}
                     </Link>{" "}
@@ -94,7 +94,7 @@ export function SinceUpdate() {
   ];
 
   return (
-    <Card title={`Since Week ${diff.week}`} action={<Link href="/moves" className="text-turf hover:underline">Full wire →</Link>} bodyClassName="p-0 sm:p-0">
+    <MoreStats title={`Since Week ${diff.week}`}>
       <div
         className={`grid divide-y divide-line md:divide-x md:divide-y-0 ${
           sections.length === 3 ? "md:grid-cols-3" : sections.length === 2 ? "md:grid-cols-2" : "md:grid-cols-1"
@@ -109,6 +109,6 @@ export function SinceUpdate() {
           </div>
         ))}
       </div>
-    </Card>
+    </MoreStats>
   );
 }

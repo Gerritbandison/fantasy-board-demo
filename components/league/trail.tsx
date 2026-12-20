@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
-import { getTeam, LEAGUE, type Team, type TeamWeek } from "@/lib/league";
+import { LEAGUE, type Team } from "@/lib/league";
 import { LEAGUE_AVG_BY_WEEK, median, TRAIL_RANGE } from "@/lib/stats";
-import { ResultChip } from "./ui";
 
 const W = 360;
 const H = 168;
@@ -163,66 +162,8 @@ export function TrailLegend({ focus, compare = "league" }: { focus: Team; compar
         {compare === "league" ? "League average" : compare.name}
       </span>
       <span className="text-slate-600">
-        {LEAGUE.provisionalLabel ? `Wk ${WEEKS} dot is live (${LEAGUE.provisionalLabel}).` : `Wk ${WEEKS} dot is final.`}
+        {LEAGUE.statusLabel} · Dashed lines show weekly projections.
       </span>
     </div>
-  );
-}
-
-/** Week-by-week results row: W/L, score, and opponent. Wraps cleanly into 5-col rows on narrow screens. */
-export function WeekStrip({ weeks, className }: { weeks: TeamWeek[]; className?: string }) {
-  return (
-    <ol className={cn("grid grid-cols-5 gap-1.5 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none", className)}>
-      {weeks.map((w) => {
-        const opp = getTeam(w.opponentId);
-        return (
-          <li
-            key={w.week}
-            className={cn(
-              "flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-1.5 ring-1",
-              w.provisional
-                ? "bg-warn-light/70 ring-warn-border"
-                : "bg-surface-subtle ring-line/90",
-            )}
-            title={`Week ${w.week} vs ${opp?.name}: ${w.result} ${w.pf}–${w.pa}${w.provisional ? `. Provisional, Week ${w.week} not final` : ""}`}
-          >
-            <span className="text-[11px] leading-none font-bold text-slate-600">W{w.week}</span>
-            <ResultChip result={w.result} />
-            <span className="font-display text-sm leading-none font-bold text-navy tabular-nums">{w.pf.toFixed(0)}</span>
-            <span className="max-w-full truncate text-[11px] leading-none font-semibold text-slate-600">{opp?.abbrev}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/** Compact sparkline for lists; same y-scale as ScoreTrail. */
-export function MiniTrail({ team, className }: { team: Team; className?: string }) {
-  const w = 120;
-  const h = 38;
-  const n = team.weekly.length;
-  const px = (i: number) => 4 + (i * (w - 8)) / Math.max(1, n - 1);
-  const py = (v: number) => 5 + ((TRAIL_RANGE.max - v) / (TRAIL_RANGE.max - TRAIL_RANGE.min)) * (h - 10);
-  const d = team.weekly.map((wk, i) => `${i ? "L" : "M"}${px(i).toFixed(1)},${py(wk.pf).toFixed(1)}`).join(" ");
-  const area = `${d} L${px(n - 1).toFixed(1)},${h - 3} L${px(0).toFixed(1)},${h - 3} Z`;
-  const avg = LEAGUE_SERIES.map((p, i) => `${i ? "L" : "M"}${px(i).toFixed(1)},${py(p.v).toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={cn("block h-9 w-28 shrink-0", className)} role="img" aria-label={`${team.abbrev} weekly points trend`}>
-      <path d={area} fill={team.color} fillOpacity="0.09" />
-      <path d={avg} fill="none" stroke="#94a3b8" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="2 2" />
-      <path d={d} fill="none" stroke={team.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-      {team.weekly.map((wk, i) => (
-        <circle
-          key={wk.week}
-          cx={px(i)}
-          cy={py(wk.pf)}
-          r="2.4"
-          fill={wk.result === "W" ? team.color : "white"}
-          stroke={wk.result === "W" ? "white" : "#b91c1c"}
-          strokeWidth="1.25"
-        />
-      ))}
-    </svg>
   );
 }

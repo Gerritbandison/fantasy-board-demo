@@ -1,15 +1,12 @@
 import {
   CHAMPIONS,
   GAMES,
-  LEAGUE,
   loserSide,
   MATCHUPS,
   STANDINGS,
   TEAMS,
   team,
   WEEKS_PLAYED,
-  winnerSide,
-  type Game,
   type Team,
 } from "./league.ts";
 
@@ -83,7 +80,7 @@ export function allPlay(teamId: number) {
     }
   }
   const games = wins + losses + ties;
-  return { wins, losses, ties, pct: games ? (wins + ties / 2) / games : 0, expectedWins: games ? (wins / games) * weeks.length : 0 };
+  return { wins, losses, ties, pct: games ? (wins + ties / 2) / games : 0, expectedWins: games ? ((wins + ties / 2) / games) * team(teamId).weekly.length : 0 };
 }
 
 const PF_ORDER = [...TEAMS].sort((a, b) => b.pointsFor - a.pointsFor).map((t) => t.id);
@@ -124,12 +121,6 @@ export function luck(teamId: number): Luck {
     winsOverExpected: t.wins - ap.expectedWins,
   };
 }
-
-export const LUCK_LABEL: { [l in LuckLabel]: { text: string; tone: string } } = {
-  lucky: { text: "Lucky", tone: "bg-amber-100 text-amber-800 ring-amber-300" },
-  even: { text: "Even", tone: "bg-slate-100 text-slate-600 ring-slate-200" },
-  unlucky: { text: "Unlucky", tone: "bg-sky-100 text-sky-800 ring-sky-300" },
-};
 
 export function closeGameRecord(teamId: number) {
   const close = team(teamId).weekly.filter((w) => Math.abs(w.pf - w.pa) < CLOSE_GAME_MARGIN);
@@ -190,10 +181,15 @@ export interface H2HCell {
   won: boolean;
 }
 
-/** 2026 head-to-head results keyed `${rowTeam}-${colTeam}`. */
+/** Most recent head-to-head results keyed `${rowTeam}-${colTeam}`. */
 export const H2H = (() => {
   const m = new Map<string, H2HCell>();
-  for (const s of ALL_SCORES) m.set(`${s.teamId}-${s.oppId}`, { week: s.week, score: s.score, oppScore: s.oppScore, won: s.won });
+  for (const s of ALL_SCORES) {
+    const key = `${s.teamId}-${s.oppId}`;
+    if ((m.get(key)?.week ?? 0) < s.week) {
+      m.set(key, { week: s.week, score: s.score, oppScore: s.oppScore, won: s.won });
+    }
+  }
   return m;
 })();
 
@@ -274,10 +270,4 @@ export function championSeedSummary() {
   return { seeds, modeSeed, modeCount, total: seeds.length, topSeedWins };
 }
 
-export function gameLabel(g: Game) {
-  return { winner: winnerSide(g), loser: loserSide(g) };
-}
-
 export const SEASONS_WITH_HISTORY = [...new Set(TEAMS.flatMap((t) => t.history.seasons.map((s) => s.season)))].sort((a, b) => a - b);
-
-export const CURRENT_SEASON = LEAGUE.season;

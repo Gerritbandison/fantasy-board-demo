@@ -138,8 +138,42 @@ test("a live 0-0 game is not classified as an upset and carries no bracket instr
   });
   assert.equal(classifyGame(game), "result");
   const line = resultCallout(game);
-  assert.match(line, /Favorite is favored by 21\.5, 133\.5 to 112/);
+  assert.match(line, /tied/i);
+  assert.match(line, /weekly projection/i);
+  assert.match(line, /21\.5/);
   assert.doesNotMatch(line, /bracket stays only/);
+});
+
+test("a live lead is not a final, even when the favorite is down big", () => {
+  const game = base({ state: "live", left: { ...base().left, points: 0 } });
+  assert.equal(classifyGame(game), "result");
+  assert.match(resultCallout(game), /Away leads by 100/);
+  assert.doesNotMatch(gameCommentary(game).lines.join(" "), /won|lost|collapse/);
+});
+
+test("missing or level weekly projections never invent a favorite or a final", () => {
+  for (const projected of [null, 105]) {
+    const game = base({ left: { ...base().left, points: 90, projected } });
+    assert.equal(classifyGame(game), "result");
+    assert.match(resultCallout(game), /Away won by 10/);
+    assert.doesNotMatch(resultCallout({ ...game, state: "projected" }), /favored|won/);
+    assert.doesNotMatch(resultCallout({ ...game, state: "live" }), /favored|won/);
+  }
+});
+
+test("a tied final declares no winner and tiny margins stay visible", () => {
+  const game = base({ left: { ...base().left, points: 100 } });
+  assert.match(resultCallout(game), /tied/i);
+  assert.doesNotMatch(gameCommentary(game).lines.join(" "), /won|lost|favored/);
+  assert.match(resultCallout({ ...game, left: { ...game.left, points: 100.01 } }), /0\.01/);
+});
+
+test("an upset can happen even when the favorite beats its projection", () => {
+  const game = base({ right: { ...base().right, points: 126 }, left: { ...base().left, points: 125 } });
+  const copy = gameCommentary(game).lines.join(" ");
+  assert.match(copy, /^126/);
+  assert.match(copy, /5\.0 (over|above)/);
+  assert.doesNotMatch(copy, /missed|below/);
 });
 
 test("generated lines stay on the performance and carry no emoji", () => {

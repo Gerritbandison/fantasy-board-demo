@@ -138,7 +138,7 @@ export const SEASONS_LABEL = FIRST_SEASON === TRADE_SEASON ? String(TRADE_SEASON
 /** Past-season points calls: an edge under `evenUnder` is even, `lopsidedFrom` or more is lopsided. */
 export const PAST_GRADING = file.meta.pastSeasons;
 /** Player-point window for the graded deals. Week 8 box scores are final, but this file does not have those player lines. */
-export const POINTS_THROUGH = file.meta.pointsThrough ?? "Player points through Week 7";
+export const POINTS_THROUGH = file.meta.pointsThrough ?? "Post-trade player points";
 export const COUNTS = {
   accepted: file.trades.length,
   pickSwaps: file.trades.filter((t) => t.playersMoved === 0).length,

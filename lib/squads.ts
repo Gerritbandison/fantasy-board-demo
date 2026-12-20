@@ -1,27 +1,16 @@
 import weekRaw from "../data/squad-week-points.json" with { type: "json" };
 import { formatRecord, LEAGUE, TEAMS, type Player, type Team } from "./league.ts";
-import { teamBriefs, type TeamBrief } from "./scenario-sim.ts";
-import { scenarioSetup } from "./scenarios.ts";
 import { canonicalSlot } from "./roster-board.ts";
-
-/**
- * Who has the best squad among the Week 14 contenders, from recent form only.
- * Season totals stay on the player row and never enter the rank.
- * Nothing here is a projection, an odds figure, or a guess.
- */
-
-export const CONTENDER_IDS = [1, 2, 3, 5, 8] as const;
 
 export const SQUAD_METHOD =
   "Rank is the best healthy lineup's recent form, plus the recent form of the best backup quarterback, running back, receiver, and tight end, with a missing backup counting as zero.";
 
 export const LINEUP_RULE =
-  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. Form counts the last three weeks twice and the last five weeks once, using only weeks the player was on that roster. A zero is a zero. Rising means the last three weeks beat the two weeks before them by at least 2 points a game.";
+  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Byes, suspensions, out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. Form counts the last three weeks twice and the last five weeks once, using only weeks the player was on that roster. A zero is a zero. Rising means the last three weeks beat the two weeks before them by at least 2 points a game.";
 
 /** A last-3 average this far above or below the prior weeks is a trend. */
 export const TREND_GAP = 2;
 
-const RECENT_WEEKS = [9, 10, 11, 12, 13] as const;
 const SLOT_ORDER = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "K", "D/ST"] as const;
 const COMPARE_KEYS = ["QB", "RB1", "RB2", "WR1", "WR2", "TE", "FLEX", "K", "D/ST"] as const;
 const BENCH_POSITIONS = ["QB", "RB", "WR", "TE"] as const;
@@ -70,8 +59,6 @@ export interface SquadSide {
   abbrev: string;
   color: string;
   record: string;
-  /** Wins-math label. Null when the team is not in the scenario file. */
-  race?: string;
   players: SquadPlayer[];
   /** Best healthy lineup by recent form. */
   lineup: LineupSlot[];
@@ -119,8 +106,6 @@ export interface SquadReport {
   priorWeeks: number[];
   seasonAsOf: string;
   recentAsOf: string;
-  /** This pull has no per-player rest-of-season projections, so the page does not show any. */
-  projectionNote: string;
   squads: SquadSide[];
   compare: SlotCompare[];
 }
@@ -136,8 +121,8 @@ export function squadPoints(value: number) {
   return value.toFixed(2);
 }
 
-export function canStart(player: { slot: string; status?: string | null }) {
-  if (canonicalSlot(player.slot) === "IR") return false;
+export function canStart(player: { slot: string; status?: string | null; onBye?: boolean; group?: RosterGroup }) {
+  if (player.onBye || player.group === "ir" || canonicalSlot(player.slot) === "IR") return false;
   if (player.status && UNSTARTABLE.has(player.status)) return false;
   return true;
 }
@@ -192,32 +177,6 @@ function positionGroup(position: string) {
   return null;
 }
 
-function combinations<T>(items: T[], count: number): T[][] {
-  if (count === 0) return [[]];
-  if (count > items.length) return [];
-  const out: T[][] = [];
-  const walk = (start: number, chosen: T[]) => {
-    if (chosen.length === count) {
-      out.push([...chosen]);
-      return;
-    }
-    for (let index = start; index <= items.length - (count - chosen.length); index += 1) {
-      chosen.push(items[index]);
-      walk(index + 1, chosen);
-      chosen.pop();
-    }
-  };
-  walk(0, []);
-  return out;
-}
-
-function skillFits(runningBacks: number, receivers: number, tightEnds: number) {
-  if (runningBacks > 3 || receivers > 3 || tightEnds > 2) return false;
-  if (runningBacks + receivers + tightEnds > 6) return false;
-  const flex = Math.max(0, runningBacks - 2) + Math.max(0, receivers - 2) + Math.max(0, tightEnds - 1);
-  return flex <= 1;
-}
-
 function byRate(rate: (player: SquadPlayer) => number) {
   return (left: SquadPlayer, right: SquadPlayer) => rate(right) - rate(left) || left.name.localeCompare(right.name) || left.id.localeCompare(right.id);
 }
@@ -252,37 +211,8 @@ export function bestLineup(players: SquadPlayer[], rateOf: (player: SquadPlayer)
   const receivers = usable.filter((player) => positionGroup(player.position) === "WR");
   const ends = usable.filter((player) => positionGroup(player.position) === "TE");
 
-  let bestTotal = 0;
-  let bestNames = "";
-  let bestCount = -1;
-  let bestSkill: { slot: string; player: SquadPlayer }[] = [];
-
-  const backChoices = [0, 1, 2, 3].flatMap((count) => combinations(backs, count));
-  const receiverChoices = [0, 1, 2, 3].flatMap((count) => combinations(receivers, count));
-  const endChoices = [0, 1, 2].flatMap((count) => combinations(ends, count));
-
-  for (const backSet of backChoices) {
-    for (const receiverSet of receiverChoices) {
-      for (const endSet of endChoices) {
-        if (!skillFits(backSet.length, receiverSet.length, endSet.length)) continue;
-        const chosen = [...backSet, ...receiverSet, ...endSet];
-        const total = chosen.reduce((sum, player) => sum + rate(player), 0);
-        const names = chosen
-          .map((player) => player.name)
-          .sort()
-          .join("|");
-        const better =
-          total > bestTotal + 1e-9 ||
-          (Math.abs(total - bestTotal) <= 1e-9 && (chosen.length > bestCount || (chosen.length === bestCount && names < bestNames)));
-        if (!better) continue;
-        bestTotal = total;
-        bestNames = names;
-        bestCount = chosen.length;
-        bestSkill = placeSkill(backSet, receiverSet, endSet, rate);
-      }
-    }
-  }
-
+  // Fill the required positions first, then take the best remaining FLEX.
+  const bestSkill = placeSkill(backs, receivers, ends, rate);
   const quarterback = bestSingleton(usable, "QB", rate);
   const kicker = bestSingleton(usable, "K", rate);
   const defense = bestSingleton(usable, "DST", rate);
@@ -367,13 +297,6 @@ export function compareLineups(
   });
 }
 
-function raceLabel(fate: TeamBrief["fate"] | undefined) {
-  if (fate === "clinched") return "Already in";
-  if (fate === "alive") return "Still in it";
-  if (fate === "eliminated") return "Out";
-  return undefined;
-}
-
 function injuredPlayers(players: SquadPlayer[]) {
   return players.filter((player) => player.status && player.status !== "Active");
 }
@@ -424,7 +347,7 @@ export function squadRoast(
     return `${record}. Best squad on recent form: ${form}${word ? `, and the lineup is ${word}` : ""}.`;
   }
   if (row.rank === field.length) {
-    return `${record}. Last of these five. Recent lineup ${form}${word ? `, ${word}` : ""}.`;
+    return `${record}. Last in this group. Recent lineup ${form}${word ? `, ${word}` : ""}.`;
   }
   return `${record}. Recent lineup ${form}. Last three weeks ${recent}${word ? `, ${word}` : ""}.`;
 }
@@ -435,7 +358,6 @@ export interface SquadSource {
   abbrev: string;
   color: string;
   record: string;
-  race?: string;
   players: SquadPlayer[];
 }
 
@@ -494,7 +416,7 @@ function toSquadPlayer(teamId: number, player: Player, group: RosterGroup): Squa
   };
 }
 
-function fromTeam(team: Team, race?: string): SquadSource {
+function fromTeam(team: Team): SquadSource {
   const groups: RosterGroup[] = ["starters", "bench", "ir"];
   return {
     id: team.id,
@@ -502,7 +424,6 @@ function fromTeam(team: Team, race?: string): SquadSource {
     abbrev: team.abbrev,
     color: team.color,
     record: formatRecord(team),
-    race,
     players: groups.flatMap((group) => team.roster[group].map((player) => toSquadPlayer(team.id, player, group))),
   };
 }
@@ -511,13 +432,8 @@ let cached: SquadReport | null = null;
 
 export function squadReport(): SquadReport {
   if (cached) return cached;
-  const briefs = new Map(teamBriefs(scenarioSetup()).map((row) => [row.id, row.fate]));
-  const sources = CONTENDER_IDS.map((id) => {
-    const team = TEAMS.find((row) => row.id === id);
-    if (!team) throw new Error(`Contender team ${id} is not in the league file`);
-    return fromTeam(team, raceLabel(briefs.get(id)));
-  });
-  const weeks = weekFile.meta.weeks.length ? weekFile.meta.weeks : [...RECENT_WEEKS];
+  const sources = TEAMS.filter((team) => weekFile.teams[String(team.id)]).map(fromTeam);
+  const weeks = formWindows(weekFile.meta.weeks).last5;
   const { last5, last3, prior } = formWindows(weeks);
   const squads = rankSquads(sources, weeks);
   cached = {
@@ -529,7 +445,6 @@ export function squadReport(): SquadReport {
     priorWeeks: prior,
     seasonAsOf: LEAGUE.generatedAt,
     recentAsOf: weekFile.meta.pulledAt,
-    projectionNote: "This pull has no per-player projections for weeks 15–17.",
     squads,
     compare: compareLineups(squads, last3, last5, prior),
   };

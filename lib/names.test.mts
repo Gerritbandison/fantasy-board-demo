@@ -47,6 +47,7 @@ function walkNames(value: unknown, path: string, hits: string[]) {
 test("team 7 renders ESPN's name, and the abbreviation follows ESPN when it is not MAYE", () => {
   assert.equal(franchiseName(USER_TEAM_ID, "Maye Day", TEAM_7_ESPN_NAME), TEAM_7_ESPN_NAME);
   assert.equal(franchiseName(USER_TEAM_ID, TEAM_7_ESPN_NAME, TEAM_7_ESPN_NAME), TEAM_7_ESPN_NAME);
+  assert.equal(franchiseName(USER_TEAM_ID, "Maye Day"), TEAM_7_ESPN_NAME);
   assert.equal(cleanName(TEAM_7_ESPN_NAME), TEAM_7_ESPN_NAME);
   assert.equal(franchiseAbbrev(USER_TEAM_ID, "MAYE", "GOD"), "GOD");
   assert.equal(franchiseAbbrev(USER_TEAM_ID, "MAYE", "MAYE"), "MAYE");

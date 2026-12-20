@@ -7,7 +7,7 @@ export function roastMatchesScoreboard(
   boardAway: number | null | undefined,
 ) {
   if (boardHome == null || boardAway == null) return false;
-  return Math.abs(cardHome - boardHome) < 0.02 && Math.abs(cardAway - boardAway) < 0.02;
+  return cardHome.toFixed(2) === boardHome.toFixed(2) && cardAway.toFixed(2) === boardAway.toFixed(2);
 }
 
 export function normalizeRoastText(text: string) {

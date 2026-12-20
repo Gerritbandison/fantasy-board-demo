@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import weekRaw from "../data/squad-week-points.json" with { type: "json" };
-import { team } from "./league.ts";
+import { TEAMS, team } from "./league.ts";
 import { hasOtherRawName } from "./names.ts";
 import {
-  CONTENDER_IDS,
   bestLineup,
   canStart,
   lineupTotal,
@@ -151,26 +150,37 @@ test("form double-counts the last three weeks, and a one-week sample can start",
   assert.equal(row.score, row.formTotal + row.benchAverage);
 });
 
-test("the live report ranks the five contenders on roster facts only", () => {
+test("a bye, IR or a suspension cannot fill a lineup or backup slot", () => {
+  const unavailable = [
+    { ...player({ name: "Bye", position: "QB", weeks: { "1": 40 } }), onBye: true },
+    player({ name: "IR", group: "ir", position: "QB", slot: "Bench", weeks: { "1": 30 } }),
+    player({ name: "Suspended", position: "QB", status: "Suspended", weeks: { "1": 20 } }),
+  ];
+  const [squad] = rankSquads([source({ id: 1, name: "Alpha", players: unavailable })], [1]);
+  assert.equal(squad.score, 0);
+  assert.equal(squad.benchCounted, 0);
+});
+
+test("the live report ranks the current sample on roster facts only", () => {
   const report = squadReport();
+  const sampled = TEAMS.filter((t) => Object.hasOwn(weekRaw.teams, t.id));
   assert.deepEqual(
-    [...report.squads.map((squad) => squad.name)].sort(),
-    ["Bibi's Boys", "Chewy's Warriors", "Dimes McSorley", "Easy Peasy Lemon Squeezy", "Jahmyr I Go Again"],
+    report.squads.map((squad) => squad.name).sort(),
+    sampled.map((t) => t.name).sort(),
   );
   assert.deepEqual(
     report.squads.map((squad) => squad.rank),
-    [1, 2, 3, 4, 5],
+    sampled.map((_, i) => i + 1),
   );
   for (let index = 1; index < report.squads.length; index += 1) {
     assert.ok(report.squads[index].score <= report.squads[index - 1].score);
   }
-  assert.equal(report.recentWeeks.join(","), "9,10,11,12,13");
+  assert.deepEqual(report.recentWeeks, [...weekRaw.meta.weeks].sort((a, b) => a - b).slice(-5));
   assert.match(report.method, /recent form/);
   assert.match(report.method, /missing backup counting as zero/);
-  assert.doesNotMatch(`${report.method} ${report.lineupRule} ${report.projectionNote}`, /season|odds|percent|probability/i);
-  assert.match(report.projectionNote, /no per-player projections/);
+  assert.doesNotMatch(`${report.method} ${report.lineupRule}`, /season|odds|percent|probability/i);
 
-  for (const id of CONTENDER_IDS) {
+  for (const { id } of sampled) {
     const franchise = team(id);
     const squad = report.squads.find((row) => row.id === id);
     assert.ok(squad);
@@ -191,21 +201,19 @@ test("the live report ranks the five contenders on roster facts only", () => {
     assert.ok(squad.trend === null || squad.trend === "rising" || squad.trend === "steady" || squad.trend === "falling");
   }
 
-  const chase = report.squads.find((squad) => squad.id === 1)?.players.find((row) => row.name === "Ja'Marr Chase");
-  const gibbs = report.squads.find((squad) => squad.id === 2)?.players.find((row) => row.name === "Jahmyr Gibbs");
-  assert.equal(squadPoints(recentSample(chase?.weeks, report.recentWeeks)?.average ?? 0), "21.08");
-  assert.equal(squadPoints(recentSample(gibbs?.weeks, report.recentWeeks)?.average ?? 0), "31.42");
+  const samples: Record<string, Record<string, Record<string, number>>> = weekRaw.teams;
+  for (const squad of report.squads) {
+    for (const row of squad.players) assert.deepEqual(row.weeks, samples[squad.id][row.id] ?? {});
+  }
 
   const packed = JSON.stringify(report);
   assert.equal(hasOtherRawName(packed), false);
   assert.doesNotMatch(packed, /playoffOdds|winProb|title odds/i);
-  assert.equal(weekRaw.meta.weeks.join(","), "9,10,11,12,13");
-  for (const key of Object.keys(weekRaw.teams)) assert.ok(CONTENDER_IDS.includes(Number(key) as (typeof CONTENDER_IDS)[number]));
 
   const qb = report.compare.find((row) => row.key === "QB");
-  assert.equal(qb?.cells.length, 5);
+  assert.equal(qb?.cells.length, sampled.length);
   const leader = qb?.cells.filter((cell) => cell.leads) ?? [];
-  assert.ok(leader.length >= 1);
   const best = Math.max(...(qb?.cells.map((cell) => cell.rate ?? Number.NEGATIVE_INFINITY) ?? []));
+  assert.equal(leader.length > 0, Number.isFinite(best));
   assert.ok(leader.every((cell) => cell.rate === best));
 });

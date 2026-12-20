@@ -1,6 +1,7 @@
 import { showProjectionBracket } from "@/lib/score-display";
 import { cn } from "@/lib/utils";
-import { formatPoints, type MatchupSide, type MatchupState } from "@/lib/league";
+import { injuryBadge } from "@/lib/roster-board";
+import { type MatchupSide, type MatchupState } from "@/lib/league";
 
 const SLOT_STYLES: { [slot: string]: string } = {
   QB: "bg-rose-50 text-rose-800 ring-rose-200",
@@ -29,59 +30,16 @@ export function SlotChip({ slot, className }: { slot: string; className?: string
 }
 
 export function StateBadge({ state, onDark = false, className }: { state: MatchupState; onDark?: boolean; className?: string }) {
-  if (state === "live") {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-          onDark
-            ? "bg-emerald-500/20 text-emerald-200 ring-emerald-400/35"
-            : "bg-turf-light text-turf-dark ring-turf-border",
-          className,
-        )}
-      >
-        <span className={cn("size-1.5 rounded-full animate-pulse", onDark ? "bg-emerald-300" : "bg-turf")} aria-hidden />
-        In progress
-      </span>
-    );
-  }
-  if (state === "final") {
-    return (
-      <span
-        className={cn(
-          "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-          onDark ? "bg-white/15 text-white ring-white/20" : "bg-navy text-white ring-navy",
-          className,
-        )}
-      >
-        Final
-      </span>
-    );
-  }
+  const live = state === "live";
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider uppercase ring-1 ring-inset",
-        onDark ? "bg-white/10 text-white/85 ring-white/15" : "bg-surface-muted text-slate-600 ring-line",
-        className,
-      )}
-    >
-      Projected
+    <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold",
+      onDark ? live ? "text-emerald-300" : "text-white/80" : live ? "text-turf" : "text-slate-600", className)}>
+      {live && <span aria-hidden className="size-1.5 rounded-full bg-current" />}
+      {live ? "Live" : state === "projected" ? "Pregame · projected" : "Final"}
     </span>
   );
 }
 
-const STATUS: { [status: string]: string } = {
-  Questionable: "Q",
-  Doubtful: "D",
-  Out: "O",
-  IR: "IR",
-  PUP: "PUP",
-  Suspension: "SUS",
-  Suspended: "SUS",
-};
-
-/** Live total with the projected final in brackets, or the projection alone before kickoff. */
 export function ScoreReadout({
   side,
   state,
@@ -93,13 +51,13 @@ export function ScoreReadout({
   className?: string;
   bracketClassName?: string;
 }) {
-  const live = state !== "projected";
+  const value = state === "projected" ? side.projected : side.points;
   return (
-    <span className={cn("inline-flex items-baseline gap-1.5 tabular-nums", className)}>
-      <span>{live ? formatPoints(side.points ?? 0) : side.projected != null ? side.projected.toFixed(1) : "—"}</span>
-      {showProjectionBracket(state, side.points ?? null, side.projected ?? null) && (
-        <span className={cn("font-sans text-xs font-semibold tracking-normal tabular-nums", bracketClassName)}>
-          [{side.projected?.toFixed(1)}]
+    <span className={cn("inline-flex flex-col items-end gap-1 leading-none whitespace-nowrap tabular-nums", className)}>
+      <span>{state === "projected" && <span className="sr-only">Projection: </span>}{value?.toFixed(2) ?? "—"}</span>
+      {showProjectionBracket(state, side.projected ?? null) && (
+        <span className={cn("font-sans text-xs font-semibold tracking-normal", bracketClassName)}>
+          Proj. {side.projected?.toFixed(2)}
         </span>
       )}
     </span>
@@ -108,7 +66,7 @@ export function ScoreReadout({
 
 export function StatusChip({ status }: { status?: string }) {
   if (!status || status === "Active") return null;
-  const short = STATUS[status] ?? status;
+  const short = injuryBadge(status);
   const warn = status === "Questionable";
   return (
     <span

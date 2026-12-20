@@ -4,7 +4,6 @@
   display: grid;
   gap: var(--gap);
   padding: 1rem 1.5rem 1.25rem 0.75rem;
-  background: radial-gradient(ellipse closest-side at 50% 85%, #28426988, transparent);
 }
 
 .semi,
@@ -108,7 +107,6 @@
     --gap: clamp(2rem, 4vw, 3.5rem);
     grid-template-columns: 1fr 0.8fr 1fr;
     align-items: center;
-    background: radial-gradient(ellipse closest-side at 50% 40%, #30496baa, transparent);
   }
 
   .final {

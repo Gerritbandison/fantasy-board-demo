@@ -226,7 +226,7 @@ export function RosterBoard({
 
   return (
     <Card title={`Week ${week} lineup`} action={countSummary} bodyClassName="p-0 sm:p-0">
-      <div className="grid gap-2.5 bg-surface-subtle/45 px-3 py-3 md:hidden">
+      <div className="grid gap-2.5 bg-surface-subtle/45 px-3 py-3 lg:hidden">
         <p className="px-1 font-display text-xs font-bold tracking-[0.1em] text-navy uppercase">Starters</p>
         <ul className="grid gap-2">
           {starterRows.map((row) => (
@@ -255,7 +255,7 @@ export function RosterBoard({
         )}
       </div>
 
-      <div className="hidden overflow-x-auto md:block">
+      <div className="hidden lg:block">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-line bg-surface-subtle text-[11px] font-bold tracking-wider text-slate-600 uppercase">

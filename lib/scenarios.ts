@@ -8,10 +8,10 @@ export { scenarioDescription };
 /** The scenario board. Records and points come from the playoff file, which matches the league pull. */
 export function scenarioSetup(): ScenarioSetup {
   const scenarioWeek = PLAYOFF_MODEL.currentWeek ?? PLAYOFF_MODEL.regularSeasonWeeks;
-  const games = PLAYOFF_MODEL.games.filter((game) => game.week === scenarioWeek && game.counted !== true);
+  const games = PLAYOFF_MODEL.games.filter((game) => game.week <= PLAYOFF_MODEL.regularSeasonWeeks && game.week === scenarioWeek && game.counted !== true);
   const teams = PLAYOFF_MODEL.teams.map((row) => {
     const leagueTeam = team(row.id);
-    const played = leagueTeam.weekly.filter((week) => !week.provisional && week.week < scenarioWeek);
+    const played = leagueTeam.weekly.filter((week) => !week.provisional && week.week <= PLAYOFF_MODEL.regularSeasonWeeks && week.week < scenarioWeek);
     const pairing = games.find((game) => game.homeId === row.id || game.awayId === row.id);
     const espnProj = pairing == null ? 0 : pairing.homeId === row.id ? pairing.homeProj : pairing.awayProj;
     return {
@@ -32,7 +32,7 @@ export function scenarioSetup(): ScenarioSetup {
   });
   const playedWeeks = PLAYOFF_MODEL.teams.flatMap((row) =>
     team(row.id)
-      .weekly.filter((week) => !week.provisional && week.week < scenarioWeek)
+      .weekly.filter((week) => !week.provisional && week.week <= PLAYOFF_MODEL.regularSeasonWeeks && week.week < scenarioWeek)
       .map((week) => week.week),
   );
   const throughWeek = playedWeeks.length ? Math.max(...playedWeeks) : scenarioWeek - 1;

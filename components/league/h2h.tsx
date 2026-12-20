@@ -299,7 +299,7 @@ export function TeamHeadToHead({ teamId }: { teamId: number }) {
                     <td className="py-2.5 pr-2 pl-4 sm:pl-5">
                       <Link href={teamPath(s.opponentId)} className="flex min-w-0 items-center gap-2 hover:underline">
                         <TeamAvatar teamId={s.opponentId} size="xs" />
-                        <span className="min-w-0 truncate font-medium text-navy">{team(s.opponentId).name}</span>
+                        <span className="min-w-0 wrap-anywhere font-medium text-navy">{team(s.opponentId).name}</span>
                         {tag === "snack" && <Cookie className="size-3.5 shrink-0 text-turf" aria-label="Easiest opponent" />}
                         {tag === "nemesis" && <Zap className="size-3.5 shrink-0 text-loss" aria-label="Nemesis" />}
                       </Link>
@@ -732,8 +732,22 @@ function RivalryHeatmap() {
   const order = STANDINGS.map((t) => t.id).filter((id) => H2H_TEAM_IDS.includes(id));
   return (
     <Card title="Rivalry heatmap" action="Row vs column">
-      <div className="-mx-1 overflow-x-auto px-1 pb-1">
-        <table className="w-full min-w-[30rem] border-separate border-spacing-1 text-center">
+      <div className="divide-y divide-line md:hidden">
+        {order.map((id) => (
+          <details key={id} className="py-3">
+            <summary className="font-semibold text-navy">{team(id).name}</summary>
+            {order.filter((other) => id !== other).map((other) => {
+              const series = seriesBetween(id, other);
+              return <Link key={other} href={teamPath(other)} className="mt-2 flex items-center justify-between gap-3 text-sm">
+                {team(other).name}
+                <b className="shrink-0 rounded px-2 py-1" style={series ? heat(series.winPct) : undefined}>{series ? record(series) : "—"}</b>
+              </Link>;
+            })}
+          </details>
+        ))}
+      </div>
+      <div className="hidden md:block">
+        <table className="w-full table-fixed border-separate border-spacing-1 text-center">
           <thead>
             <tr>
               <th className="sticky left-0 z-10 bg-white" />

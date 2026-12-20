@@ -12,6 +12,12 @@ export function unknownLeaguePath(pathname: string) {
     return false;
   }
   const matchup = pathname.match(/^\/matchups\/([^/]+)\/?$/);
-  if (matchup) return getMatchup(decodeURIComponent(matchup[1])) == null;
+  if (matchup) {
+    try {
+      return getMatchup(decodeURIComponent(matchup[1])) == null;
+    } catch {
+      return true;
+    }
+  }
   return false;
 }

@@ -1,17 +1,13 @@
 import raw from "../data/league-all-teams.json" with { type: "json" };
 import { GAMES, LEAGUE, STANDINGS, formatPoints, formatRecord, type Game, type Player, type Team } from "./league.ts";
 import { playoffName } from "./names.ts";
-import { matchupState, type WeekGame } from "./week-state.ts";
+import { FINALS, SEMIS, matchupState, scoredGame, type WeekGame } from "./week-state.ts";
 
-export const SEMIS = 15;
-export const FINALS = SEMIS + 1;
+export { SEMIS, FINALS };
 
 export interface PlayoffGame extends WeekGame {
-  matchupPeriod?: number;
-  scoringPeriods?: number[];
   homeSeed?: number;
   awaySeed?: number;
-  playoffTierType?: string;
 }
 
 function entrant(team: Team, seed: number) {
@@ -31,15 +27,12 @@ function entrant(team: Team, seed: number) {
 type Entrant = ReturnType<typeof entrant>;
 
 function contest(a: Entrant, b: Entrant, game?: PlayoffGame) {
+  const scores = game && scoredGame(game);
   const side = (team: Entrant) => {
-    const home = game?.homeTeamId === team.id;
-    return {
-      team,
-      points: (home ? game?.homeCurrentPoints : game?.awayCurrentPoints) ?? undefined,
-      projected: (home ? game?.homeProjected : game?.awayProjected) ?? undefined,
-    };
+    const score = game?.homeTeamId === team.id ? scores?.home : scores?.away;
+    return { team, points: score?.points, projected: score?.projected };
   };
-  const state = game ? matchupState(game) : "projected";
+  const state = scores?.state ?? "projected";
   // ESPN decides the entire matchup period, including tiebreaks. A lead or
   // the end of an individual NFL scoring week does not decide the series.
   const decision = game?.winner?.toUpperCase();

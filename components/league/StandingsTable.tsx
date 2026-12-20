@@ -9,19 +9,13 @@ export interface StandingsRowData {
   name: string;
   abbrev: string;
   color: string;
-  owner?: string;
-  isUser: boolean;
   rank: number;
   record: string;
-  wins: number;
   pointsFor: number;
   pointsAgainst: number;
   diff: number;
-  pfRank: number;
   allPlayRecord: string;
   allPlayPct: number;
-  luckLabel: "lucky" | "even" | "unlucky";
-  luckText: string;
   luckDelta: number;
 }
 
@@ -36,27 +30,8 @@ const SORTS: { key: SortKey; label: string; defaultDir: "asc" | "desc" }[] = [
   { key: "luck", label: "Luck", defaultDir: "desc" },
 ];
 
-const LUCK_TONES: Record<StandingsRowData["luckLabel"], string> = {
-  lucky: "bg-gold-light text-gold-ink ring-gold-border",
-  even: "bg-surface-muted text-slate-700 ring-line",
-  unlucky: "bg-sky-50 text-sky-800 ring-sky-200",
-};
-
-function LuckPill({ row, compact }: { row: StandingsRowData; compact?: boolean }) {
-  const delta = row.luckDelta > 0 ? `+${row.luckDelta}` : `−${Math.abs(row.luckDelta)}`;
-  return (
-    <span
-      title={`Points-for rank ${row.pfRank}, standings rank ${row.rank}`}
-      className={cx(
-        "inline-flex h-6 items-center gap-1 rounded-md px-2 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
-        LUCK_TONES[row.luckLabel],
-      )}
-    >
-      <span className={cx(compact && row.luckDelta !== 0 && "max-sm:hidden")}>{row.luckText}</span>
-      {row.luckDelta !== 0 && <span className="font-bold tabular-nums">{delta}</span>}
-      {!compact && <span className="font-medium opacity-85">· PF #{row.pfRank}</span>}
-    </span>
-  );
+function signed(n: number) {
+  return n > 0 ? `+${n}` : String(n);
 }
 
 export function StandingsTable({
@@ -68,7 +43,6 @@ export function StandingsTable({
 }) {
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [dir, setDir] = useState<"asc" | "desc">("asc");
-  const maxPf = useMemo(() => Math.max(...rows.map((r) => r.pointsFor), 1), [rows]);
 
   function toggleSort(next: SortKey) {
     if (next === sortKey) {
@@ -88,7 +62,7 @@ export function StandingsTable({
       else if (sortKey === "pa") cmp = a.pointsAgainst - b.pointsAgainst;
       else if (sortKey === "diff") cmp = a.diff - b.diff;
       else if (sortKey === "allPlay") cmp = a.allPlayPct - b.allPlayPct || a.pointsFor - b.pointsFor;
-      else if (sortKey === "luck") cmp = a.luckDelta - b.luckDelta || a.rank - b.rank;
+      else if (sortKey === "luck") cmp = a.luckDelta - b.luckDelta;
       return cmp * mult || a.rank - b.rank;
     });
   }, [dir, rows, sortKey]);
@@ -97,75 +71,42 @@ export function StandingsTable({
   const arrow = (key: SortKey) => (sortKey !== key ? "" : dir === "asc" ? " ↑" : " ↓");
 
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(12,25,44,0.05)] ring-1 ring-line">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/80 bg-surface-subtle/75 px-4 py-2.5 sm:px-5">
-        <span className="font-display text-xs font-bold tracking-[0.1em] text-slate-600 uppercase">Sort by</span>
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Sort standings">
-          {SORTS.map((s) => {
-            const on = sortKey === s.key;
-            return (
-              <button
-                key={s.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggleSort(s.key)}
-                className={cx(
-                  "h-7 cursor-pointer rounded-md px-2.5 text-xs font-semibold",
-                  on ? "bg-navy text-white shadow-xs" : "bg-white text-slate-700 ring-1 ring-line hover:bg-surface-muted",
-                )}
-              >
-                {s.label}
-                {arrow(s.key)}
-              </button>
-            );
-          })}
-        </div>
+    <section className="rounded-xl bg-white">
+      <div className="flex items-center justify-between gap-2 border-b border-line p-4 text-sm font-semibold text-navy lg:hidden">
+        <select className="min-h-10 bg-transparent" aria-label="Sort standings by" value={sortKey}
+          onChange={(e) => toggleSort(e.target.value as SortKey)}>
+          {SORTS.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
+        </select>
+        <button type="button" onClick={() => toggleSort(sortKey)} className="min-h-10 text-turf">
+          {dir === "asc" ? "Ascending ↑" : "Descending ↓"}
+        </button>
       </div>
-
-      <ol className="divide-y divide-line sm:hidden" aria-label={caption}>
-        {sorted.map((t) => (
-          <li key={t.id} className={cx("flex items-start gap-3 px-4 py-3.5", t.isUser && "bg-turf-light/35")}>
-            <span
-              className={cx(
-                "mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold tabular-nums ring-1 ring-inset",
-                t.rank === 1 ? "bg-gold-light text-gold-ink ring-gold-border" : "bg-surface-muted text-slate-700 ring-line",
-              )}
-            >
-              {t.rank}
-            </span>
-            <span
-              className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-bold tracking-wide text-white ring-1 ring-black/10 ring-inset"
-              style={{ background: t.color }}
-              aria-hidden
-            >
-              {t.abbrev}
-            </span>
-            <div className="min-w-0 flex-1">
-              <Link href={`/teams/${t.id}`} className="block leading-tight font-semibold break-words text-navy hover:underline">
-                {t.name}
-              </Link>
-              <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                <span className="font-semibold text-navy">{t.pointsFor.toFixed(1)} PF</span>
-                <span> · {t.pointsAgainst.toFixed(1)} PA</span>
-                <span className={cx("font-semibold", t.diff >= 0 ? "text-turf" : "text-loss")}>
-                  {" "}
-                  · {t.diff >= 0 ? "+" : "−"}
-                  {Math.abs(t.diff).toFixed(1)}
+      <ol className="divide-y divide-line lg:hidden" aria-label={caption}>
+        {sorted.map((t) => {
+          const metric = {
+            rank: `${t.pointsFor.toFixed(1)} PF`,
+            pf: `${t.pointsFor.toFixed(1)} PF`,
+            pa: `${t.pointsAgainst.toFixed(1)} PA`,
+            diff: `${signed(Number(t.diff.toFixed(1)))} differential`,
+            allPlay: `${t.allPlayRecord} all-play`,
+            luck: `${signed(t.luckDelta)} luck`,
+          }[sortKey];
+          return (
+            <li key={t.id}>
+              <Link href={`/teams/${t.id}`} className="flex items-center gap-3 px-4 py-4">
+                <span className="w-5 shrink-0 text-center font-display text-lg font-bold text-slate-500">{t.rank}</span>
+                <span className="flex-1">
+                  <span className="block font-semibold leading-tight text-navy">{t.name}</span>
+                  <span className="text-sm text-slate-600">{metric}</span>
                 </span>
-              </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <LuckPill row={t} />
-                <span className="text-xs text-slate-500 tabular-nums">All-play {t.allPlayRecord}</span>
-              </div>
-            </div>
-            <span className="rounded-lg bg-surface-subtle px-2.5 py-1 font-display text-xl font-extrabold text-navy tabular-nums ring-1 ring-line">
-              {t.record}
-            </span>
-          </li>
-        ))}
+                <b className="shrink-0 font-display text-xl text-navy">{t.record}</b>
+              </Link>
+            </li>
+          );
+        })}
       </ol>
 
-      <table className="hidden w-full table-fixed border-collapse text-left sm:table">
+      <table className="hidden w-full table-fixed border-collapse text-left lg:table">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-line bg-surface-subtle text-[11px] font-bold tracking-wider text-slate-600 uppercase">
@@ -209,23 +150,8 @@ export function StandingsTable({
         </thead>
         <tbody className="divide-y divide-line">
           {sorted.map((t) => (
-            <tr
-              key={t.id}
-              className={cx(
-                "transition-colors hover:bg-surface-subtle/65",
-                t.isUser && "bg-turf-light/35 hover:bg-turf-light/50",
-              )}
-            >
-              <td className="py-3 pl-4 align-middle sm:pl-5">
-                <span
-                  className={cx(
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold tabular-nums ring-1 ring-inset",
-                    t.rank === 1 ? "bg-gold-light text-gold-ink ring-gold-border" : "bg-surface-muted text-slate-700 ring-line",
-                  )}
-                >
-                  {t.rank}
-                </span>
-              </td>
+            <tr key={t.id} className="hover:bg-surface-subtle">
+              <td className="py-4 pl-5 font-display text-lg font-bold text-slate-500">{t.rank}</td>
               <td className="py-3 pr-2 align-middle">
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -239,22 +165,12 @@ export function StandingsTable({
                     <Link href={`/teams/${t.id}`} className="block leading-tight font-semibold break-normal whitespace-normal text-navy hover:underline">
                       {t.name}
                     </Link>
-                    {t.owner && <span className="hidden text-xs text-slate-500 md:block">{t.owner}</span>}
-                    <span className={cx("text-xs font-medium md:hidden", t.diff >= 0 ? "text-turf" : "text-loss")}>
-                      {t.diff >= 0 ? "+" : "−"}
-                      {Math.abs(t.diff).toFixed(1)} diff
-                    </span>
                   </span>
                 </span>
               </td>
               <td className="py-3 text-right align-middle font-display text-xl font-extrabold text-navy tabular-nums">{t.record}</td>
               <td className="py-3 text-right align-middle">
-                <div className="inline-flex flex-col items-end">
-                  <span className="font-semibold text-navy tabular-nums">{t.pointsFor.toFixed(1)}</span>
-                  <span className="mt-1 hidden h-1.5 w-20 overflow-hidden rounded-full bg-surface-muted lg:block" aria-hidden>
-                    <span className="block h-full rounded-full" style={{ width: `${(t.pointsFor / maxPf) * 100}%`, background: t.color }} />
-                  </span>
-                </div>
+                {t.pointsFor.toFixed(1)}
               </td>
               <td className="py-3 text-right align-middle text-slate-600 tabular-nums">{t.pointsAgainst.toFixed(1)}</td>
               <td className={cx("hidden py-3 text-right align-middle font-semibold tabular-nums md:table-cell", t.diff >= 0 ? "text-turf" : "text-loss")}>
@@ -263,7 +179,7 @@ export function StandingsTable({
               </td>
               <td className="hidden py-3 text-right align-middle font-medium text-slate-600 tabular-nums md:table-cell">{t.allPlayRecord}</td>
               <td className="py-3 pr-4 text-right align-middle sm:pr-5">
-                <LuckPill row={t} compact />
+                {signed(t.luckDelta)}
               </td>
             </tr>
           ))}

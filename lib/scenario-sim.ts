@@ -109,64 +109,8 @@ export interface FeaturedFacts {
   lossRecord: { wins: number; losses: number };
 }
 
-export interface FeaturedStory extends FeaturedFacts {
-  seasonIfLoss: number;
-  espnIfLoss: number;
-  seasonIfWin: number;
-  espnIfWin: number;
-}
-
-export interface ScenarioRow {
-  id: number;
-  name: string;
-  abbrev: string;
-  color: string;
-  record: string;
-  /** In, out, or still live on points for. */
-  standing: "in" | "out" | "live";
-  standingLabel: string;
-  seedLabel: string | null;
-  detail: string;
-}
-
-export interface ScenarioCell {
-  leaderWins: boolean;
-  spoilerWins: boolean;
-  title: string;
-  roast: string;
-  rows: ScenarioRow[];
-}
-
-export interface ScenarioSheet {
-  runs: number;
-  playoffOdds: number;
-  playoffOddsLabel: string;
-  seasonIfLoss: number;
-  espnIfLoss: number;
-  seasonIfLossLabel: string;
-  espnIfLossLabel: string;
-  seasonIfWin: number;
-  espnIfWin: number;
-  cells: ScenarioCell[];
-  seeding: string;
-  leaderId: number;
-  opponentId: number;
-  rivalId: number;
-  spoilerId: number;
-}
-
 export function recordOf(team: { wins: number; losses: number; ties: number }) {
   return team.ties ? `${team.wins}-${team.losses}-${team.ties}` : `${team.wins}-${team.losses}`;
-}
-
-export function pointsOf(n: number) {
-  return n.toFixed(2);
-}
-
-export function ordinal(n: number) {
-  const suffix = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n}${suffix[(v - 20) % 10] || suffix[v] || suffix[0]}`;
 }
 
 export function teamOf(setup: ScenarioSetup, id: number) {
@@ -384,212 +328,16 @@ export function featuredFacts(setup: ScenarioSetup): FeaturedFacts | null {
   };
 }
 
-export function withFeaturedOdds(facts: FeaturedFacts, season: FieldSim, espn: FieldSim): FeaturedStory {
-  const seasonGame = season.games[facts.gameIndex];
-  const espnGame = espn.games[facts.gameIndex];
-  return {
-    ...facts,
-    seasonIfLoss: seasonGame.oddsIfWinner(facts.leaderId, facts.opponentId),
-    espnIfLoss: espnGame.oddsIfWinner(facts.leaderId, facts.opponentId),
-    seasonIfWin: seasonGame.oddsIfWinner(facts.leaderId, facts.leaderId),
-    espnIfWin: espnGame.oddsIfWinner(facts.leaderId, facts.leaderId),
-  };
-}
-
 export function scenarioDescription(setup: ScenarioSetup) {
   if (setup.games.length === 0) {
     const spots = setup.playoffSpots === 4 ? "Four" : String(setup.playoffSpots);
-    return `The ${setup.season} regular season is over. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot. Week ${setup.scenarioWeek} is the first playoff round.`;
+    return `The ${setup.season} regular season is over. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot. Week ${setup.regularSeasonWeeks + 1} is the first playoff round.`;
   }
   const facts = featuredFacts(setup);
   const spots = setup.playoffSpots === 4 ? "Four" : String(setup.playoffSpots);
   const base = `Week ${setup.scenarioWeek} is the last week of the ${setup.season} Chicken League regular season. ${spots} teams make the playoffs. Most wins gets in. If wins are tied, the team that scored more points takes the spot.`;
   if (!facts) return base;
   return `${base} Who is already in, who is sweating, and who is done.`;
-}
-
-function shiftedRecord(team: ScenarioTeam, won: boolean) {
-  return recordOf({ ...team, wins: team.wins + (won ? 1 : 0), losses: team.losses + (won ? 0 : 1) });
-}
-
-function canFinishOn(team: ScenarioTeam, wins: number) {
-  return team.wins <= wins && team.wins + 1 >= wins;
-}
-
-function closestPeer(setup: ScenarioSetup, teamId: number, wins: number, side: "ahead" | "behind") {
-  const team = teamOf(setup, teamId);
-  const peers = setup.teams.filter((row) => row.id !== teamId && canFinishOn(row, wins));
-  const pool = side === "ahead" ? peers.filter((row) => row.pf < team.pf) : peers.filter((row) => row.pf > team.pf);
-  pool.sort((a, b) => (side === "ahead" ? b.pf - a.pf : a.pf - b.pf) || a.id - b.id);
-  const peer = pool[0];
-  if (!peer) return null;
-  return { name: peer.name, gap: Math.abs(team.pf - peer.pf) };
-}
-
-function likelySeed(row: FieldTeam, spots: number) {
-  if (row.playoffOdds <= 0.005) return null;
-  const ranked = row.seedOdds
-    .slice(0, spots)
-    .map((odds, index) => ({ seed: index + 1, odds }))
-    .sort((a, b) => b.odds - a.odds || a.seed - b.seed);
-  const top = ranked[0];
-  const next = ranked[1];
-  if (!top) return null;
-  if (next && next.odds >= 0.2 && top.odds - next.odds < 0.08) {
-    const [low, high] = [top.seed, next.seed].sort((a, b) => a - b);
-    return `${ordinal(low)} or ${ordinal(high)} seed`;
-  }
-  return `${ordinal(top.seed)} seed`;
-}
-
-function standingOf(odds: number): { standing: ScenarioRow["standing"]; label: string } {
-  if (odds >= 0.995) return { standing: "in", label: "In" };
-  if (odds <= 0.005) return { standing: "out", label: "Out" };
-  return { standing: "live", label: formatPct(odds) };
-}
-
-function forcePair(setup: ScenarioSetup, facts: FeaturedFacts, leaderWins: boolean, spoilerWins: boolean) {
-  const rivalGame = gameIndexOf(setup, facts.rivalId);
-  return setup.games.map((game, index) => {
-    if (index === facts.gameIndex) return leaderWins ? facts.leaderId : facts.opponentId;
-    if (index === rivalGame) return spoilerWins ? facts.spoilerId : facts.rivalId;
-    return null;
-  });
-}
-
-function cellRow(setup: ScenarioSetup, teamId: number, won: boolean, field: FieldSim, detail: string): ScenarioRow {
-  const team = teamOf(setup, teamId);
-  const sim = field.teams[setup.teams.findIndex((row) => row.id === teamId)];
-  const standing = standingOf(sim?.playoffOdds ?? 0);
-  return {
-    id: team.id,
-    name: team.name,
-    abbrev: team.abbrev,
-    color: team.color,
-    record: shiftedRecord(team, won),
-    standing: standing.standing,
-    standingLabel: standing.label,
-    seedLabel: sim ? likelySeed(sim, setup.playoffSpots) : null,
-    detail,
-  };
-}
-
-function cellCopy(
-  setup: ScenarioSetup,
-  facts: FeaturedFacts,
-  leaderWins: boolean,
-  spoilerWins: boolean,
-  field: FieldSim,
-): { title: string; roast: string; details: Map<number, string> } {
-  const leader = teamOf(setup, facts.leaderId);
-  const rival = teamOf(setup, facts.rivalId);
-  const spoiler = teamOf(setup, facts.spoilerId);
-  const leaderRecord = shiftedRecord(leader, leaderWins);
-  const rivalRecord = shiftedRecord(rival, !spoilerWins);
-  const rivalGap = facts.gaps.find((row) => row.teamId === facts.rivalId);
-  const behind = pointsOf(rivalGap?.behind ?? leader.pf - rival.pf);
-  const leaderWinsCount = leader.wins + (leaderWins ? 1 : 0);
-  const rivalWinsCount = rival.wins + (spoilerWins ? 0 : 1);
-  const leaderPeer = closestPeer(setup, leader.id, leaderWinsCount, "ahead");
-  const rivalChaser = closestPeer(setup, rival.id, rivalWinsCount, "behind");
-  const rivalTrailer = closestPeer(setup, rival.id, rivalWinsCount, "ahead");
-  const leaderOdds = field.teams[setup.teams.findIndex((row) => row.id === leader.id)]?.playoffOdds ?? 0;
-  const details = new Map<number, string>();
-
-  if (leaderWins && spoilerWins) {
-    details.set(leader.id, `Clinched. ${leaderPeer ? `${pointsOf(leaderPeer.gap)} ahead of ${leaderPeer.name} if they tie on wins.` : "Leads the league in points for."}`);
-    details.set(rival.id, `${behind} behind ${leader.name}. The tiebreak never starts.`);
-    details.set(spoiler.id, `${recordOf(spoiler)} coming in. A win here does not make the playoffs.`);
-    return {
-      title: `${leader.name} wins, ${spoiler.name} wins`,
-      roast: `${leader.name} is in. That clinches. ${rival.name} is ${rivalRecord} and out.`,
-      details,
-    };
-  }
-  if (leaderWins && !spoilerWins) {
-    details.set(
-      leader.id,
-      `Clinched. Tied at ${leaderRecord}, ${leader.name} still leads the league in points for${leaderPeer ? `, ${pointsOf(leaderPeer.gap)} ahead of ${leaderPeer.name}` : ""}.`,
-    );
-    details.set(
-      rival.id,
-      `${behind} behind ${leader.name}.${rivalChaser ? ` ${pointsOf(rivalChaser.gap)} behind ${rivalChaser.name}.` : ""}${rivalTrailer ? ` ${pointsOf(rivalTrailer.gap)} ahead of ${rivalTrailer.name}.` : ""}`,
-    );
-    details.set(spoiler.id, `${recordOf(spoiler)} coming in. The loss is not the favor, and ${leader.name} did not need one.`);
-    return {
-      title: `${leader.name} wins, ${rival.name} wins`,
-      roast: `${leader.name} is in. That clinches: tied at ${leaderRecord}, ${leader.name} still leads the league in points for. ${rival.name} is ${rivalRecord} and fighting on points for the last spot.`,
-      details,
-    };
-  }
-  if (!leaderWins && spoilerWins) {
-    details.set(leader.id, `Every team that can finish ${leaderRecord} is behind on points for. ${rival.name} is ${behind} back.`);
-    details.set(rival.id, `${behind} behind ${leader.name} at ${rivalRecord}. Out on the tiebreak.`);
-    details.set(spoiler.id, `${recordOf(spoiler)} coming in. The win is the favor the points leader needed.`);
-    return {
-      title: `${leader.name} loses, ${spoiler.name} wins`,
-      roast: `${leader.name} is in at ${leaderRecord} on the points tiebreak (${(leaderOdds * 100).toFixed(2)}% in the sims). ${rival.name} is ${rivalRecord} and ${behind} behind. Out. The top-scoring team got the favor from ${spoiler.name}, who are ${recordOf(spoiler)}.`,
-      details,
-    };
-  }
-  details.set(leader.id, `At least ${setup.playoffSpots} teams finish with more wins. Points for never gets a vote.`);
-  details.set(
-    rival.id,
-    `${rivalChaser ? `${pointsOf(rivalChaser.gap)} behind ${rivalChaser.name}.` : "In on wins."}${rivalTrailer ? ` ${pointsOf(rivalTrailer.gap)} ahead of ${rivalTrailer.name}.` : ""}`,
-  );
-  details.set(spoiler.id, `${recordOf(spoiler)} coming in. The loss lets ${rival.name} in and sends ${leader.name} home.`);
-  return {
-    title: `${leader.name} loses, ${rival.name} wins`,
-    roast: `${leader.name} is out. ${rival.name} is ${rivalRecord} and in.`,
-    details,
-  };
-}
-
-/** The two games that decide the points leader, and the four results. Other games stay sampled. */
-export function scenarioSheet(setup: ScenarioSetup, opts?: { n?: number; seed?: number }): ScenarioSheet | null {
-  const facts = featuredFacts(setup);
-  if (!facts) return null;
-  const n = opts?.n ?? 8000;
-  const seed = opts?.seed ?? 7;
-  const season = simulateField(setup, { model: "season", n, seed });
-  const espn = simulateField(setup, { model: "espn", n, seed });
-  const story = withFeaturedOdds(facts, season, espn);
-  const leaderIndex = setup.teams.findIndex((row) => row.id === facts.leaderId);
-  const corners: [boolean, boolean][] = [
-    [true, true],
-    [true, false],
-    [false, true],
-    [false, false],
-  ];
-  const focus = new Set([facts.leaderId, facts.opponentId, facts.rivalId, facts.spoilerId]);
-  const seedingGames = setup.games
-    .filter((game) => !focus.has(game.homeId) && !focus.has(game.awayId))
-    .map((game) => `${teamOf(setup, game.awayId).name} at ${teamOf(setup, game.homeId).name}`);
-  const cells = corners.map(([leaderWins, spoilerWins]) => {
-    const field = simulateField(setup, { model: "season", n, seed, forced: forcePair(setup, facts, leaderWins, spoilerWins) });
-    const copy = cellCopy(setup, facts, leaderWins, spoilerWins, field);
-    const rows = [facts.leaderId, facts.rivalId, facts.spoilerId].map((id) =>
-      cellRow(setup, id, id === facts.leaderId ? leaderWins : id === facts.spoilerId ? spoilerWins : !spoilerWins, field, copy.details.get(id) ?? ""),
-    );
-    return { leaderWins, spoilerWins, title: copy.title, roast: copy.roast, rows };
-  });
-  return {
-    runs: n,
-    playoffOdds: season.teams[leaderIndex]?.playoffOdds ?? 0,
-    playoffOddsLabel: formatPct(season.teams[leaderIndex]?.playoffOdds ?? 0),
-    seasonIfLoss: story.seasonIfLoss,
-    espnIfLoss: story.espnIfLoss,
-    seasonIfLossLabel: formatPct(story.seasonIfLoss, 1),
-    espnIfLossLabel: formatPct(story.espnIfLoss, 1),
-    seasonIfWin: story.seasonIfWin,
-    espnIfWin: story.espnIfWin,
-    cells,
-    seeding: seedingGames.length ? `The other games only move the seeds: ${seedingGames.join(", ")}.` : "The other games only move the seeds.",
-    leaderId: facts.leaderId,
-    opponentId: facts.opponentId,
-    rivalId: facts.rivalId,
-    spoilerId: facts.spoilerId,
-  };
 }
 
 export interface PlainCard {
@@ -834,10 +582,6 @@ export function plainScenarios(setup: ScenarioSetup, opts?: { n?: number; seed?:
     sweatingNames: alive.filter((card) => card.group === "sweating").map((card) => card.name),
     doneNames: done.map((card) => card.name),
   };
-}
-
-export function methodNote(setup: ScenarioSetup, runs: number) {
-  return `Season scoring uses each team's Week 1–${setup.throughWeek} mean and sample standard deviation. The ESPN model uses the Week ${setup.scenarioWeek} projection plus the bias and standard deviation in the playoff file. ${runs.toLocaleString("en-US")} runs, seed 7. ${setup.tiebreak} The two featured games are fixed in each cell. The other games are sampled, so they can still move a seed.`;
 }
 
 function gaussOf(rand: () => number) {
