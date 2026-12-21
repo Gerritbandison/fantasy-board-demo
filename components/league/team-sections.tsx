@@ -6,7 +6,13 @@ import { cn } from "@/lib/utils";
 import { formatRecord, LEAGUE, ordinal, type Team } from "@/lib/league";
 
 export function TeamRoster({ team }: { team: Team }) {
-  return <RosterBoard roster={team.roster} week={LEAGUE.week} weekLabel={LEAGUE.provisionalLabel} season={LEAGUE.season} />;
+  const { starters, bench, ir } = team.roster;
+  const counts = `${starters.length} starters · ${bench.length} bench${ir.length ? ` · ${ir.length} IR` : ""}`;
+  return (
+    <Card title={`Week ${LEAGUE.week} lineup`} action={counts} bodyClassName="p-0 sm:p-0">
+      <RosterBoard teamId={team.id} roster={team.roster} week={LEAGUE.week} season={LEAGUE.season} />
+    </Card>
+  );
 }
 
 function winPct(record: { wins: number; losses: number; ties: number }) {

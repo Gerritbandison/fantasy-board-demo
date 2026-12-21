@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { LEAGUE, type Team } from "@/lib/league";
+import { trailLabelYs } from "@/lib/score-display";
 import { LEAGUE_AVG_BY_WEEK, median, TRAIL_RANGE } from "@/lib/stats";
 
 const W = 360;
@@ -48,6 +49,9 @@ export function ScoreTrail({
   const cColor = isLeague ? AVG_COLOR : compare.color;
   const cSeries = isLeague ? LEAGUE_SERIES : compare.weekly.map((w) => ({ week: w.week, v: w.pf }));
   const cLast = cSeries[cSeries.length - 1];
+  const [focusLabel, compareLabel] = focusProj != null && compareProj != null && cLast
+    ? trailLabelYs(y(focusProj), y(compareProj))
+    : [undefined, undefined];
   const fSeries = fw.map((w) => ({ week: w.week, v: w.pf }));
   const grid = [];
   for (let v = Math.ceil(TRAIL_RANGE.min / 20) * 20; v <= TRAIL_RANGE.max; v += 20) grid.push(v);
@@ -112,7 +116,7 @@ export function ScoreTrail({
             <>
               <line x1={x(cLast.week)} y1={y(cLast.v)} x2={x(WEEKS)} y2={y(compareProj)} stroke={cColor} strokeOpacity="0.6" strokeDasharray="3 3" />
               <circle cx={x(WEEKS)} cy={y(compareProj)} r="3.5" fill="white" stroke={cColor} strokeWidth="1.6" />
-              <text x={x(WEEKS) + 7} y={y(compareProj) + 3} fontSize="8.5" fontWeight="600" fill={cColor}>
+              <text x={x(WEEKS) + 8} y={(compareLabel ?? y(compareProj)) + 3} fontSize="8.5" fontWeight="600" fill={cColor}>
                 {compareProj.toFixed(0)}
               </text>
             </>
@@ -137,7 +141,7 @@ export function ScoreTrail({
           <>
             <line x1={x(last.week)} y1={y(last.pf)} x2={x(WEEKS)} y2={y(focusProj)} stroke={fColor} strokeWidth="2" strokeDasharray="4 3" />
             <circle cx={x(WEEKS)} cy={y(focusProj)} r="4.5" fill="white" stroke={fColor} strokeWidth="2.25" />
-            <text x={x(WEEKS) + 8} y={y(focusProj) + 3} fontSize="9.5" fontWeight="700" fill={fColor}>
+            <text x={x(WEEKS) + 8} y={(focusLabel ?? y(focusProj)) + 3} fontSize="9.5" fontWeight="700" fill={fColor}>
               {focusProj.toFixed(0)}
             </text>
           </>

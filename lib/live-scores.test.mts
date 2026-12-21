@@ -8,6 +8,7 @@ import {
   fetchEspnLiveScores,
   findLiveMatchup,
   normalizeEspnScoreboard,
+  overlayPlayers,
   overlayLiveMatchup,
   type TeamDirectoryEntry,
 } from "./live-scores.ts";
@@ -25,11 +26,11 @@ const DIRECTORY = new Map<number, TeamDirectoryEntry>([
 test("espnLeagueUrl and buildEspnCookieHeader match ESPN v3 league endpoint requirements", () => {
   assert.equal(
     espnLeagueUrl(),
-    `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${DEFAULT_ESPN_SEASON}/segments/0/leagues/${DEFAULT_ESPN_LEAGUE_ID}?view=mMatchupScore&view=mTeam&view=mScoreboard`,
+    `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${DEFAULT_ESPN_SEASON}/segments/0/leagues/${DEFAULT_ESPN_LEAGUE_ID}?view=mMatchupScore&view=mTeam&view=mScoreboard&view=mMatchup&view=mRoster`,
   );
   assert.equal(
     espnLeagueUrl(2025, "99999"),
-    "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2025/segments/0/leagues/99999?view=mMatchupScore&view=mTeam&view=mScoreboard",
+    "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2025/segments/0/leagues/99999?view=mMatchupScore&view=mTeam&view=mScoreboard&view=mMatchup&view=mRoster",
   );
   assert.equal(buildEspnCookieHeader("s2-token", "{SWID-GUID}"), "espn_s2=s2-token; SWID={SWID-GUID}");
   assert.equal(buildEspnCookieHeader("  s2-token \n", " {SWID-GUID} "), "espn_s2=s2-token; SWID={SWID-GUID}");
@@ -171,7 +172,7 @@ test("fetchEspnLiveScores sends Cookie header and normalizes live current-week s
 
   assert.equal(
     seenUrl,
-    "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/12115010?view=mMatchupScore&view=mTeam&view=mScoreboard",
+    espnLeagueUrl(),
   );
   assert.equal(seenCookie, "espn_s2=secret_s2; SWID={ABCD-1234}");
   assert.equal(res.live, true);
@@ -192,6 +193,38 @@ test("fetchEspnLiveScores sends Cookie header and normalizes live current-week s
   assert.equal(ladder.home.teamAbbrev, "GOD");
   assert.equal(ladder.home.totalPoints, 0);
   assert.equal(ladder.away.totalPoints, -1.5);
+});
+
+test("weekly player stats merge by team and signed ID without leaking season data or double-counting projections", () => {
+  const stat = (statSourceId: number, appliedTotal: number, scoringPeriodId = 16) => ({ statSourceId, appliedTotal, scoringPeriodId });
+  const live = normalizeEspnScoreboard({
+    scoringPeriodId: 16,
+    status: { currentMatchupPeriod: 15 },
+    teams: [{ id: 1, roster: { entries: [
+      { lineupSlotId: 0, playerId: 11, playerPoolEntry: { player: { stats: [stat(1, 17), stat(0, 0)] } } },
+      { lineupSlotId: 20, playerPoolEntry: { player: { id: 12, stats: [stat(1, 25), stat(0, 0)] } } },
+      { lineupSlotId: 21, playerId: 13, playerPoolEntry: { player: { stats: [stat(0, 42, 0)] } } },
+    ] } }],
+    schedule: [{ matchupPeriodId: 15, home: { teamId: 1, rosterForCurrentScoringPeriod: { entries: [
+      { lineupSlotId: 0, playerId: 11, playerPoolEntry: { player: { stats: [stat(0, 21.333), stat(0, 90, 15), stat(0, 222, 0)] } } },
+      { lineupSlotId: 16, playerPoolEntry: { id: -16005, player: { stats: [stat(0, -2), stat(1, 4.25)] } } },
+    ] } }, away: { teamId: 3 } }],
+  }, { season: 2026, leagueId: "12115010", fetchedAt: FIXED_NOW().toISOString() });
+  assert.ok(live.live);
+  const { home, away } = live.matchups[0];
+  assert.deepEqual(home.players, {
+    "11": { score: 21.33, projection: 17 },
+    "12": { score: 0, projection: 25 },
+    "-16005": { score: -2, projection: 4.25 },
+  });
+  assert.equal(home.projectedPoints, 21.25);
+  assert.equal(away.players, undefined);
+  const saved = [{ playerId: "12", score: 10, projection: 1 }, { playerId: "99", score: 5, projection: 2 }];
+  assert.deepEqual(overlayPlayers(saved, live, 1, 16), [{ playerId: "12", score: 0, projection: 25 }, saved[1]]);
+  assert.equal(overlayPlayers(saved, live, 1, 15), saved);
+  assert.equal(overlayPlayers(saved, live, 3, 16), saved);
+  assert.equal(overlayPlayers(saved, null, 1, 16), saved);
+  assert.equal(saved[0].score, 10);
 });
 
 test("pregame zeroes stay projected while two-week leg 2 keeps cumulative score and single-week projection", () => {

@@ -6,7 +6,7 @@ export const SQUAD_METHOD =
   "Rank is the best healthy lineup's recent form, plus the recent form of the best backup quarterback, running back, receiver, and tight end, with a missing backup counting as zero.";
 
 export const LINEUP_RULE =
-  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Byes, suspensions, out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. Form counts the last three weeks twice and the last five weeks once, using only weeks the player was on that roster. A zero is a zero. Rising means the last three weeks beat the two weeks before them by at least 2 points a game.";
+  "A lineup is one quarterback, two running backs, two receivers, a tight end, a flex, a kicker, and a defense. Byes, suspensions, out and IR players stay off it. Questionable and doubtful players stay on and are flagged, and a flag does not change the total. Form counts the last three weeks twice and the last five weeks once, using only weeks the player was on that roster. Zeros count after kickoff. Rising means the last three weeks beat the two weeks before them by at least 2 points a game.";
 
 /** A last-3 average this far above or below the prior weeks is a trend. */
 export const TREND_GAP = 2;
@@ -111,7 +111,7 @@ export interface SquadReport {
 }
 
 interface WeekFile {
-  meta: { source: string; pulledAt: string; weeks: number[]; note: string };
+  meta: { source: string; pulledAt: string; weeks: number[]; note: string; pending?: { week: number; nflTeams: string[] } };
   teams: Record<string, Record<string, Record<string, number>>>;
 }
 
@@ -395,9 +395,16 @@ export function rankSquads(sources: SquadSource[], weeks: readonly number[]): Sq
   return ranked.map((row) => ({ ...row, roast: squadRoast(row, ranked, last3, last5) }));
 }
 
-function playerWeeks(teamId: number, playerId: string | undefined) {
+function playerWeeks(teamId: number, { playerId, nflTeam }: Player) {
   if (!playerId) return {};
-  return weekFile.teams[String(teamId)]?.[playerId] ?? {};
+  const weeks = weekFile.teams[String(teamId)]?.[playerId] ?? {};
+  const pending = weekFile.meta.pending;
+  if (pending?.week === LEAGUE.week && nflTeam && pending.nflTeams.includes(nflTeam) && weeks[pending.week] === 0) {
+    const played = { ...weeks };
+    delete played[pending.week];
+    return played;
+  }
+  return weeks;
 }
 
 function toSquadPlayer(teamId: number, player: Player, group: RosterGroup): SquadPlayer {
@@ -412,7 +419,7 @@ function toSquadPlayer(teamId: number, player: Player, group: RosterGroup): Squa
     seasonPoints: player.seasonPoints,
     seasonAverage: player.seasonAverage,
     group,
-    weeks: playerWeeks(teamId, player.playerId),
+    weeks: playerWeeks(teamId, player),
   };
 }
 

@@ -52,8 +52,8 @@ interface ModelTeam {
 
 interface ProjectedRow {
   teamId: number;
-  record_thru_wk8: string;
-  pf_thru_wk8: number;
+  record: string;
+  points_for: number;
   playoff_odds: number;
   avg_seed: number;
   projected_rank: number;
@@ -110,6 +110,7 @@ test("the standings, weekly totals and regular season model agree after a refres
 });
 
 test("projected standings use the final records and rank by average seed", () => {
+  assert.ok(!("week8Treatment" in projected));
   assert.equal(projected.standings.length, league.teams.length);
   const odds = projected.standings.reduce((sum, row) => sum + row.playoff_odds, 0);
   assert.ok(Math.abs(odds - 4) < 0.02, `playoff odds sum ${odds}`);
@@ -126,7 +127,7 @@ test("projected standings use the final records and rank by average seed", () =>
     const thru = team.weekly.filter((row) => row.week <= latestFinal && !row.provisional);
     const wins = thru.filter((row) => row.result === "W").length;
     const losses = thru.filter((row) => row.result === "L").length;
-    assert.equal(row.record_thru_wk8, `${wins}-${losses}`);
-    assert.equal(row.pf_thru_wk8, round2(thru.reduce((sum, row) => sum + row.pointsFor, 0)));
+    assert.equal(row.record, `${wins}-${losses}`);
+    assert.equal(row.points_for, round2(thru.reduce((sum, row) => sum + row.pointsFor, 0)));
   }
 });

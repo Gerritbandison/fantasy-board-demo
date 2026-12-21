@@ -17,11 +17,6 @@ interface LeagueFile {
 
 const model = JSON.parse(readFileSync("data/playoff-model.json", "utf8")) as SimModel;
 const league = JSON.parse(readFileSync("data/league-all-teams.json", "utf8")) as LeagueFile;
-const existing = JSON.parse(readFileSync("data/projected-standings.json", "utf8")) as {
-  asOf?: string;
-  week8Treatment?: string;
-  method?: string;
-};
 
 const summary = simulate(model, { n: SIM_COUNT, seed: 7, shift: 0 });
 const byId = new Map(league.teams.map((team) => [team.teamId, team]));
@@ -31,8 +26,8 @@ const standings = summary.teams
     if (!team) throw new Error(`missing team ${row.id}`);
     return {
       teamId: row.id,
-      record_thru_wk8: `${team.record.wins}-${team.record.losses}`,
-      pf_thru_wk8: team.pointsFor,
+      record: `${team.record.wins}-${team.record.losses}`,
+      points_for: team.pointsFor,
       exp_final_wins: round(row.expectedWins, 2),
       exp_final_losses: round(row.expectedLosses, 2),
       exp_final_pf: round(row.avgPf, 1),
@@ -64,23 +59,21 @@ const stampText = Number.isNaN(stampDate.getTime())
 
 const wk = league.meta.currentWeek;
 const isFinal = league.meta.weekInProgress?.final === true;
-const statusText = isFinal
+const finished = wk > model.regularSeasonWeeks || (wk === model.regularSeasonWeeks && isFinal);
+const statusText = finished
+  ? `Regular season final through Week ${model.regularSeasonWeeks}.`
+  : isFinal
   ? `Records through Week ${wk} final.`
   : `Records through Week ${wk - 1} final. ${league.meta.weekInProgress?.label ?? `Week ${wk} in progress`}.`;
-
-const treatment = isFinal
-  ? `Week ${wk} is final and already in the record. This table is the simulator baseline: ESPN setting, nothing locked, ${SIM_COUNT.toLocaleString("en-US")} runs, seed 7. Rank is average finish.`
-  : `Week ${wk - 1} is final and already in the record. Week ${wk} is in progress, so the simulator uses the live score and updated ESPN projection without double-counting the game. Baseline: ESPN setting, nothing locked, ${SIM_COUNT.toLocaleString("en-US")} runs, seed 7.`;
 
 const file = {
   asOf: `${stampText}. ${statusText}`,
   playoffSpots: model.playoffSpots,
   regularSeasonWeeks: model.regularSeasonWeeks,
   tiebreak: "Wins, then total points for. A tie adds no win.",
-  week8Treatment: treatment,
-  method:
-    existing.method ??
-    `Same model as the playoff simulator (data/playoff-model.json): ESPN projection plus each team's bias, normal noise, ${SIM_COUNT.toLocaleString("en-US")} seeded runs. Counted games are not simulated again. A tie adds no win. Rank is average finish.`,
+  method: finished
+    ? "Final regular-season records and points determine seeding. Playoff games are excluded."
+    : `ESPN projections plus team bias and normal noise, ${SIM_COUNT.toLocaleString("en-US")} runs, seed 7. Counted games are not simulated again. Rank is average finish.`,
   standings,
 };
 

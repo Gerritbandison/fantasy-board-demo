@@ -104,9 +104,9 @@ test("the injury roast keeps the valued points and does not price a missing rate
   assert.doesNotMatch(line, /Blank lead/);
 });
 
-test("the season report prices weeks 10, 11, and 13 and names the missing weeks", () => {
+test("the season report prices archived weeks through 14 and leaves live games out", () => {
   const report = seasonLuckReport();
-  assert.deepEqual(report.injuryWeeks, [10, 11, 13]);
+  assert.deepEqual(report.injuryWeeks.filter((week) => week <= 14), [10, 11, 13, 14]);
   assert.ok(!report.injuryWeeks.includes(LEAGUE.week));
   assert.equal(report.injuryGaps.some((gap) => gap.weeks === "1–7"), true);
   assert.equal(report.injuryGaps.some((gap) => gap.weeks === "8"), true);

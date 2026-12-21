@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
-  formatPoints,
   formatRecord,
   isFlagged,
   LEAGUE,
@@ -13,13 +12,13 @@ import {
   type Player,
   type Team,
 } from "@/lib/league";
-import { canonicalSlot, STARTER_SLOTS, sumDefined } from "@/lib/roster-board";
+import { canonicalSlot, STARTER_SLOTS } from "@/lib/roster-board";
 import { recordBookLabel } from "@/lib/week-state";
 import { buildPreview } from "@/lib/preview";
 import { allPlay, CLOSE_GAME_MARGIN, closeGameRecord, pfRank, powerRank, schedule, teamStats } from "@/lib/stats";
 import { ByeChip, SlotChip, StatusChip } from "./bits";
 import { MatchupSeries } from "./h2h";
-import { LiveMatchupScorecard, LiveScoreIndicator } from "./LiveScores";
+import { LiveMatchupScorecard, LivePlayerValues, LiveScoreIndicator } from "./LiveScores";
 import { PlayerHeadshot } from "./PlayerHeadshot";
 import { PlayoffSeriesNote } from "./playoff-h2h";
 import { Card, MoreStats, TeamAvatar } from "./ui";
@@ -42,7 +41,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
       </div>
       <h1 className="sr-only">{L.name} vs {R.name}</h1>
       <LiveMatchupScorecard
-        roundLabel={LEAGUE.roundLabel ?? `Week ${matchup.week}`}
+        roundLabel={matchup.roundLabel ?? `Week ${matchup.week}`}
         homeId={matchup.homeId}
         awayId={matchup.awayId}
         week={matchup.week}
@@ -71,13 +70,16 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
         story={preview.story[0]}
         seriesNote={<PlayoffSeriesNote leftId={L.id} rightId={R.id} onDark className="mt-2.5" />}
       />
-      <Card title="Starting lineups" action="Weekly points · projection" bodyClassName="p-0 sm:p-0">
+      <Card title="Starting lineups" action="Weekly points · player projections" bodyClassName="p-0 sm:p-0">
         <Lineups L={L} R={R} />
+        <p className="px-4 py-2 text-xs text-slate-600 sm:px-5">
+          The lineup sums player projections. ESPN’s live team forecast above updates as games are played.
+        </p>
       </Card>
       <MoreStats title="Bench & IR">
         <div className="grid gap-5 md:grid-cols-2">
           {[L, R].map((t) => (
-            <Card key={t.id} title={t.name}><BenchList players={[...t.roster.bench, ...t.roster.ir]} /></Card>
+            <Card key={t.id} title={t.name}><BenchList teamId={t.id} players={[...t.roster.bench, ...t.roster.ir]} /></Card>
           ))}
         </div>
       </MoreStats>
@@ -178,6 +180,10 @@ function TaleOfTheTape({ L, R, matchup }: { L: Team; R: Team; matchup: Matchup }
   );
 }
 
+function weeklyLine({ playerId, score, projection }: Player) {
+  return { playerId, score, projection };
+}
+
 function Lineups({ L, R }: { L: Team; R: Team }) {
   const left = [...L.roster.starters];
   const right = [...R.roster.starters];
@@ -185,11 +191,7 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
     const index = players.findIndex((p) => canonicalSlot(p.slot) === slot);
     return index < 0 ? undefined : players.splice(index, 1)[0];
   };
-  const lScoreTotal = sumDefined(L.roster.starters.map((p) => p?.score));
-  const rScoreTotal = sumDefined(R.roster.starters.map((p) => p?.score));
-  const lProjTotal = sumDefined(L.roster.starters.map((p) => p?.projection));
-  const rProjTotal = sumDefined(R.roster.starters.map((p) => p?.projection));
-  const showTotals = lScoreTotal != null || rScoreTotal != null || lProjTotal != null || rProjTotal != null;
+  const showTotals = left.length > 0 || right.length > 0;
 
   return (
     <div>
@@ -213,9 +215,9 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
               key={i}
               className="grid min-h-15 grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center gap-2 px-4 py-2.5 transition-colors hover:bg-surface-subtle/50 sm:px-5"
             >
-              <PlayerCell player={mine} />
+              <PlayerCell teamId={L.id} player={mine} />
               <SlotChip slot={slot} className="justify-self-center" />
-              <PlayerCell player={theirs} align="right" />
+              <PlayerCell teamId={R.id} player={theirs} align="right" />
             </li>
           );
         })}
@@ -224,17 +226,11 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
         <div className="grid grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] items-center gap-2 border-t border-line bg-surface-subtle px-4 py-3 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">{L.abbrev} total</span>
-            <span className="font-display text-xl font-bold text-navy tabular-nums">
-              {lScoreTotal != null ? formatPoints(lScoreTotal) : "—"}
-              {lProjTotal != null && <span className="ml-1.5 font-sans text-xs font-semibold text-slate-500">proj {lProjTotal.toFixed(1)}</span>}
-            </span>
+            <LivePlayerValues teamId={L.id} week={LEAGUE.week} players={L.roster.starters.map(weeklyLine)} variant="total" />
           </div>
           <span className="text-center font-display text-xs font-bold tracking-wider text-slate-500 uppercase">Sum</span>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-display text-xl font-bold text-navy tabular-nums">
-              {rScoreTotal != null ? formatPoints(rScoreTotal) : "—"}
-              {rProjTotal != null && <span className="ml-1.5 font-sans text-xs font-semibold text-slate-500">proj {rProjTotal.toFixed(1)}</span>}
-            </span>
+            <LivePlayerValues teamId={R.id} week={LEAGUE.week} players={R.roster.starters.map(weeklyLine)} variant="total" />
             <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">{R.abbrev} total</span>
           </div>
         </div>
@@ -243,9 +239,8 @@ function Lineups({ L, R }: { L: Team; R: Team }) {
   );
 }
 
-export function PlayerCell({ player, align = "left" }: { player?: Player; align?: "left" | "right" }) {
+function PlayerCell({ player, teamId, align = "left" }: { player?: Player; teamId: number; align?: "left" | "right" }) {
   if (!player) return <span className={cn("text-sm text-slate-400", align === "right" && "text-right")}>Empty</span>;
-  const hasNums = player.score != null || player.projection != null;
   return (
     <div className={cn("flex min-w-0 flex-wrap items-center justify-between gap-2", align === "right" && "flex-row-reverse")}>
       <div className={cn("flex min-w-0 items-center gap-2.5", align === "right" && "flex-row-reverse text-right")}>
@@ -266,19 +261,12 @@ export function PlayerCell({ player, align = "left" }: { player?: Player; align?
           )}
         </div>
       </div>
-      {hasNums && (
-        <div className={cn("shrink-0 tabular-nums", align === "right" ? "text-left" : "text-right")}>
-          <p className={cn("font-display text-base leading-none font-bold", (player.score ?? 0) > 0 ? "text-navy" : "text-slate-500")}>
-            {player.score != null ? formatPoints(player.score) : "—"}
-          </p>
-          {player.projection != null && <p className="mt-0.5 text-[11px] font-medium text-slate-500">{player.projection.toFixed(1)}</p>}
-        </div>
-      )}
+      <LivePlayerValues teamId={teamId} week={LEAGUE.week} players={[weeklyLine(player)]} variant={align} />
     </div>
   );
 }
 
-export function BenchList({ players }: { players: Player[] }) {
+function BenchList({ players, teamId }: { players: Player[]; teamId: number }) {
   if (players.length === 0) return <p className="py-3 text-center text-sm text-slate-600">Nobody on the bench.</p>;
   return (
     <ul className="divide-y divide-line">
@@ -290,16 +278,9 @@ export function BenchList({ players }: { players: Player[] }) {
             <p className="text-sm leading-tight font-semibold break-words text-navy">{p.name}</p>
             {p.nflTeam && <p className="text-xs text-slate-600">{p.nflTeam}</p>}
           </div>
-          <StatusChip status={p.status} />
+          <StatusChip status={p.status} shownSlot={p.slot} />
           <ByeChip onBye={p.onBye} />
-          {(p.score != null || p.projection != null) && (
-            <div className="shrink-0 text-right tabular-nums">
-              <p className={cn("font-display text-sm leading-none font-bold", (p.score ?? 0) > 0 ? "text-navy" : "text-slate-500")}>
-                {p.score != null ? formatPoints(p.score) : "—"}
-              </p>
-              {p.projection != null && <p className="text-[11px] text-slate-500">{p.projection.toFixed(1)}</p>}
-            </div>
-          )}
+          <LivePlayerValues teamId={teamId} week={LEAGUE.week} players={[weeklyLine(p)]} variant="bench" />
         </li>
       ))}
     </ul>

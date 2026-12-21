@@ -83,8 +83,8 @@ export function canonicalSlot(slot: string) {
 }
 
 /** Short injury badge when the file has a status. Active and blank stay empty. */
-export function injuryBadge(status?: string | null) {
-  if (!status || status === "Active") return null;
+export function injuryBadge(status?: string | null, shownSlot?: string) {
+  if (!status || status === "Active" || (status === "IR" && shownSlot === "IR")) return null;
   return INJURY_BADGE[status] ?? status;
 }
 

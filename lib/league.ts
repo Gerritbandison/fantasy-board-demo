@@ -459,6 +459,7 @@ export interface Matchup {
   awayId: number;
   state: MatchupState;
   tier?: string;
+  roundLabel?: string;
   period: number;
   twoWeek: boolean;
   /** Display order: the user's team first, otherwise away then home. */
@@ -466,10 +467,23 @@ export interface Matchup {
   right: MatchupSide;
 }
 
+function matchupRoundLabel(game: WeekGame, period: number) {
+  const ladder = game.playoffTierType === "LOSERS_CONSOLATION_LADDER";
+  if (period === SEMIS) {
+    const bottom = [game.homeTeamId, game.awayTeamId].every((id) => team(id).seed >= LEAGUE.size - 1);
+    const title = bottom ? "Toilet Bowl" : ladder ? "Consolation" : "Semifinals";
+    return `${title} · NFL Weeks 15–16`;
+  }
+  if (ladder) return "Consolation · NFL Week 17";
+  if (game.playoffTierType === "WINNERS_CONSOLATION_LADDER") return "Third place · NFL Week 17";
+  return LEAGUE.roundLabel;
+}
+
 function toMatchups(games: WeekGame[], week: number): Matchup[] {
   return games
     .map((g) => {
       const { home, away, state } = scoredGame(g);
+      const period = g.matchupPeriod ?? g.scoringPeriods?.[0] ?? week;
       const [left, right] = home.teamId === USER_TEAM.id ? [home, away] : [away, home];
       return {
         slug: `${team(left.teamId).abbrev}-${team(right.teamId).abbrev}`.toLowerCase(),
@@ -478,7 +492,8 @@ function toMatchups(games: WeekGame[], week: number): Matchup[] {
         awayId: away.teamId,
         state,
         tier: g.playoffTierType,
-        period: g.matchupPeriod ?? g.scoringPeriods?.[0] ?? week,
+        period,
+        roundLabel: matchupRoundLabel(g, period),
         twoWeek: (g.scoringPeriods?.length ?? 0) > 1 || (g.matchupPeriod ?? week) === SEMIS,
         left,
         right,
@@ -558,10 +573,7 @@ export function isFlagged(p: Player) {
   return p.status != null && p.status !== "Active";
 }
 
-/** Up to 2 decimals, without a trailing zero. */
-export function formatPoints(n: number) {
-  return n.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
-}
+export { formatPoints } from "./score-display.ts";
 
 /** Everything the public API returns: display names only. */
 export function publicLeague() {

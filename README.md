@@ -1,6 +1,6 @@
 # Chicken League
 
-The board is built from committed league snapshots. It does not poll ESPN or need credentials.
+The board works from committed league snapshots without credentials. With server-side `ESPN_S2` and `ESPN_SWID` configured, `/api/live-scores` overlays team totals and weekly player scores and projections. The board polls once a minute while visible and keeps the snapshot or last good response on failure.
 
 ## Pages
 

@@ -25,37 +25,36 @@ export function RosterOutlook({ teamId }: { teamId: number }) {
   const report = rosterOutlookFor(teamId);
   if (!report) return null;
 
+  const hasProjection = report.ppg != null && report.field > 0;
   return (
-    <Card title="Rest of season" action="Projection & rankings">
-      <div className="flex items-center justify-between gap-4 rounded-xl bg-surface-subtle p-3.5 ring-1 ring-line/80">
-        <div className="flex min-w-0 items-center gap-3">
-          <span
-            className={cn(
-              "inline-flex size-13 shrink-0 items-center justify-center rounded-xl font-display text-3xl leading-none font-extrabold ring-1 ring-inset sm:size-14 sm:text-4xl",
-              gradeBadgeClass(report.letter),
-            )}
-          >
-            {report.letter}
-          </span>
-          <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-[0.08em] text-slate-600 uppercase">Rest-of-season projection</p>
-            <p className="mt-0.5 text-xs leading-snug text-slate-600 sm:text-sm">
-              {report.ppg != null && report.field > 0
-                ? `Ranked #${report.rank} of ${report.field} in ESPN projected team scoring (${weekSpan(report.weeks)}). The letter splits that list into four groups.`
-                : report.summary}
-            </p>
+    <Card title={hasProjection ? "Rest of season" : "Roster outlook"} action={hasProjection ? "Projection & rankings" : `${LEAGUE.season} season`}>
+      {hasProjection && (
+        <div className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-surface-subtle p-3.5 ring-1 ring-line/80">
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className={cn(
+                "inline-flex size-13 shrink-0 items-center justify-center rounded-xl font-display text-3xl leading-none font-extrabold ring-1 ring-inset sm:size-14 sm:text-4xl",
+                gradeBadgeClass(report.letter),
+              )}
+            >
+              {report.letter}
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold tracking-[0.08em] text-slate-600 uppercase">Rest-of-season projection</p>
+              <p className="mt-0.5 text-xs leading-snug text-slate-600 sm:text-sm">
+                Ranked #{report.rank} of {report.field} in ESPN projected team scoring ({weekSpan(report.weeks)}). The letter splits that list into four groups.
+              </p>
+            </div>
           </div>
-        </div>
-        {report.ppg != null && report.field > 0 ? (
           <div className="shrink-0 text-right">
-            <p className="font-display text-2xl leading-none font-bold text-navy tabular-nums">{report.ppg.toFixed(1)}</p>
+            <p className="font-display text-2xl leading-none font-bold text-navy tabular-nums">{report.ppg?.toFixed(1)}</p>
             <p className="mt-0.5 text-xs text-slate-600">pts/wk</p>
           </div>
-        ) : null}
-      </div>
+        </div>
+      )}
 
       {report.positions.length > 0 && (
-        <div className="mt-4">
+        <div>
           <div className="mb-2 flex items-center justify-between text-[11px] font-bold tracking-[0.08em] text-slate-500 uppercase">
             <span>Player rankings</span>
             <span>{report.sampleLabel}</span>

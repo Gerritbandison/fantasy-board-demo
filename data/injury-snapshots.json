@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "description": "Roster rows tagged IR, Out, or Doubtful on the last Monday pull of weeks 10, 11, and 13. Rates are season averages from the week 13 Monday roster. Weeks 1-7 were never snapshotted. Week 8 has tags and no player scores. Week 9 is Thursday only. Week 12 is Wednesday, before kickoff, with every score still 0. Week 14 is not included.",
+  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Rates use the Week 13 archive with current roster fallback. Week 15 is live and excluded until final.",
   "weeks": [
     {
       "week": 10,
@@ -602,6 +602,178 @@
           "status": "IR",
           "score": 0,
           "byeWeek": 14,
+          "projection": 0
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "asOf": "2026-12-13T23:58:00-05:00",
+      "note": "Sunday night roster tags, matched by team and player to the final Week 14 scores.",
+      "players": [
+        {
+          "teamId": 2,
+          "playerId": "4429795",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 2,
+          "playerId": "5081432",
+          "name": "Antonio Williams",
+          "position": "WR",
+          "slot": "IR",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": null,
+          "projection": 0
+        },
+        {
+          "teamId": 3,
+          "playerId": "4429160",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 4,
+          "playerId": "16800",
+          "name": "Davante Adams",
+          "position": "WR",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": null,
+          "projection": 0
+        },
+        {
+          "teamId": 5,
+          "playerId": "4432620",
+          "name": "Parker Washington",
+          "position": "WR",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 7,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4259545",
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4035538",
+          "name": "David Montgomery",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 8,
+          "projection": 0
+        },
+        {
+          "teamId": 6,
+          "playerId": "4685702",
+          "name": "Quinshon Judkins",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4431452",
+          "name": "Drake Maye",
+          "position": "QB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4711533",
+          "name": "Ollie Gordon II",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 6,
+          "projection": 0
+        },
+        {
+          "teamId": 7,
+          "playerId": "4426515",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 11,
+          "projection": 0
+        },
+        {
+          "teamId": 10,
+          "playerId": "4572680",
+          "name": "Tucker Kraft",
+          "position": "TE",
+          "slot": "TE",
+          "status": "Out",
+          "score": 8.7,
+          "byeWeek": 11,
+          "projection": 7.76
+        },
+        {
+          "teamId": 10,
+          "playerId": "4723086",
+          "name": "Colston Loveland",
+          "position": "TE",
+          "slot": "Bench",
+          "status": "Out",
+          "score": 0,
+          "byeWeek": 10,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4870808",
+          "name": "Jeremiyah Love",
+          "position": "RB",
+          "slot": "Bench",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 14,
+          "projection": 0
+        },
+        {
+          "teamId": 11,
+          "playerId": "4689114",
+          "name": "Jaxson Dart",
+          "position": "QB",
+          "slot": "IR",
+          "status": "IR",
+          "score": 0,
+          "byeWeek": 8,
           "projection": 0
         }
       ]
