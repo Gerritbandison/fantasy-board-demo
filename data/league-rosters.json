@@ -580,7 +580,7 @@
       "pos": "TE",
       "slot": "Bench",
       "team": "MIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 92.52,
       "gp": 12
     },
@@ -1084,7 +1084,7 @@
       "pos": "RB",
       "slot": "FLEX",
       "team": "GB",
-      "inj": null,
+      "inj": "Questionable",
       "own": 91.98,
       "gp": 4
     },
