@@ -399,7 +399,7 @@ function playerWeeks(teamId: number, { playerId, nflTeam }: Player) {
   if (!playerId) return {};
   const weeks = weekFile.teams[String(teamId)]?.[playerId] ?? {};
   const pending = weekFile.meta.pending;
-  if (LEAGUE.live && pending?.week === LEAGUE.week && nflTeam && pending.nflTeams.includes(nflTeam) && weeks[pending.week] === 0) {
+  if (pending?.week === LEAGUE.week && nflTeam && pending.nflTeams.includes(nflTeam) && weeks[pending.week] === 0) {
     const played = { ...weeks };
     delete played[pending.week];
     return played;

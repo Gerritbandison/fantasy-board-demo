@@ -504,6 +504,10 @@ export function LiveMatchupScorecard({
   const comparable = lShow != null && rShow != null;
   const share = comparable && lShow >= 0 && rShow >= 0 && lShow + rShow > 0 ? (lShow / (lShow + rShow)) * 100 : null;
   const stateLabel = matchup.state === "final" ? "Final" : matchup.state === "live" ? "In progress" : "Projected";
+  // Snapshot commentary can quote the old score or favorite after a poll.
+  const caption = matchup === base ? story : comparable
+    ? `${formatPoints(lShow)}–${formatPoints(rShow)} ${matchup.state === "live" ? "so far" : stateLabel.toLowerCase()}.`
+    : null;
 
   return (
     <section className="overflow-hidden rounded-xl bg-navy text-white" aria-label={`${stateLabel} score`}>
@@ -572,7 +576,7 @@ export function LiveMatchupScorecard({
             <span className="flex-1" style={{ background: rightTeam.color }} />
           </div>
         )}
-        <p className="mt-2.5 text-center text-sm text-white/90">{story}</p>
+        {caption && <p className="mt-2.5 text-center text-sm text-white/90">{caption}</p>}
         {seriesNote}
       </div>
     </section>

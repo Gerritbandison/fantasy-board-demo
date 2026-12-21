@@ -70,8 +70,11 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
         story={preview.story[0]}
         seriesNote={<PlayoffSeriesNote leftId={L.id} rightId={R.id} onDark className="mt-2.5" />}
       />
-      <Card title="Starting lineups" action="Weekly points · projection" bodyClassName="p-0 sm:p-0">
+      <Card title="Starting lineups" action="Weekly points · player projections" bodyClassName="p-0 sm:p-0">
         <Lineups L={L} R={R} />
+        <p className="px-4 py-2 text-xs text-slate-600 sm:px-5">
+          The lineup sums player projections. ESPN’s live team forecast above updates as games are played.
+        </p>
       </Card>
       <MoreStats title="Bench & IR">
         <div className="grid gap-5 md:grid-cols-2">
