@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { minimumGames, splitScoringLines } from "./games-played.ts";
 import type { SimModel } from "./playoff-sim.ts";
-import { buildRosterGrade, unitLetter, type ByeFile, type GradePlayer, type RosterPlayer, type RosterReport } from "./ros-grade.ts";
+import { buildRosterGrade as grade, unitLetter, type ByeFile, type GradePlayer, type RosterPlayer, type RosterReport } from "./ros-grade.ts";
 import { rosterOutlookFor, withPlayContext } from "./ros.ts";
 
 const dir = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +24,17 @@ function lines(rows: Record<string, number[]>, startWeek = 4) {
     });
   }
   return points;
+}
+
+// Keep historical scoring-line and absence tests independent of the live season feed.
+function buildRosterGrade(
+  rosters: Record<string, RosterPlayer[]>, points: Record<string, Record<string, number>>, model: SimModel, byes: ByeFile,
+) {
+  const weeks = Object.values(points).flatMap((row) => Object.keys(row).map(Number));
+  return grade(rosters, {
+    label: `Weeks ${Math.min(...weeks)}–${Math.max(...weeks)}`,
+    forPlayer: (player) => splitScoringLines(points[player.id], player),
+  }, model, byes);
 }
 
 function projectedPointsPerWeek(model: SimModel, teamId: number) {
@@ -204,8 +215,7 @@ test("a missing rest-of-season model does not invent a team rate", () => {
   assert.equal(report.field, 0);
   assert.equal(report.ppg, null);
   assert.equal(report.weeks.length, 0);
-  assert.match(report.summary, /No rest-of-season team projection/);
-  assert.doesNotMatch(report.summary, /\d+\.\d+/);
+  assert.equal(report.summary, "");
 });
 
 test("missed games drop out of the average and can pass a player who played every week", () => {
@@ -427,6 +437,32 @@ test("moving a starter to the bench and dropping the defense still grades the re
   assert.ok(Math.abs((moved.ppg ?? 0) - sample.ppg) < 1e-9);
   assert.match(rb.reason, new RegExp(`on bye in Week ${model.currentWeek}`));
   assert.ok(report.suggestions.some((line) => line.includes(starter.name) && line.includes(`Week ${model.currentWeek}`)));
+});
+
+test("every roster has season stats and the outlook ranks starters by full-season PPG", () => {
+  const league = read("league-all-teams.json");
+  const rosters = read("league-rosters.json") as Record<string, RosterPlayer[]>;
+  const all = Object.values(rosters).flat();
+  for (const team of league.teams) {
+    const report = rosterOutlookFor(team.teamId)!;
+    assert.equal(report.sampleLabel, `Weeks 1–${league.meta.currentWeek}`);
+    const players = [...team.roster.starters, ...team.roster.bench, ...team.roster.ir];
+    for (const player of players) {
+      const row = rosters[team.teamId].find((r) => r.id === String(player.playerId))!;
+      assert.ok([player.seasonPoints, player.seasonAverage, player.percentOwnedEspnWide, player.percentStarted, row.gp].every(Number.isFinite), player.name);
+      assert.equal(row.own, player.percentOwnedEspnWide);
+      if (!row.gp) continue;
+      assert.ok(Math.abs(player.seasonPoints / row.gp - player.seasonAverage) < 0.01, player.name);
+      if (row.slot === "IR") continue;
+      const fact = report.positions.flatMap((p) => p.players).find((p) => p.id === row.id)!;
+      assert.equal(fact.weeks, row.gp, player.name);
+      assert.equal(fact.ppg, player.seasonAverage, player.name);
+      assert.equal(fact.total, player.seasonPoints, player.name);
+      if (row.slot !== "Bench" && row.gp >= minimumGames(row.slot)) {
+        assert.equal(fact.field, all.filter((r) => r.slot === row.slot && (r.gp ?? 0) >= minimumGames(row.slot)).length);
+      }
+    }
+  }
 });
 
 test("rosterOutlookFor grades all 10 teams with distinct ROS ranks and team-scoped schedules", () => {

@@ -1,10 +1,10 @@
-import { minimumGames, splitScoringLines } from "./games-played.ts";
+import { minimumGames } from "./games-played.ts";
 import { focusWinProb, type SimGame, type SimModel } from "./playoff-sim.ts";
 
 /**
  * Rest-of-season grades for one franchise.
  * Counted rates come from the current roster and the games the player played.
- * See games-played.ts for which zeros are left out.
+ * ESPN season totals already exclude byes and missed games from the denominator.
  * Each slot is graded from whoever is in it. A bye, a benching, or a drop
  * removes that player from the starter board instead of throwing.
  * An empty slot or a player with no games played omits the grade. No number is filled in.
@@ -147,11 +147,16 @@ export function unitLetter(ranks: { rank: number; field: number }[]) {
   return ["", "D", "C", "B", "A"][rounded] ?? "—";
 }
 
-function scoreAll(rosters: Record<string, RosterPlayer[]>, points: Record<string, Record<string, number>>): Scored[] {
+export interface ScoringSample {
+  label: string;
+  forPlayer: (player: RosterPlayer) => { total: number; games: number; ppg: number } | undefined;
+}
+
+function scoreAll(rosters: Record<string, RosterPlayer[]>, scoring: ScoringSample): Scored[] {
   const rows: Scored[] = [];
   for (const [teamId, players] of Object.entries(rosters)) {
     for (const player of players) {
-      const sample = splitScoringLines(points[player.id], player);
+      const sample = scoring.forPlayer(player);
       rows.push({
         id: player.id,
         name: player.name,
@@ -159,30 +164,13 @@ function scoreAll(rosters: Record<string, RosterPlayer[]>, points: Record<string
         slot: player.slot,
         teamId,
         inj: player.inj,
-        total: sample.total,
-        weeks: sample.games,
-        ppg: sample.ppg,
+        total: sample?.total ?? 0,
+        weeks: sample?.games ?? 0,
+        ppg: sample?.ppg ?? 0,
       });
     }
   }
   return rows;
-}
-
-function sampleWeeks(points: Record<string, Record<string, number>>) {
-  const weeks = new Set<number>();
-  for (const row of Object.values(points)) {
-    for (const key of Object.keys(row)) {
-      const week = Number(key);
-      if (Number.isFinite(week)) weeks.add(week);
-    }
-  }
-  return [...weeks].sort((a, b) => a - b);
-}
-
-function sampleLabel(weeks: number[]) {
-  if (weeks.length === 0) return "the scoring file";
-  if (weeks.length === 1) return `Week ${weeks[0]}`;
-  return `Weeks ${weeks[0]}\u2013${weeks[weeks.length - 1]}`;
 }
 
 function gamesPhrase(games: number) {
@@ -282,18 +270,17 @@ function rosterByeNames(byes: ByeFile, week: string, names: Set<string>) {
 
 export function buildRosterGrade(
   rosters: Record<string, RosterPlayer[]>,
-  points: Record<string, Record<string, number>>,
+  scoring: ScoringSample,
   model: SimModel,
   byes: ByeFile,
   focusTeamId = String(model.focusId),
 ): RosterReport {
   const targetId = Number(focusTeamId);
   const scopedModel: SimModel = Number.isFinite(targetId) ? { ...model, focusId: targetId } : model;
-  const scored = scoreAll(rosters, points);
+  const scored = scoreAll(rosters, scoring);
   const focus = scored.filter((row) => row.teamId === focusTeamId);
   const names = new Set(focus.map((row) => row.name));
-  const weeks = sampleWeeks(points);
-  const label = sampleLabel(weeks);
+  const label = scoring.label;
   const currentWeek = scopedModel.currentWeek ?? null;
   const currentBye = new Set(currentWeek == null ? [] : rosterByeNames(byes, String(currentWeek), names));
   const positions: PosGrade[] = [];
@@ -408,7 +395,7 @@ export function buildRosterGrade(
     sampleLabel: label,
     summary:
       rosPpg == null
-        ? "No rest-of-season team projection is in the playoff model."
+        ? ""
         : `${ordinal(rosRank)} of ${rosRows.length} on ${span} team projections, ${one(rosPpg)} points per week. The letter splits that ranking into four groups. Projection from the ESPN weekly totals in the playoff model. The record is a separate argument.`,
     positions,
     weeks: outlook,

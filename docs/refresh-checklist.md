@@ -32,11 +32,12 @@ Every one of those refreshes updates the files below **together**. A page that r
 
 3. `data/league-trades.json` — player lines on processed trades: `pointsForNewTeam`, `whoWonIt.bySide` week rows, side `pointsReceived` / `pointsGained`, and `meta.pointsThrough`. Recompute `pointsGained` from the two sides' `totalPointsForNewTeam` in the same refresh. Do not leave a `spanNote` or `week8Take` that describes a partial week after that week's rows are in the file. The app grades who won from `whoWonIt.bySide` totals (even inside 10 points) and ignores a stale `pointsGained`. Offers, declines, and vetoes stay counts only. Only `accepted`, `processed`, and `upheld` rows are completed trades.
 
-4. `data/league-rosters.json`, `data/player-points-w4-7.json`, and `data/maye-byes.json` — the roster outlook, together with each team's `roster` in `data/league-all-teams.json`.
-   - The team page lists each player's points-per-game rank from `player-points-w4-7.json`, labeled with that file's week span. Keep the label. The rest-of-season team letter is the ESPN team projection, not that file.
+4. `data/league-rosters.json` and `data/maye-byes.json` — the roster outlook, together with each team's `roster` in `data/league-all-teams.json`.
+   - Match ESPN player IDs, including negative D/ST IDs. Pull each full roster for `seasonPoints`, `pointsPerGame` → `seasonAverage`, `stats.GP` → `gp`, `percentOwned` → `percentOwnedEspnWide`/`own`, and `percentStarted`. Use the same scoring cutoff for points and games played. Never add weekly scores to season totals that already include them. The Weeks 4–7 file is historical only.
    - For every team, `league-rosters.json` and `roster` (starters, bench, and IR) list the same players for `meta.currentWeek`: the same name, position, and lineup slot.
-   - Every name in `maye-byes.json` is still on the focus roster (team 7). Remove a name when that player is dropped.
-   - `data/squad-week-points.json` is the weeks 9–13 fantasy points for the five Week 14 contenders (teams 1, 2, 3, 5, and 8), from the same matchup pull. A missing week means the player was not on that roster. A stored 0 is a real zero. The squads page ranks on those weeks only. Refresh it when those weeks change. Store team ids and player ids only, never another franchise's raw ESPN name.
+   - Keep only upcoming byes for the focus roster in `maye-byes.json`.
+   - Update `data/squad-week-points.json` through the current week for the sampled franchises. Store points by franchise and player ID only while rostered. Set `meta.pending` to the scoring `week` and `nflTeams` still awaiting kickoff at the snapshot cutoff. Remove teams as they start and clear the list at final. Other zeros count.
+   - Archive injury tags in `data/injury-snapshots.json` with final player scores. Do not charge an unfinished week as missed games.
 
 5. `data/playoff-model.json` — projections for every remaining week (weeks 9–14 until those weeks are played). Mark a finished game `counted: true` and set `homeCurrent` / `awayCurrent`. Update team `wins`, `losses`, and `pf`. Update `biasNote` when the sample window moves (it is the sentence on the simulator). Update `presets` when a named window such as "Weeks 4–7" is no longer the one on the slider. `source` stays the long method note.
 

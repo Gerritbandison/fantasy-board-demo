@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import weekRaw from "../data/squad-week-points.json" with { type: "json" };
-import { TEAMS, team } from "./league.ts";
+import { LEAGUE, TEAMS, team } from "./league.ts";
 import { hasOtherRawName } from "./names.ts";
 import {
   bestLineup,
@@ -161,6 +161,17 @@ test("a bye, IR or a suspension cannot fill a lineup or backup slot", () => {
   assert.equal(squad.benchCounted, 0);
 });
 
+test("the form window reaches the scoreboard without counting pre-kickoff zeros", () => {
+  const report = squadReport();
+  assert.equal(report.recentWeeks.at(-1), LEAGUE.week);
+  for (const squad of report.squads) {
+    for (const p of squad.players) {
+      const score = team(squad.id).roster.starters.find((row) => row.playerId === p.id)?.score;
+      if (score) assert.equal(p.weeks[LEAGUE.week], score);
+    }
+  }
+});
+
 test("the live report ranks the current sample on roster facts only", () => {
   const report = squadReport();
   const sampled = TEAMS.filter((t) => Object.hasOwn(weekRaw.teams, t.id));
@@ -203,7 +214,14 @@ test("the live report ranks the current sample on roster facts only", () => {
 
   const samples: Record<string, Record<string, Record<string, number>>> = weekRaw.teams;
   for (const squad of report.squads) {
-    for (const row of squad.players) assert.deepEqual(row.weeks, samples[squad.id][row.id] ?? {});
+    for (const row of squad.players) {
+      const expected = { ...samples[squad.id][row.id] };
+      const pending = weekRaw.meta.pending;
+      if (pending?.nflTeams.includes(row.nflTeam ?? "") && expected[pending.week] === 0) {
+        delete expected[pending.week];
+      }
+      assert.deepEqual(row.weeks, expected);
+    }
   }
 
   const packed = JSON.stringify(report);

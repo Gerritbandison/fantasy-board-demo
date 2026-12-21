@@ -1,19 +1,4 @@
 {
-  "source": "Bye weeks for players still on team 7. Kept from the previous file when this pull had no bye field. The 2026-12-20 8:00 PM ET roster still has every name below. Drew Stevens, Cam Ward, RJ Harvey, Bryce Young, and Browns D/ST have no bye in this pull.",
-  "byes": {
-    "8": [
-      "Cam Skattebo",
-      "Isaiah Likely"
-    ],
-    "9": [
-      "Tony Pollard"
-    ],
-    "11": [
-      "Drake Maye",
-      "Josh Jacobs",
-      "Puka Nacua",
-      "Matthew Golden",
-      "Harold Fannin Jr."
-    ]
-  }
+  "source": "No remaining 2026 NFL byes after Week 14.",
+  "byes": {}
 }
