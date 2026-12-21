@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-20T21:35:00Z",
+    "generatedAt": "2026-12-20T20:00:00-05:00",
     "source": "Flaim Fantasy (ESPN)",
     "leagueId": "12115010",
     "season": 2026,
@@ -49,16 +49,17 @@
       "2026-12-16T10:15:00-05:00. Wednesday pull, about 10:15 AM ET, after waivers. Waivers processed at 3:50 AM ET. Week 15 has not started: every score is 0 and every winner is UNDECIDED. meta.currentWeek stays 15 and weekInProgress.final stays false. Records, points, ranks, and seeds stay at the Week 14 finals. The Week 15 projections are the single-week ESPN team totals for scoring period 15, not a two-week sum. Pairings and projections: winners Bibi's Boys (seed 1) 136.96 vs Chewy's Warriors (seed 4) 130.89; winners Jahmyr I Go Again (seed 2) 121.84 vs Dimes McSorley (seed 3) 123.00; consolation Easy Peasy Lemon Squeezy (seed 5) 115.87 vs Sandusky's Soldiers (seed 6) 129.99; consolation All Heart (seed 7) 133.12 vs Kabul FC (seed 8) 117.06; consolation Maye i give you a blowj0b (seed 9) 131.17 vs Smert Fellas (seed 10) 102.47. Completed moves stored, all FAAB 0: Jahmyr I Go Again added Bo Nix (QB, DEN) and dropped Fernando Mendoza (QB, LV). Bo Nix is on the bench. Matthew Stafford moved from the bench to QB. Jahmyr Gibbs (still Questionable) moved from the bench to RB. Kyren Williams moved from RB to the bench. Dimes McSorley added Sam Darnold (QB, SEA) and dropped Malachi Fields (WR, NYG). Darnold is on the bench. Breece Hall moved from the bench to RB. Bucky Irving moved from RB to the bench and is now Questionable. Chewy's Warriors added Sean Tucker (RB, TB) into FLEX and moved Emeka Egbuka from FLEX to the bench. On 2026-12-15 Chewy's Warriors dropped Joe Milton III (QB, PHI) and Sione Vaki (RB, DET). Chewy's Warriors failed a Bo Nix claim (FAILED_INVALIDPLAYERSOURCE). That claim is not stored. Easy Peasy Lemon Squeezy moved Derrick Henry from RB to the bench, Javonte Williams (still Questionable) from the bench to RB, Parker Washington (still Questionable) from the bench to FLEX, and Tre Tucker from FLEX to the bench. Maye i give you a blowj0b moved Harold Fannin Jr. from TE to the bench, Isaiah Likely from FLEX to TE, and Ollie Gordon II (still Doubtful) from the bench to FLEX. Smert Fellas: D'Andre Swift is no longer Questionable. No other roster slot or injury changed. No trades. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Bo Nix, Sam Darnold, and Sean Tucker have no bye, roster rate, or season line in this pull.",
       "2026-12-17T23:47:00-05:00. Thursday night pull, about 11:47 PM ET, after Thursday Night Football. Week 15 is in progress and only Thursday games have scored. Live scores: Bibi's Boys 0 vs Chewy's Warriors 0; Jahmyr I Go Again 4.3 vs Dimes McSorley 31.3; Easy Peasy Lemon Squeezy 0 vs Sandusky's Soldiers 0; All Heart 28.2 vs Kabul FC 38.18; Maye i give you a blowj0b 0 vs Smert Fellas 8.6. Every Week 15 winner is UNDECIDED. Bibi's Boys vs Chewy's Warriors and Easy Peasy Lemon Squeezy vs Sandusky's Soldiers are still 0-0 and not started. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull: Bibi's Boys 137.01 vs Chewy's Warriors 130.98; Jahmyr I Go Again 116.39 vs Dimes McSorley 116.99; Easy Peasy Lemon Squeezy 115.85 vs Sandusky's Soldiers 130.67; All Heart 139.89 vs Kabul FC 109.33; Maye i give you a blowj0b 131.11 vs Smert Fellas 101.63. The Week 15 projections are the single-week ESPN team totals for scoring period 15, not a two-week sum. The largest live score is 38.18 (Kabul FC). The largest live margin is 27 (Dimes McSorley 31.3, Jahmyr I Go Again 4.3). Thursday points on the scoreboard: Ladd McConkey 4.3 for Jahmyr I Go Again; Christian McCaffrey 28.2 for All Heart; Omarion Hampton 8.6 for Smert Fellas; George Kittle 13.8, Deebo Samuel Sr. 9.5, and 49ers D/ST 8 for Dimes McSorley; Brock Purdy 22.58 and Mike Evans 15.6 for Kabul FC. Bench points from those games, not in the team total: Keenan Allen 3.3 for Bibi's Boys; Kaelon Black 9.1 for All Heart. Completed moves that were not already stored: Bibi's Boys add 2026-12-17: added Emanuel Wilson (RB, SEA); dropped Tank Dell (WR, HOU); Jahmyr I Go Again add 2026-12-17: added Raheim Sanders (RB, CLE); dropped Brandon Aiyuk (WR, FA). Lineup slots that changed: Jahmyr I Go Again: Matthew Stafford (QB -> Bench); Jahmyr I Go Again: Bo Nix (Bench -> QB). Injury tags that changed: Bibi's Boys: Brock Bowers: active -> Questionable; Bibi's Boys: Zach Charbonnet: active -> Questionable; Jahmyr I Go Again: Chris Boswell: active -> Questionable; All Heart: Patrick Mahomes: Questionable -> active; All Heart: T.J. Hockenson: active -> Questionable; Easy Peasy Lemon Squeezy: Javonte Williams: Questionable -> active; Easy Peasy Lemon Squeezy: Rhamondre Stevenson: active -> Questionable; Easy Peasy Lemon Squeezy: Parker Washington: Questionable -> active; Smert Fellas: CeeDee Lamb: Questionable -> active; Smert Fellas: Kyle Pitts Sr.: active -> Questionable; Maye i give you a blowj0b: Harold Fannin Jr.: active -> Questionable; Maye i give you a blowj0b: Ollie Gordon II: Doubtful -> Questionable; Maye i give you a blowj0b: Josh Jacobs: active -> Questionable; Dimes McSorley: Zay Flowers: active -> Questionable; Dimes McSorley: Deebo Samuel Sr.: Questionable -> active; Sandusky's Soldiers: Joe Burrow: active -> Questionable; Sandusky's Soldiers: Tucker Kraft: Out -> IR; Sandusky's Soldiers: Isiah Pacheco: active -> Questionable; Sandusky's Soldiers: Xavier Hutchinson: active -> Questionable; Kabul FC: Bhayshul Tuten: active -> Questionable. New players: Bibi's Boys: Emanuel Wilson (RB, SEA) at Bench; Jahmyr I Go Again: Raheim Sanders (RB, CLE) at Bench. Roster departures: Bibi's Boys no longer rosters Tank Dell (WR, HOU); Jahmyr I Go Again no longer rosters Brandon Aiyuk (WR, FA). Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Emanuel Wilson and Raheim Sanders have no bye, roster rate, or season line in this pull. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file.",
       "2026-12-20T13:27:43-05:00. Sunday afternoon pull, about 1:27 PM ET, after Saturday NFL games and during the live Sunday 1 PM kickoff window. Week 15 is the first playoff round and is in progress. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 46.2 vs Chewy's Warriors 31.5; Jahmyr I Go Again 22.8 vs Dimes McSorley 40.3; Easy Peasy Lemon Squeezy 47.14 vs Sandusky's Soldiers 28.3; All Heart 37.6 vs Kabul FC 46.68; Maye i give you a blowj0b 55.74 vs Smert Fellas 51.78. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 134.73 vs Chewy's Warriors 132.2; Jahmyr I Go Again 104.5 vs Dimes McSorley 115.18; Easy Peasy Lemon Squeezy 127.53 vs Sandusky's Soldiers 121.07; All Heart 140.06 vs Kabul FC 104.1; Maye i give you a blowj0b 148.05 vs Smert Fellas 115.22. The largest live score is 55.74 (Maye i give you a blowj0b). The largest live margin is 18.84 (Easy Peasy Lemon Squeezy 47.14, Sandusky's Soldiers 28.3). Starter scores on the board: Bibi's Boys: Ja'Marr Chase 3.2, Luther Burden III 21.2, Zach Charbonnet 7.7, Steelers D/ST 11, Shedeur Sanders 3.1; Jahmyr I Go Again: Bijan Robinson 3.6, Ladd McConkey 4.3, Rome Odunze 15.2, Tyler Warren -0.3; Chewy's Warriors: Jaxon Smith-Njigba 17.5, Tetairoa McMillan 12.6, Jaylen Warren 0.2, C.J. Stroud 0.4, Sean Tucker 0.8; All Heart: Christian McCaffrey 28.2, Chris Olave 3.1, Christian Watson 2.1, Chase Brown 3.8, Jacory Croskey-Merritt 0.4; Easy Peasy Lemon Squeezy: Josh Allen 32.54, Derrick Henry 0.2, Tee Higgins 12.8, Dalton Kincaid 1.6; Smert Fellas: Omarion Hampton 8.6, D'Andre Swift 16.5, DeVonta Smith 19.9, Cam Little 4, Eagles D/ST 2, Anthony Richardson Sr. 0.78; Maye i give you a blowj0b: Tony Pollard 4.2, Josh Jacobs 0.3, DJ Moore 29.3, Cam Ward 11.94, Browns D/ST 10; Dimes McSorley: George Kittle 13.8, Deebo Samuel Sr. 9.5, 49ers D/ST 8, Tyler Bass 9; Sandusky's Soldiers: James Cook III 11.5, Carnell Tate 3, Joe Burrow 6.4, Jalen Coker 1.4, Seahawks D/ST 6; Kabul FC: Mike Evans 15.6, Chuba Hubbard 0.5, Brock Purdy 22.58, AJ Barner 8. Completed moves that were not already stored: Chewy's Warriors add 2026-12-20: added Josh Williams (RB, TB); dropped nobody; Easy Peasy Lemon Squeezy add 2026-12-18: added Jets D/ST (D/ST, NYJ); dropped Bears D/ST (D/ST, CHI). Lineup slots that changed: Jahmyr I Go Again: Rams D/ST (Bench -> D/ST); Jahmyr I Go Again: Jaguars D/ST (D/ST -> Bench); Easy Peasy Lemon Squeezy: Derrick Henry (Bench -> RB); Easy Peasy Lemon Squeezy: Rhamondre Stevenson (RB -> Bench); Smert Fellas: CeeDee Lamb (Bench -> WR); Smert Fellas: D'Andre Swift (Bench -> RB); Smert Fellas: Woody Marks (RB -> Bench); Smert Fellas: KC Concepcion (WR -> Bench); Maye i give you a blowj0b: Ollie Gordon II (FLEX -> Bench); Maye i give you a blowj0b: Josh Jacobs (RB -> FLEX); Maye i give you a blowj0b: RJ Harvey (Bench -> RB). Injury tags that changed: Bibi's Boys: Brock Bowers: Questionable -> active; Bibi's Boys: Trevor Lawrence: Questionable -> Out; Jahmyr I Go Again: Jahmyr Gibbs: Questionable -> active; Jahmyr I Go Again: Chris Boswell: Questionable -> Out; Jahmyr I Go Again: Antonio Williams: Questionable -> active; Easy Peasy Lemon Squeezy: Rhamondre Stevenson: Questionable -> active; Smert Fellas: Kyle Pitts Sr.: Questionable -> active; Smert Fellas: Quinshon Judkins: Questionable -> Out; Maye i give you a blowj0b: Harold Fannin Jr.: Questionable -> active; Maye i give you a blowj0b: Denzel Boston: Questionable -> active; Maye i give you a blowj0b: Ollie Gordon II: Questionable -> Out; Maye i give you a blowj0b: Josh Jacobs: Questionable -> active; Dimes McSorley: Saquon Barkley: active -> Questionable; Dimes McSorley: Zay Flowers: Questionable -> active; Dimes McSorley: Bucky Irving: Questionable -> Out; Dimes McSorley: Deebo Samuel Sr.: active -> Questionable; Sandusky's Soldiers: Joe Burrow: Questionable -> active; Sandusky's Soldiers: Isiah Pacheco: Questionable -> Out; Sandusky's Soldiers: Xavier Hutchinson: Questionable -> active; Kabul FC: Bhayshul Tuten: Questionable -> active; Kabul FC: Dominic Zvada: active -> Out. New players: Chewy's Warriors: Josh Williams (RB, TB) at Bench; Easy Peasy Lemon Squeezy: Jets D/ST (D/ST, NYJ) at D/ST. Roster departures: Easy Peasy Lemon Squeezy no longer rosters Bears D/ST (D/ST, CHI). Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Josh Williams and Jets D/ST have no bye, roster rate, or season line in this pull. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file.",
-      "2026-12-20T21:35:00Z. Sunday early-slate pull, about 4:35 PM ET, after the 1 PM NFL games. Week 15 is the first playoff round and is still in progress. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 72.82 vs Chewy's Warriors 103.7; Jahmyr I Go Again 63.76 vs Dimes McSorley 57.4; Easy Peasy Lemon Squeezy 91.04 vs Sandusky's Soldiers 55.18; All Heart 78.7 vs Kabul FC 72.98; Maye i give you a blowj0b 103.46 vs Smert Fellas 114.5. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 129.14 vs Chewy's Warriors 132.75; Jahmyr I Go Again 99.6 vs Dimes McSorley 113.6; Easy Peasy Lemon Squeezy 109.1 vs Sandusky's Soldiers 75.47; All Heart 127.49 vs Kabul FC 102.14; Maye i give you a blowj0b 114.34 vs Smert Fellas 132.86. The largest live score is 114.5 (Smert Fellas). The largest live margin is 35.86 (Easy Peasy Lemon Squeezy 91.04, Sandusky's Soldiers 55.18). Starter scores on the board: Bibi's Boys: Ja'Marr Chase 27.1, Luther Burden III 21.2, Zach Charbonnet 7.7, Steelers D/ST 10, Jonah Coleman 2.3, Shedeur Sanders 4.52; Jahmyr I Go Again: Bijan Robinson 11.5, Nico Collins 8.7, Ladd McConkey 4.3, Rome Odunze 15.2, Tyler Warren 12.5, Rams D/ST 10, Bo Nix 1.56; Chewy's Warriors: Jaxon Smith-Njigba 17.5, Tetairoa McMillan 34.1, Ka'imi Fairbairn 6, Jaylen Warren 4.9, C.J. Stroud 8.9, Broncos D/ST 11, Sean Tucker 21.3; All Heart: Christian McCaffrey 28.2, Chris Olave 19.4, Christian Watson 17.6, Chase Brown 11.1, Jacory Croskey-Merritt 1.4, Jason Sanders 1; Easy Peasy Lemon Squeezy: Josh Allen 32.54, Derrick Henry 13.4, Javonte Williams 0.6, Tee Higgins 21.6, Parker Washington 8.3, Dalton Kincaid 1.6, Jets D/ST 13; Smert Fellas: Omarion Hampton 8.6, D'Andre Swift 16.5, Kyle Pitts Sr. 17.7, Malik Nabers 21.4, DeVonta Smith 19.9, Cam Little 12, Eagles D/ST 2, Anthony Richardson Sr. 16.4; Maye i give you a blowj0b: Tony Pollard 17.8, Isaiah Likely 4, Matthew Golden 8.4, Josh Jacobs 17.5, DJ Moore 29.3, Drew Stevens 2, Cam Ward 18.76, RJ Harvey 0.7, Browns D/ST 5; Dimes McSorley: Zay Flowers 10.4, Breece Hall 4.1, George Kittle 13.8, Deebo Samuel Sr. 9.5, 49ers D/ST 8, Blake Corum 2.6, Tyler Bass 9; Sandusky's Soldiers: James Cook III 11.5, Jonathan Taylor 9.6, Carnell Tate 5.1, Joe Burrow 16.18, Jalen Coker 4.8, Spencer Shrader 2, Seahawks D/ST 6; Kabul FC: Ashton Jeanty 0.8, Mike Evans 15.6, Chuba Hubbard 26, Brock Purdy 22.58, AJ Barner 8. The two completed moves since Thursday were already stored: Chewy's Warriors add 2026-12-20: added Josh Williams (RB, TB); dropped nobody; Easy Peasy Lemon Squeezy add 2026-12-18: added Jets D/ST (D/ST, NYJ); dropped Bears D/ST (D/ST, CHI). No newer completed add, drop, or waiver is in this pull. Lineup slots that changed: All Heart: Travis Kelce (Bench -> TE); All Heart: T.J. Hockenson (TE -> Bench). Injury tags that changed: Jahmyr I Go Again: Bijan Robinson: active -> Questionable; All Heart: Chase Brown: active -> Questionable; Easy Peasy Lemon Squeezy: Drake London: active -> Questionable; Sandusky's Soldiers: Carnell Tate: active -> Questionable. Josh Williams remains on Chewy's Warriors at Bench. Jets D/ST remains on Easy Peasy Lemon Squeezy at D/ST. Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file."
+      "2026-12-20T21:35:00Z. Sunday early-slate pull, about 4:35 PM ET, after the 1 PM NFL games. Week 15 is the first playoff round and is still in progress. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 72.82 vs Chewy's Warriors 103.7; Jahmyr I Go Again 63.76 vs Dimes McSorley 57.4; Easy Peasy Lemon Squeezy 91.04 vs Sandusky's Soldiers 55.18; All Heart 78.7 vs Kabul FC 72.98; Maye i give you a blowj0b 103.46 vs Smert Fellas 114.5. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 129.14 vs Chewy's Warriors 132.75; Jahmyr I Go Again 99.6 vs Dimes McSorley 113.6; Easy Peasy Lemon Squeezy 109.1 vs Sandusky's Soldiers 75.47; All Heart 127.49 vs Kabul FC 102.14; Maye i give you a blowj0b 114.34 vs Smert Fellas 132.86. The largest live score is 114.5 (Smert Fellas). The largest live margin is 35.86 (Easy Peasy Lemon Squeezy 91.04, Sandusky's Soldiers 55.18). Starter scores on the board: Bibi's Boys: Ja'Marr Chase 27.1, Luther Burden III 21.2, Zach Charbonnet 7.7, Steelers D/ST 10, Jonah Coleman 2.3, Shedeur Sanders 4.52; Jahmyr I Go Again: Bijan Robinson 11.5, Nico Collins 8.7, Ladd McConkey 4.3, Rome Odunze 15.2, Tyler Warren 12.5, Rams D/ST 10, Bo Nix 1.56; Chewy's Warriors: Jaxon Smith-Njigba 17.5, Tetairoa McMillan 34.1, Ka'imi Fairbairn 6, Jaylen Warren 4.9, C.J. Stroud 8.9, Broncos D/ST 11, Sean Tucker 21.3; All Heart: Christian McCaffrey 28.2, Chris Olave 19.4, Christian Watson 17.6, Chase Brown 11.1, Jacory Croskey-Merritt 1.4, Jason Sanders 1; Easy Peasy Lemon Squeezy: Josh Allen 32.54, Derrick Henry 13.4, Javonte Williams 0.6, Tee Higgins 21.6, Parker Washington 8.3, Dalton Kincaid 1.6, Jets D/ST 13; Smert Fellas: Omarion Hampton 8.6, D'Andre Swift 16.5, Kyle Pitts Sr. 17.7, Malik Nabers 21.4, DeVonta Smith 19.9, Cam Little 12, Eagles D/ST 2, Anthony Richardson Sr. 16.4; Maye i give you a blowj0b: Tony Pollard 17.8, Isaiah Likely 4, Matthew Golden 8.4, Josh Jacobs 17.5, DJ Moore 29.3, Drew Stevens 2, Cam Ward 18.76, RJ Harvey 0.7, Browns D/ST 5; Dimes McSorley: Zay Flowers 10.4, Breece Hall 4.1, George Kittle 13.8, Deebo Samuel Sr. 9.5, 49ers D/ST 8, Blake Corum 2.6, Tyler Bass 9; Sandusky's Soldiers: James Cook III 11.5, Jonathan Taylor 9.6, Carnell Tate 5.1, Joe Burrow 16.18, Jalen Coker 4.8, Spencer Shrader 2, Seahawks D/ST 6; Kabul FC: Ashton Jeanty 0.8, Mike Evans 15.6, Chuba Hubbard 26, Brock Purdy 22.58, AJ Barner 8. The two completed moves since Thursday were already stored: Chewy's Warriors add 2026-12-20: added Josh Williams (RB, TB); dropped nobody; Easy Peasy Lemon Squeezy add 2026-12-18: added Jets D/ST (D/ST, NYJ); dropped Bears D/ST (D/ST, CHI). No newer completed add, drop, or waiver is in this pull. Lineup slots that changed: All Heart: Travis Kelce (Bench -> TE); All Heart: T.J. Hockenson (TE -> Bench). Injury tags that changed: Jahmyr I Go Again: Bijan Robinson: active -> Questionable; All Heart: Chase Brown: active -> Questionable; Easy Peasy Lemon Squeezy: Drake London: active -> Questionable; Sandusky's Soldiers: Carnell Tate: active -> Questionable. Josh Williams remains on Chewy's Warriors at Bench. Jets D/ST remains on Easy Peasy Lemon Squeezy at D/ST. Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file.",
+      "2026-12-20T20:00:00-05:00. Sunday late-slate pull, about 8:00 PM ET, after the 4 PM NFL games and before Sunday Night Football. Week 15 is the first playoff round and is still in progress. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 108.72 vs Chewy's Warriors 97.7; Jahmyr I Go Again 80.24 vs Dimes McSorley 94; Easy Peasy Lemon Squeezy 97.24 vs Sandusky's Soldiers 55.18; All Heart 86.7 vs Kabul FC 94.68; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 136.52 vs Chewy's Warriors 129.83; Jahmyr I Go Again 103.16 vs Dimes McSorley 109; Easy Peasy Lemon Squeezy 105.83 vs Sandusky's Soldiers 75.47; All Heart 124.81 vs Kabul FC 110.22; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. The largest live score is 118.6 (Smert Fellas). The largest live margin is 42.06 (Easy Peasy Lemon Squeezy 97.24, Sandusky's Soldiers 55.18). Starter scores on the board: Bibi's Boys: Ja'Marr Chase 27.1, Brock Bowers 20, Luther Burden III 21.2, Zach Charbonnet 7.7, Steelers D/ST 10, Jonah Coleman 18.2, Shedeur Sanders 4.52; Jahmyr I Go Again: Bijan Robinson 11.5, Nico Collins 8.7, Ladd McConkey 4.3, Rome Odunze 15.2, Tyler Warren 12.5, Rams D/ST 7, Bo Nix 21.04; Chewy's Warriors: Jaxon Smith-Njigba 17.5, Tetairoa McMillan 34.1, Ka'imi Fairbairn 6, Jaylen Warren 4.9, C.J. Stroud 8.9, Broncos D/ST 5, Sean Tucker 21.3; All Heart: Christian McCaffrey 28.2, Chris Olave 19.4, Christian Watson 17.6, Chase Brown 11.1, Jacory Croskey-Merritt 1.4, Jason Sanders 9; Easy Peasy Lemon Squeezy: Josh Allen 32.54, Derrick Henry 13.4, Javonte Williams 9.8, Tee Higgins 21.6, Parker Washington 8.3, Dalton Kincaid 1.6, Jets D/ST 10; Smert Fellas: Omarion Hampton 8.6, CeeDee Lamb 4.1, D'Andre Swift 16.5, Kyle Pitts Sr. 17.7, Malik Nabers 21.4, DeVonta Smith 19.9, Cam Little 12, Eagles D/ST 2, Anthony Richardson Sr. 16.4; Maye i give you a blowj0b: Tony Pollard 17.8, Isaiah Likely 4, Matthew Golden 8.4, Josh Jacobs 17.5, DJ Moore 29.3, Drew Stevens 2, Cam Ward 18.76, RJ Harvey 11.7, Browns D/ST 5; Dimes McSorley: Zay Flowers 10.4, Breece Hall 5.9, George Kittle 13.8, Deebo Samuel Sr. 9.5, 49ers D/ST 8, Blake Corum 23.4, George Pickens 14, Tyler Bass 9; Sandusky's Soldiers: James Cook III 11.5, Jonathan Taylor 9.6, Carnell Tate 5.1, Joe Burrow 16.18, Jalen Coker 4.8, Spencer Shrader 2, Seahawks D/ST 6; Kabul FC: Ashton Jeanty 22.5, Mike Evans 15.6, Chuba Hubbard 26, Brock Purdy 22.58, AJ Barner 8. No newer completed add, drop, or waiver is in this pull. The two completed moves from the afternoon pulls were already stored: Chewy's Warriors add 2026-12-20: added Josh Williams (RB, TB); dropped nobody; Easy Peasy Lemon Squeezy add 2026-12-18: added Jets D/ST (D/ST, NYJ); dropped Bears D/ST (D/ST, CHI). No lineup slots changed. Injury tags that changed: All Heart: T.J. Hockenson: Questionable -> active; Maye i give you a blowj0b: Josh Jacobs: active -> Questionable. Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file."
     ],
     "displayPolicy": "Team 7 shows its ESPN name and ESPN abbreviation. Other teams use their clean display names.",
-    "updatedAt": "2026-12-20T21:35:00Z",
-    "pulledAt": "2026-12-20T21:35:00Z",
+    "updatedAt": "2026-12-20T20:00:00-05:00",
+    "pulledAt": "2026-12-20T20:00:00-05:00",
     "weekInProgress": {
       "week": 15,
       "final": false,
-      "label": "Week 15 in progress, Sunday early slate",
-      "asOf": "2026-12-20T21:35:00Z"
+      "label": "Week 15 in progress, Sunday late slate",
+      "asOf": "2026-12-20T20:00:00-05:00"
     }
   },
   "league": {
@@ -1962,10 +1963,10 @@
         "week": 15,
         "homeTeamId": 1,
         "awayTeamId": 3,
-        "homeProjected": 129.14,
-        "awayProjected": 132.75,
-        "homeCurrentPoints": 72.82,
-        "awayCurrentPoints": 103.7,
+        "homeProjected": 136.52,
+        "awayProjected": 129.83,
+        "homeCurrentPoints": 108.72,
+        "awayCurrentPoints": 97.7,
         "winner": "UNDECIDED",
         "margin": null,
         "status": "in-progress",
@@ -1983,10 +1984,10 @@
         "week": 15,
         "homeTeamId": 2,
         "awayTeamId": 8,
-        "homeProjected": 99.6,
-        "awayProjected": 113.6,
-        "homeCurrentPoints": 63.76,
-        "awayCurrentPoints": 57.4,
+        "homeProjected": 103.16,
+        "awayProjected": 109,
+        "homeCurrentPoints": 80.24,
+        "awayCurrentPoints": 94,
         "winner": "UNDECIDED",
         "margin": null,
         "status": "in-progress",
@@ -2004,9 +2005,9 @@
         "week": 15,
         "homeTeamId": 5,
         "awayTeamId": 10,
-        "homeProjected": 109.1,
+        "homeProjected": 105.83,
         "awayProjected": 75.47,
-        "homeCurrentPoints": 91.04,
+        "homeCurrentPoints": 97.24,
         "awayCurrentPoints": 55.18,
         "winner": "UNDECIDED",
         "margin": null,
@@ -2025,10 +2026,10 @@
         "week": 15,
         "homeTeamId": 4,
         "awayTeamId": 11,
-        "homeProjected": 127.49,
-        "awayProjected": 102.14,
-        "homeCurrentPoints": 78.7,
-        "awayCurrentPoints": 72.98,
+        "homeProjected": 124.81,
+        "awayProjected": 110.22,
+        "homeCurrentPoints": 86.7,
+        "awayCurrentPoints": 94.68,
         "winner": "UNDECIDED",
         "margin": null,
         "status": "in-progress",
@@ -2046,10 +2047,10 @@
         "week": 15,
         "homeTeamId": 7,
         "awayTeamId": 6,
-        "homeProjected": 114.34,
-        "awayProjected": 132.86,
-        "homeCurrentPoints": 103.46,
-        "awayCurrentPoints": 114.5,
+        "homeProjected": 114.46,
+        "awayProjected": 118.6,
+        "homeCurrentPoints": 114.46,
+        "awayCurrentPoints": 118.6,
         "winner": "UNDECIDED",
         "margin": null,
         "status": "in-progress",
@@ -2368,7 +2369,7 @@
             "seasonPoints": 149.8,
             "seasonAverage": 18.73,
             "projection": 13.39,
-            "score": 0
+            "score": 20
           },
           {
             "name": "Amon-Ra St. Brown",
@@ -2470,7 +2471,7 @@
             "seasonPoints": 129.3,
             "seasonAverage": 16.16,
             "projection": 18.25,
-            "score": 2.3
+            "score": 18.2
           },
           {
             "name": "Shedeur Sanders",
@@ -2974,12 +2975,12 @@
       "week15": {
         "opponentTeamId": 3,
         "homeAway": "home",
-        "projected": 129.14,
-        "opponentProjected": 132.75,
-        "currentPoints": 72.82,
+        "projected": 136.52,
+        "opponentProjected": 129.83,
+        "currentPoints": 108.72,
         "status": "in-progress",
-        "opponentCurrentPoints": 103.7,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 97.7,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -3277,7 +3278,7 @@
             "seasonPoints": 80,
             "seasonAverage": 6.67,
             "projection": 5.38,
-            "score": 10
+            "score": 7
           },
           {
             "name": "Chris Boswell",
@@ -3304,7 +3305,7 @@
             "acquisitionType": "ADD",
             "playerId": 4426338,
             "projection": 18.91,
-            "score": 1.56
+            "score": 21.04
           }
         ],
         "bench": [
@@ -3323,7 +3324,7 @@
             "seasonPoints": 183.3,
             "seasonAverage": 15.28,
             "projection": 14.34,
-            "score": 0
+            "score": 13.9
           },
           {
             "name": "Matthew Stafford",
@@ -3340,7 +3341,7 @@
             "seasonPoints": 176.46,
             "seasonAverage": 14.71,
             "projection": 15.63,
-            "score": 0.32
+            "score": 15
           },
           {
             "name": "Josh Downs",
@@ -3389,7 +3390,7 @@
             "seasonPoints": 93.4,
             "seasonAverage": 11.68,
             "projection": 11.7,
-            "score": 4.6
+            "score": 21.4
           },
           {
             "name": "Jaguars D/ST",
@@ -3848,12 +3849,12 @@
       "week15": {
         "opponentTeamId": 8,
         "homeAway": "home",
-        "projected": 99.6,
-        "opponentProjected": 113.6,
-        "currentPoints": 63.76,
+        "projected": 103.16,
+        "opponentProjected": 109,
+        "currentPoints": 80.24,
         "status": "in-progress",
-        "opponentCurrentPoints": 57.4,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 94,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -4167,7 +4168,7 @@
             "seasonPoints": 86,
             "seasonAverage": 7.17,
             "projection": 7.58,
-            "score": 11
+            "score": 5
           },
           {
             "name": "Sean Tucker",
@@ -4729,12 +4730,12 @@
       "week15": {
         "opponentTeamId": 1,
         "homeAway": "away",
-        "projected": 132.75,
-        "opponentProjected": 129.14,
-        "currentPoints": 103.7,
+        "projected": 129.83,
+        "opponentProjected": 136.52,
+        "currentPoints": 97.7,
         "status": "in-progress",
-        "opponentCurrentPoints": 72.82,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 108.72,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -5063,7 +5064,7 @@
             "seasonPoints": 122,
             "seasonAverage": 10.17,
             "projection": 13.2,
-            "score": 1
+            "score": 9
           }
         ],
         "bench": [
@@ -5082,7 +5083,7 @@
             "seasonPoints": 115,
             "seasonAverage": 8.85,
             "projection": 9.03,
-            "score": 0
+            "score": 6
           },
           {
             "name": "Jordan Addison",
@@ -5123,7 +5124,7 @@
             "position": "TE",
             "nflTeam": "MIN",
             "lineupSlot": "Bench",
-            "injuryStatus": "Questionable",
+            "injuryStatus": null,
             "byeWeek": 6,
             "acquisitionType": "ADD",
             "percentOwnedEspnWide": 92.52,
@@ -5181,7 +5182,7 @@
             "seasonPoints": 169.4,
             "seasonAverage": 14.12,
             "projection": 17.02,
-            "score": 2.88
+            "score": 12.34
           }
         ],
         "ir": [
@@ -5645,12 +5646,12 @@
       "week15": {
         "opponentTeamId": 11,
         "homeAway": "home",
-        "projected": 127.49,
-        "opponentProjected": 102.14,
-        "currentPoints": 78.7,
+        "projected": 124.81,
+        "opponentProjected": 110.22,
+        "currentPoints": 86.7,
         "status": "in-progress",
-        "opponentCurrentPoints": 72.98,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 94.68,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -5897,7 +5898,7 @@
             "seasonPoints": 232.3,
             "seasonAverage": 17.87,
             "projection": 15.51,
-            "score": 0.6
+            "score": 9.8
           },
           {
             "name": "Tee Higgins",
@@ -5975,7 +5976,7 @@
             "injuryStatus": null,
             "playerId": -16020,
             "projection": 7.53,
-            "score": 13,
+            "score": 10,
             "acquisitionType": "ADD"
           }
         ],
@@ -5995,7 +5996,7 @@
             "seasonPoints": 65,
             "seasonAverage": 5.42,
             "projection": 8.17,
-            "score": 0
+            "score": 3.6
           },
           {
             "name": "Rhamondre Stevenson",
@@ -6063,7 +6064,7 @@
             "seasonPoints": 121.6,
             "seasonAverage": 10.13,
             "projection": 7.31,
-            "score": 0
+            "score": 9.5
           },
           {
             "name": "Tyler Allgeier",
@@ -6079,7 +6080,7 @@
             "seasonPoints": 132.8,
             "seasonAverage": 10.22,
             "projection": 11.58,
-            "score": 2.5
+            "score": 6.4
           },
           {
             "name": "Mike Gesicki",
@@ -6377,12 +6378,12 @@
       "week15": {
         "opponentTeamId": 10,
         "homeAway": "home",
-        "projected": 109.1,
+        "projected": 105.83,
         "opponentProjected": 75.47,
-        "currentPoints": 91.04,
+        "currentPoints": 97.24,
         "status": "in-progress",
         "opponentCurrentPoints": 55.18,
-        "asOf": "2026-12-20T21:35:00Z"
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -6595,7 +6596,7 @@
             "seasonPoints": 293.5,
             "seasonAverage": 22.58,
             "projection": 20.52,
-            "score": 0
+            "score": 4.1
           },
           {
             "name": "D'Andre Swift",
@@ -6747,7 +6748,7 @@
             "seasonPoints": 271.12,
             "seasonAverage": 20.86,
             "projection": 16.56,
-            "score": 0.1
+            "score": 28.04
           },
           {
             "name": "Woody Marks",
@@ -6831,7 +6832,7 @@
             "seasonPoints": 128.4,
             "seasonAverage": 10.7,
             "projection": 11.01,
-            "score": 1.8
+            "score": 20.6
           }
         ],
         "ir": []
@@ -7119,12 +7120,12 @@
       "week15": {
         "opponentTeamId": 7,
         "homeAway": "away",
-        "projected": 132.86,
-        "opponentProjected": 114.34,
-        "currentPoints": 114.5,
+        "projected": 118.6,
+        "opponentProjected": 114.46,
+        "currentPoints": 118.6,
         "status": "in-progress",
-        "opponentCurrentPoints": 103.46,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 114.46,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -7361,7 +7362,7 @@
             "position": "RB",
             "nflTeam": "GB",
             "lineupSlot": "FLEX",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 11,
             "acquisitionType": "TRADE",
             "percentOwnedEspnWide": 91.98,
@@ -7436,7 +7437,7 @@
             "seasonPoints": 85,
             "seasonAverage": 12.14,
             "projection": 12.07,
-            "score": 0.7
+            "score": 11.7
           },
           {
             "name": "Browns D/ST",
@@ -7961,12 +7962,12 @@
       "week15": {
         "opponentTeamId": 6,
         "homeAway": "home",
-        "projected": 114.34,
-        "opponentProjected": 132.86,
-        "currentPoints": 103.46,
+        "projected": 114.46,
+        "opponentProjected": 118.6,
+        "currentPoints": 114.46,
         "status": "in-progress",
-        "opponentCurrentPoints": 114.5,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 118.6,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -8179,7 +8180,7 @@
             "seasonPoints": 90.3,
             "seasonAverage": 12.9,
             "projection": 13.81,
-            "score": 4.1
+            "score": 5.9
           },
           {
             "name": "George Kittle",
@@ -8264,7 +8265,7 @@
             "seasonPoints": 157,
             "seasonAverage": 13.08,
             "projection": 19.46,
-            "score": 2.6
+            "score": 23.4
           },
           {
             "name": "George Pickens",
@@ -8281,7 +8282,7 @@
             "seasonPoints": 188.6,
             "seasonAverage": 15.72,
             "projection": 14.09,
-            "score": 0
+            "score": 14
           },
           {
             "name": "Tyler Bass",
@@ -8367,7 +8368,7 @@
             "seasonPoints": 147.6,
             "seasonAverage": 13.42,
             "projection": 13.26,
-            "score": 0
+            "score": 17.7
           },
           {
             "name": "Commanders D/ST",
@@ -8400,7 +8401,7 @@
             "seasonPoints": 61.5,
             "seasonAverage": 5.13,
             "projection": 10.67,
-            "score": 3.1
+            "score": 16.9
           },
           {
             "name": "Sam Darnold",
@@ -8675,12 +8676,12 @@
       "week15": {
         "opponentTeamId": 2,
         "homeAway": "away",
-        "projected": 113.6,
-        "opponentProjected": 99.6,
-        "currentPoints": 57.4,
+        "projected": 109,
+        "opponentProjected": 103.16,
+        "currentPoints": 94,
         "status": "in-progress",
-        "opponentCurrentPoints": 63.76,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 80.24,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -9391,11 +9392,11 @@
         "opponentTeamId": 5,
         "homeAway": "away",
         "projected": 75.47,
-        "opponentProjected": 109.1,
+        "opponentProjected": 105.83,
         "currentPoints": 55.18,
         "status": "in-progress",
-        "opponentCurrentPoints": 91.04,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 97.24,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     },
     {
@@ -9591,7 +9592,7 @@
             "seasonPoints": 191.4,
             "seasonAverage": 15.95,
             "projection": 15.12,
-            "score": 0.8
+            "score": 22.5
           },
           {
             "name": "Rashee Rice",
@@ -9744,7 +9745,7 @@
             "seasonPoints": 218.4,
             "seasonAverage": 16.8,
             "projection": 15.21,
-            "score": 0
+            "score": 13.1
           },
           {
             "name": "Jeremiyah Love",
@@ -9778,7 +9779,7 @@
             "seasonPoints": 112,
             "seasonAverage": 9.33,
             "projection": 9.24,
-            "score": 0
+            "score": 10.4
           },
           {
             "name": "Bhayshul Tuten",
@@ -10065,12 +10066,12 @@
       "week15": {
         "opponentTeamId": 4,
         "homeAway": "away",
-        "projected": 102.14,
-        "opponentProjected": 127.49,
-        "currentPoints": 72.98,
+        "projected": 110.22,
+        "opponentProjected": 124.81,
+        "currentPoints": 94.68,
         "status": "in-progress",
-        "opponentCurrentPoints": 78.7,
-        "asOf": "2026-12-20T21:35:00Z"
+        "opponentCurrentPoints": 86.7,
+        "asOf": "2026-12-20T20:00:00-05:00"
       }
     }
   ]
