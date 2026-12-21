@@ -64,9 +64,9 @@ export function ScoreReadout({
   );
 }
 
-export function StatusChip({ status }: { status?: string }) {
-  if (!status || status === "Active") return null;
-  const short = injuryBadge(status);
+export function StatusChip({ status, shownSlot }: { status?: string; shownSlot?: string }) {
+  const short = injuryBadge(status, shownSlot);
+  if (!short) return null;
   const warn = status === "Questionable";
   return (
     <span

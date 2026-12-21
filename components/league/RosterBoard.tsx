@@ -26,7 +26,7 @@ function PlayerFace({ player }: { player: RosterPlayer }) {
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-1.5 leading-tight">
           <span className="font-semibold break-words text-navy">{player.name}</span>
-          <StatusChip status={player.status} />
+          <StatusChip status={player.status} shownSlot={player.slot} />
           <ByeChip onBye={player.onBye} />
         </p>
         <p className="mt-0.5 text-xs font-medium text-slate-600">

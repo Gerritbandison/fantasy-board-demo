@@ -72,6 +72,9 @@ test("every rostered player is kept, including a third back and IR", () => {
   assert.equal(injuryBadge("Questionable"), "Q");
   assert.equal(injuryBadge("Out"), "O");
   assert.equal(injuryBadge("IR"), "IR");
+  assert.equal(injuryBadge("IR", "IR"), null);
+  assert.equal(injuryBadge("IR", "Bench"), "IR");
+  assert.equal(injuryBadge("Out", "IR"), "O");
   assert.equal(injuryBadge("Active"), null);
 });
 

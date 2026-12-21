@@ -41,7 +41,7 @@ export function MatchupBoard({ matchup }: { matchup: Matchup }) {
       </div>
       <h1 className="sr-only">{L.name} vs {R.name}</h1>
       <LiveMatchupScorecard
-        roundLabel={LEAGUE.roundLabel ?? `Week ${matchup.week}`}
+        roundLabel={matchup.roundLabel ?? `Week ${matchup.week}`}
         homeId={matchup.homeId}
         awayId={matchup.awayId}
         week={matchup.week}
@@ -275,7 +275,7 @@ function BenchList({ players, teamId }: { players: Player[]; teamId: number }) {
             <p className="text-sm leading-tight font-semibold break-words text-navy">{p.name}</p>
             {p.nflTeam && <p className="text-xs text-slate-600">{p.nflTeam}</p>}
           </div>
-          <StatusChip status={p.status} />
+          <StatusChip status={p.status} shownSlot={p.slot} />
           <ByeChip onBye={p.onBye} />
           <LivePlayerValues teamId={teamId} week={LEAGUE.week} players={[weeklyLine(p)]} variant="bench" />
         </li>

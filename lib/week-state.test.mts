@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gamesForWeek, matchupState, projectionActual, recordBookLabel, scoredGame, selectScoreboard, weekSummary, type WeekGame } from "./week-state.ts";
-import { LEAGUE, MATCHUPS, recordBook } from "./league.ts";
+import { LEAGUE, MATCHUPS, recordBook, team } from "./league.ts";
+
+test("matchup headers distinguish the bottom rung, consolation and winners bracket", () => {
+  for (const m of MATCHUPS.filter((m) => m.period === 15)) {
+    const topSeed = Math.min(team(m.homeId).seed, team(m.awayId).seed);
+    const title = topSeed === 9 ? "Toilet Bowl" : topSeed > 4 ? "Consolation" : "Semifinals";
+    assert.equal(m.roundLabel, `${title} · NFL Weeks 15–16`);
+  }
+});
 
 const finalWeek8: WeekGame = {
   homeTeamId: 1,

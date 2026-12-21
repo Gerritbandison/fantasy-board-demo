@@ -1,5 +1,13 @@
 import type { MatchupState } from "./league.ts";
 
+/** Leave a full line between endpoint labels without moving either data point. */
+export function trailLabelYs(focus: number, other: number): [number, number] {
+  const gap = Math.abs(focus - other);
+  if (gap >= 12) return [focus, other];
+  const offset = (12 - gap) / 2 * (focus <= other ? -1 : 1);
+  return [focus + offset, other - offset];
+}
+
 /** Up to 2 decimals, without a trailing zero. */
 export function formatPoints(n: number) {
   return n.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");

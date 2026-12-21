@@ -40,7 +40,7 @@ function PlayerLine({ player, slot, report }: { player: SquadPlayer; slot: strin
           <p className="flex flex-wrap items-center gap-1.5 leading-tight">
             <span className="font-semibold break-words text-navy">{player.name}</span>
             <TrendMark trend={trend} />
-            <StatusChip status={player.status} />
+            <StatusChip status={player.status} shownSlot={slot} />
             <ByeChip onBye={player.onBye} />
           </p>
           <p className="mt-0.5 text-xs font-medium text-slate-600">{[player.position, player.nflTeam].filter(Boolean).join(" · ")}</p>

@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scoreEmphasis, showProjectionBracket } from "./score-display.ts";
+import { scoreEmphasis, showProjectionBracket, trailLabelYs } from "./score-display.ts";
+
+test("trail labels separate close projections without swapping their order", () => {
+  assert.deepEqual(trailLabelYs(40, 60), [40, 60]);
+  assert.deepEqual(trailLabelYs(50, 50), [44, 56]);
+  assert.deepEqual(trailLabelYs(53, 49), [57, 45]);
+});
 
 test("weekly projections remain distinct even when the live total has passed them", () => {
   assert.equal(showProjectionBracket("live", 108.58), true);
