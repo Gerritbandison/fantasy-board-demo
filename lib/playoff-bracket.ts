@@ -1,5 +1,5 @@
 import raw from "../data/league-all-teams.json" with { type: "json" };
-import { GAMES, LEAGUE, STANDINGS, formatPoints, formatRecord, type Game, type Player, type Team } from "./league.ts";
+import { GAMES, LEAGUE, STANDINGS, formatPoints, formatRecord, type Game, type Team } from "./league.ts";
 import { playoffName } from "./names.ts";
 import { FINALS, SEMIS, matchupState, scoredGame, type WeekGame } from "./week-state.ts";
 
@@ -144,13 +144,7 @@ export function buildBracket(schedule: Record<string, unknown> = raw.schedule, c
   };
 }
 
-export function keyStarter(starters: Player[]) {
-  for (const key of ["score", "projection"] as const) {
-    const player = starters.reduce<Player | undefined>((best, p) =>
-      (p[key] ?? 0) > (best?.[key] ?? 0) ? p : best, undefined);
-    if (player) return { player, value: player[key]!, label: key === "score" ? "pts" : "proj" };
-  }
-}
+export { keyStarter } from "./score-display.ts";
 
 export function chewyReport(semis: Contest[]) {
   const chewy = semis.flatMap((g) => g.sides).find((s) => s.team.id === 3)?.team;

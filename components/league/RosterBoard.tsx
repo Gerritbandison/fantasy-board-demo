@@ -1,6 +1,8 @@
+"use client";
+
 import { PlayerHeadshot } from "@/components/league/PlayerHeadshot";
 import { ByeChip, SlotChip, StatusChip } from "@/components/league/bits";
-import { Card } from "@/components/league/ui";
+import { useLivePlayers } from "@/components/league/LiveScores";
 import type { Player } from "@/lib/league";
 import {
   buildRosterBoard,
@@ -11,10 +13,6 @@ import {
   type StatTotals,
 } from "@/lib/roster-board";
 import { cn } from "@/lib/utils";
-
-function asRoster(player: Player): RosterPlayer {
-  return player;
-}
 
 function cell(player: RosterPlayer | null, pick: (player: RosterPlayer) => string) {
   if (!player) return "--";
@@ -193,39 +191,31 @@ function TableSection({
 
 export function RosterBoard({
   roster,
+  teamId,
   week,
   season,
 }: {
   roster: { starters: Player[]; bench: Player[]; ir: Player[] };
+  teamId: number;
   week: number;
-  weekLabel?: string | null;
   season: number;
 }) {
-  const allPlayers = [...roster.starters, ...roster.bench, ...roster.ir].map(asRoster);
+  const starters = useLivePlayers(roster.starters, teamId, week);
+  const bench = useLivePlayers(roster.bench, teamId, week);
+  const ir = useLivePlayers(roster.ir, teamId, week);
+  const allPlayers = [...starters, ...bench, ...ir];
   const cols = ALL_STATS.filter((col) => allPlayers.some((p) => col.present(p)));
   const seasonCols = cols.filter((c) => c.group === "season");
   const baseCols = cols.filter((c) => c.group !== "season");
   const secondaryPhoneCols = cols.filter((c) => c.key !== "score" && c.key !== "proj");
 
-  const board = buildRosterBoard({
-    starters: roster.starters.map(asRoster),
-    bench: roster.bench.map(asRoster),
-    ir: roster.ir.map(asRoster),
-  });
+  const board = buildRosterBoard({ starters, bench, ir });
   const starterRows = board.starters.map((row, index) => ({ ...row, key: `${row.slot}-${index}` }));
   const benchRows = board.bench.map((player) => ({ slot: "Bench", player, key: player.name }));
   const irRows = board.ir.map((player) => ({ slot: "IR", player, key: player.name }));
 
-  const countSummary = [
-    `${starterRows.filter((r) => r.player).length} starters`,
-    `${benchRows.length} bench`,
-    irRows.length > 0 ? `${irRows.length} IR` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
   return (
-    <Card title={`Week ${week} lineup`} action={countSummary} bodyClassName="p-0 sm:p-0">
+    <>
       <div className="grid gap-2.5 bg-surface-subtle/45 px-3 py-3 lg:hidden">
         <p className="px-1 font-display text-xs font-bold tracking-[0.1em] text-navy uppercase">Starters</p>
         <ul className="grid gap-2">
@@ -301,6 +291,6 @@ export function RosterBoard({
       <p className="bg-surface-subtle/50 px-4 py-2.5 text-xs text-slate-600 sm:px-5">
         %Start and %Rost reflect platform-wide ESPN rates.
       </p>
-    </Card>
+    </>
   );
 }

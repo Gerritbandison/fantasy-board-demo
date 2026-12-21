@@ -76,7 +76,6 @@ export function GameCard({ title, game, opening = true, toilet = false, champion
 
   if (active) {
     const toCardSide = (entry: Contest["sides"][number]): PlayoffCardSide => {
-      const key = keyStarter(entry.team.roster.starters);
       return {
         teamId: entry.team.id,
         name: entry.team.name,
@@ -87,9 +86,7 @@ export function GameCard({ title, game, opening = true, toilet = false, champion
         href: teamPath(entry.team.id),
         points: entry.points,
         projected: entry.projected,
-        keyLine: key
-          ? { playerName: key.player.name, valueText: formatPoints(key.value), label: key.label }
-          : undefined,
+        starters: entry.team.roster.starters.map(({ playerId, name, score, projection }) => ({ playerId, name, score, projection })),
       };
     };
 

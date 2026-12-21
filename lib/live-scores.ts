@@ -8,8 +8,12 @@ export const LIVE_SCORES_CACHE_CONTROL = "public, s-maxage=60, stale-while-reval
 
 export type LiveWinner = "HOME" | "AWAY" | "TIE" | "UNDECIDED";
 
+export type PlayerScores = Record<string, { score?: number; projection?: number }>;
+
 export interface LiveMatchupSide {
   teamId: number;
+  /** Weekly stats by ESPN player ID, never cumulative matchup totals. */
+  players?: PlayerScores;
   teamName?: string;
   teamAbbrev?: string;
   /** Current matchup points once the slate is underway or final; null while pregame. */
@@ -88,7 +92,7 @@ export function espnLeagueUrl(
   baseUrl = "https://lm-api-reads.fantasy.espn.com",
 ) {
   const origin = baseUrl.replace(/\/+$/, "");
-  return `${origin}/apis/v3/games/ffl/seasons/${season}/segments/0/leagues/${encodeURIComponent(leagueId)}?view=mMatchupScore&view=mTeam&view=mScoreboard`;
+  return `${origin}/apis/v3/games/ffl/seasons/${season}/segments/0/leagues/${encodeURIComponent(leagueId)}?view=mMatchupScore&view=mTeam&view=mScoreboard&view=mMatchup&view=mRoster`;
 }
 
 export function buildEspnCookieHeader(espnS2?: string | null, espnSwid?: string | null): string | null {
@@ -127,52 +131,37 @@ function sumPeriods(pointsByPeriod: Record<string, unknown> | null, filter?: (pe
   return count > 0 ? round2(total) : null;
 }
 
-function hasNonZeroActualPlayerStat(side: Record<string, unknown> | null, scoringPeriodId: number): boolean {
-  const roster = asRecord(side?.rosterForCurrentScoringPeriod);
-  const entries = Array.isArray(roster?.entries) ? roster.entries : [];
-  for (const rawEntry of entries) {
-    const entry = asRecord(rawEntry);
-    const pool = asRecord(entry?.playerPoolEntry);
-    const player = asRecord(pool?.player);
-    const stats = Array.isArray(player?.stats) ? player.stats : [];
-    for (const rawStat of stats) {
-      const stat = asRecord(rawStat);
-      if (!stat) continue;
-      if (stat.statSourceId === 0 && stat.scoringPeriodId === scoringPeriodId) {
-        const applied = finiteNum(stat.appliedTotal);
-        if (applied != null && applied !== 0) return true;
+function weeklyPlayers(side: Record<string, unknown>, teamRoster: unknown, week: number, season: number) {
+  const players: PlayerScores = {};
+  const slots = new Map<string, number>();
+  // Matchup stats take precedence, but mRoster can fill a missing field or bench entry.
+  for (const raw of [teamRoster, side.rosterForCurrentScoringPeriod]) {
+    const roster = asRecord(raw);
+    if (!Array.isArray(roster?.entries)) continue;
+    for (const item of roster.entries) {
+      const entry = asRecord(item);
+      const pool = asRecord(entry?.playerPoolEntry);
+      const player = asRecord(pool?.player);
+      const id = String(entry?.playerId ?? player?.id ?? pool?.id);
+      if (!/^-?\d+$/.test(id)) continue; // D/ST IDs are negative.
+      const slot = finiteNum(entry?.lineupSlotId);
+      if (slot != null) slots.set(id, slot);
+      if (!Array.isArray(player?.stats)) continue;
+      for (const rawStat of player.stats) {
+        const stat = asRecord(rawStat);
+        if (stat?.scoringPeriodId !== week || (stat.seasonId != null && stat.seasonId !== season)) continue;
+        const points = finiteNum(stat.appliedTotal);
+        if (points == null) continue;
+        if (stat.statSourceId === 0) (players[id] ??= {}).score = round2(points);
+        if (stat.statSourceId === 1) (players[id] ??= {}).projection = round2(points);
       }
     }
   }
-  return false;
-}
-
-function starterProjectedSum(side: Record<string, unknown> | null, scoringPeriodId: number): number | null {
-  const roster = asRecord(side?.rosterForCurrentScoringPeriod);
-  const entries = Array.isArray(roster?.entries) ? roster.entries : [];
-  if (entries.length === 0) return null;
-  let sum = 0;
-  let found = false;
-  for (const rawEntry of entries) {
-    const entry = asRecord(rawEntry);
-    const slotId = finiteNum(entry?.lineupSlotId);
-    // ESPN Fantasy Football bench = 20, IR = 21
-    if (slotId == null || slotId === 20 || slotId === 21) continue;
-    const pool = asRecord(entry?.playerPoolEntry);
-    const player = asRecord(pool?.player);
-    const stats = Array.isArray(player?.stats) ? player.stats : [];
-    for (const rawStat of stats) {
-      const stat = asRecord(rawStat);
-      if (stat?.statSourceId === 1 && stat.scoringPeriodId === scoringPeriodId) {
-        const applied = finiteNum(stat.appliedTotal);
-        if (applied != null) {
-          sum += applied;
-          found = true;
-        }
-      }
-    }
-  }
-  return found ? round2(sum) : null;
+  const starters = [...slots].filter(([, slot]) => slot !== 20 && slot !== 21);
+  const projections = starters.map(([id]) => players[id]?.projection);
+  const projected = projections.length && projections.every((p) => p != null)
+    ? round2(projections.reduce((sum, p) => sum + p, 0)) : null;
+  return { players, projected, started: Object.values(players).some((p) => p.score) };
 }
 
 function extractSideScore(
@@ -180,6 +169,7 @@ function extractSideScore(
   teamId: number,
   scoringPeriodId: number,
   state: MatchupState,
+  weekly: ReturnType<typeof weeklyPlayers>,
   teamMeta?: TeamDirectoryEntry,
 ): LiveMatchupSide {
   const byPeriod = asRecord(side.pointsByScoringPeriod);
@@ -222,11 +212,12 @@ function extractSideScore(
       projectedPoints = round2(rawLiveProj);
     }
   } else {
-    projectedPoints = starterProjectedSum(side, scoringPeriodId);
+    projectedPoints = weekly.projected;
   }
 
   return {
     teamId,
+    ...(Object.keys(weekly.players).length ? { players: weekly.players } : {}),
     ...(teamMeta ? { teamName: teamMeta.name, teamAbbrev: teamMeta.abbrev } : {}),
     totalPoints,
     projectedPoints,
@@ -251,6 +242,7 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
   }
 
   const teamsMap = new Map<number, TeamDirectoryEntry>();
+  const rosters = new Map<number, unknown>();
   if (teamDirectory) {
     for (const [id, entry] of teamDirectory) teamsMap.set(id, entry);
   }
@@ -259,6 +251,7 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
       const t = asRecord(item);
       const id = positiveInt(t?.id);
       if (id == null) continue;
+      rosters.set(id, t?.roster);
       const existing = teamsMap.get(id);
       const espnNameRaw =
         typeof t?.name === "string" && t.name.trim()
@@ -278,6 +271,8 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
     away: Record<string, unknown>;
     homeTeamId: number;
     awayTeamId: number;
+    homeWeekly: ReturnType<typeof weeklyPlayers>;
+    awayWeekly: ReturnType<typeof weeklyPlayers>;
     winner: LiveWinner;
     playoffTierType?: string;
     scoringPeriods: number[];
@@ -304,6 +299,8 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
       away,
       homeTeamId,
       awayTeamId,
+      homeWeekly: weeklyPlayers(home, rosters.get(homeTeamId), scoringPeriodId, season),
+      awayWeekly: weeklyPlayers(away, rosters.get(awayTeamId), scoringPeriodId, season),
       winner: parseWinner(row.winner),
       playoffTierType: typeof row.playoffTierType === "string" ? row.playoffTierType : undefined,
       scoringPeriods: [...periods].sort((a, b) => a - b),
@@ -317,13 +314,12 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
   const slateStarted =
     (boardLive === true && boardMatchupPeriod === matchupPeriodId) ||
     currentRows.some((row) => {
-      if (row.winner !== "UNDECIDED") return true;
+      if (row.winner !== "UNDECIDED" || row.homeWeekly.started || row.awayWeekly.started) return true;
       for (const side of [row.home, row.away]) {
         const livePts = finiteNum(side.totalPointsLive);
         if (livePts != null && livePts !== 0) return true;
         const periodSum = sumPeriods(asRecord(side.pointsByScoringPeriod));
         if (periodSum != null && periodSum !== 0) return true;
-        if (hasNonZeroActualPlayerStat(side, scoringPeriodId)) return true;
       }
       return false;
     });
@@ -337,8 +333,8 @@ export function normalizeEspnScoreboard(raw: unknown, options: NormalizeEspnOpti
       scoringPeriods: row.scoringPeriods,
       homeTeamId: row.homeTeamId,
       awayTeamId: row.awayTeamId,
-      home: extractSideScore(row.home, row.homeTeamId, scoringPeriodId, state, teamsMap.get(row.homeTeamId)),
-      away: extractSideScore(row.away, row.awayTeamId, scoringPeriodId, state, teamsMap.get(row.awayTeamId)),
+      home: extractSideScore(row.home, row.homeTeamId, scoringPeriodId, state, row.homeWeekly, teamsMap.get(row.homeTeamId)),
+      away: extractSideScore(row.away, row.awayTeamId, scoringPeriodId, state, row.awayWeekly, teamsMap.get(row.awayTeamId)),
       status: state,
       winner: row.winner,
       ...(row.playoffTierType ? { playoffTierType: row.playoffTierType } : {}),
@@ -452,6 +448,20 @@ export function findLiveMatchup(
       return true;
     }) ?? null
   );
+}
+
+/** Matchup totals can span two legs; player lines must match the exact NFL week. */
+export function overlayPlayers<T extends { playerId?: string; score?: number; projection?: number }>(
+  saved: T[], live: LiveScoresResponse | null, teamId: number, week: number,
+): T[] {
+  if (!live?.live || live.scoringPeriodId !== week) return saved;
+  const matchup = live.matchups.find((m) => m.homeTeamId === teamId || m.awayTeamId === teamId);
+  const players = (matchup?.homeTeamId === teamId ? matchup.home : matchup?.away)?.players;
+  if (!players) return saved;
+  return saved.map((p) => {
+    const stats = p.playerId && players[p.playerId];
+    return stats ? { ...p, ...stats } : p;
+  });
 }
 
 export interface OverlayableSide {

@@ -558,10 +558,7 @@ export function isFlagged(p: Player) {
   return p.status != null && p.status !== "Active";
 }
 
-/** Up to 2 decimals, without a trailing zero. */
-export function formatPoints(n: number) {
-  return n.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
-}
+export { formatPoints } from "./score-display.ts";
 
 /** Everything the public API returns: display names only. */
 export function publicLeague() {

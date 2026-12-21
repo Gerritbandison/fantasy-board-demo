@@ -15,12 +15,14 @@ import {
   findLiveMatchup,
   LIVE_SCORES_POLL_INTERVAL_MS,
   overlayLiveMatchup,
+  overlayPlayers,
   type LiveScoresActiveResponse,
   type LiveScoresResponse,
   type MatchupOverlayTarget,
   type OverlayableMatchup,
 } from "@/lib/live-scores";
-import { scoreEmphasis } from "@/lib/score-display";
+import { formatPoints, keyStarter, scoreEmphasis } from "@/lib/score-display";
+import { sumDefined } from "@/lib/roster-board";
 import { cn } from "@/lib/utils";
 import type { MatchupState } from "@/lib/week-state";
 import { ScoreReadout, StateBadge } from "./bits";
@@ -44,6 +46,41 @@ const LiveScoresContext = createContext<LiveScoresContextValue>({
 
 export function useLiveScores() {
   return useContext(LiveScoresContext);
+}
+
+type WeeklyLine = { playerId?: string; score?: number; projection?: number };
+
+export function useLivePlayers<T extends WeeklyLine>(players: T[], teamId: number, week: number) {
+  const { liveData, matchesBoardPeriod } = useLiveScores();
+  return overlayPlayers(players, matchesBoardPeriod ? liveData : null, teamId, week);
+}
+
+export function LivePlayerValues({ players, teamId, week, variant }: {
+  players: WeeklyLine[];
+  teamId: number;
+  week: number;
+  variant: "left" | "right" | "bench" | "total";
+}) {
+  const lines = useLivePlayers(players, teamId, week);
+  const score = sumDefined(lines.map((p) => p.score));
+  const projection = sumDefined(lines.map((p) => p.projection));
+  if (variant === "total") {
+    return (
+      <span className="font-display text-xl font-bold text-navy tabular-nums">
+        {score != null ? formatPoints(score) : "—"}
+        {projection != null && <span className="ml-1.5 font-sans text-xs font-semibold text-slate-500">proj {projection.toFixed(1)}</span>}
+      </span>
+    );
+  }
+  if (score == null && projection == null) return null;
+  return (
+    <div className={cn("shrink-0 tabular-nums", variant === "right" ? "text-left" : "text-right")}>
+      <p className={cn("font-display leading-none font-bold", variant === "bench" ? "text-sm" : "text-base", (score ?? 0) > 0 ? "text-navy" : "text-slate-500")}>
+        {score != null ? formatPoints(score) : "—"}
+      </p>
+      {projection != null && <p className="mt-0.5 text-[11px] text-slate-500">{projection.toFixed(1)}</p>}
+    </div>
+  );
 }
 
 export function useLiveMatchup<T extends OverlayableMatchup>(matchup: T, disabled = false): T {
@@ -639,7 +676,7 @@ export interface PlayoffCardSide {
   href: string;
   points?: number;
   projected?: number;
-  keyLine?: { playerName: string; valueText: string; label: string };
+  starters: (WeeklyLine & { name: string })[];
 }
 
 function playoffEdge(
@@ -669,7 +706,7 @@ export function LivePlayoffGameCard({
 }: {
   title: string;
   toilet?: boolean;
-  target: MatchupOverlayTarget;
+  target: MatchupOverlayTarget & { week: number };
   initialState: MatchupState;
   initialWinnerId?: number;
   sides: [PlayoffCardSide, PlayoffCardSide];
@@ -685,6 +722,7 @@ export function LivePlayoffGameCard({
     const liveSide = found.home.teamId === side.teamId ? found.home : found.away;
     return {
       ...side,
+      starters: overlayPlayers(side.starters, liveData, side.teamId, target.week),
       points:
         found.status === "projected"
           ? undefined
@@ -735,6 +773,7 @@ export function LivePlayoffGameCard({
 
       <div className="divide-y divide-line px-3.5 sm:px-4">
         {sides.map((side, i) => {
+          const key = keyStarter(side.starters);
           const other = sides[1 - i].points;
           const ahead = winnerSide
             ? winnerSide.teamId === side.teamId
@@ -768,10 +807,10 @@ export function LivePlayoffGameCard({
                 <div className="absolute inset-y-0 rounded-full bg-current opacity-25" style={{ width: width(side.projected) }} />
                 <div className="absolute inset-y-0 rounded-full bg-current" style={{ width: width(side.points) }} />
               </div>
-              {side.keyLine && (
+              {key && (
                 <p className="mt-2 flex items-center gap-1 text-xs leading-tight text-slate-600">
                   <span>
-                    <b className="font-semibold text-slate-700">{side.keyLine.playerName}</b> · {side.keyLine.valueText} {side.keyLine.label}
+                    <b className="font-semibold text-slate-700">{key.player.name}</b> · {formatPoints(key.value)} {key.label}
                   </span>
                 </p>
               )}
