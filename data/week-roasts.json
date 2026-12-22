@@ -1,77 +1,77 @@
 {
-  "week": 14,
-  "dataPulledAt": "2026-12-15T09:15:00-05:00",
-  "note": "Week 14 roasts from the final scoreboard. Numbers match schedule.week14. Written in the commentary voice. Week 15 is in progress as of 2026-12-21 11:58 PM ET, after Monday night, and is not roasted here. Closing roasts wait until ESPN finalizes the week.",
+  "week": 16,
+  "dataPulledAt": "2026-12-22T09:05:00-05:00",
+  "note": "Tuesday 2026-12-22 9:05 AM ET. NFL Week 15 is final. Point fields are the running matchup-period 15 totals, which equal the Week 15 scores because Week 16 has not started. Projection fields are the Week 16 weekly projections on schedule.week16. The two-week round is not decided.",
   "matchups": [
     {
-      "matchupId": "2026-mp14-10v3",
-      "homeTeamId": 10,
+      "matchupId": "2026-mp15-1v3",
+      "homeTeamId": 1,
       "awayTeamId": 3,
-      "homePoints": 153.08,
-      "awayPoints": 140.36,
-      "headline": "Sandusky's Soldiers 153.08 – Chewy's Warriors 140.36",
-      "roast": "153.08–140.36, a margin of 12.72.\nChewy's Warriors was favored by 14.66, 139.84 to 125.18, and lost by 12.72. Chewy's Warriors scored 0.52 over 139.84. Sandusky's Soldiers scored 27.90 over 125.18. Jaxon Smith-Njigba scored 42.1 against a 19.81 projection, and Chewy's Warriors still lost. Kenneth Walker III scored 10.5 against a 21.98 projection. Sione Vaki scored 6.4 against a 16.78 projection. James Cook III scored 26.7 against a 17.5 projection. Seahawks D/ST scored 17 against an 8.02 projection. Chewy's Warriors is 7-7 with 1870.66 points, the 4 seed. Sandusky's Soldiers is 7-7 with 1717.48 points, the 6 seed, and out.",
+      "homePoints": 122.12,
+      "awayPoints": 128.8,
+      "headline": "Bibi's Boys 122.12 – Chewy's Warriors 128.80",
+      "roast": "128.80–122.12, a margin of 6.68.\nChewy's Warriors leads Bibi's Boys after the first NFL week of the two-week round. Bibi's Boys scored 122.12 against a 136.96 Week 15 projection. Chewy's Warriors scored 128.8 against a 130.89 Week 15 projection. Shedeur Sanders scored 4.52 against a 16.48 projection. Zach Charbonnet scored 7.7 against a 19.77 projection. Amon-Ra St. Brown scored 6.4 against a 17.55 projection. Tetairoa McMillan scored 34.1 against a 14.74 projection. Jaylen Warren scored 4.9 against a 15.56 projection. Week 16 projection is Chewy's Warriors 128.15, Bibi's Boys 122.59. Bibi's Boys is 10-4, the 1 seed. Chewy's Warriors is 7-7, the 4 seed.",
       "projection": {
-        "home": 125.18,
-        "away": 139.84
+        "home": 122.59,
+        "away": 128.15
       },
-      "tag": "UPSET ALERT: Chewy's Warriors was favored by 14.66 and lost by 12.72."
+      "tag": "NOTE: Chewy's Warriors leads by 6.68 after the first NFL week. Week 16 projection is Chewy's Warriors 128.15, Bibi's Boys 122.59."
     },
     {
-      "matchupId": "2026-mp14-6v1",
-      "homeTeamId": 6,
-      "awayTeamId": 1,
-      "homePoints": 97.2,
-      "awayPoints": 116.3,
-      "headline": "Smert Fellas 97.20 – Bibi's Boys 116.30",
-      "roast": "116.30–97.20, a margin of 19.10.\nBibi's Boys was favored by 29.19, 137.96 to 108.77, and won by 19.10. Bibi's Boys scored 21.66 under 137.96. Smert Fellas scored 11.57 under 108.77. DeVonta Smith had 0 against a 17.90 projection. Ja'Marr Chase scored 15 against a 20.37 projection. Anthony Richardson Sr. scored 26.5 against a 16.49 projection and it did not matter. Bibi's Boys is 10-4, the 1 seed. Smert Fellas is 4-10.",
-      "projection": {
-        "home": 108.77,
-        "away": 137.96
-      },
-      "tag": "NOTE: Bibi's Boys was favored by 29.19 and won by 19.10."
-    },
-    {
-      "matchupId": "2026-mp14-5v7",
-      "homeTeamId": 5,
-      "awayTeamId": 7,
-      "homePoints": 120.94,
-      "awayPoints": 150.54,
-      "headline": "Easy Peasy Lemon Squeezy 120.94 – Maye i give you a blowj0b 150.54",
-      "roast": "150.54 to 120.94.\nMaye i give you a blowj0b was favored by 0.06, 114.25 to 114.19, and won by 29.60. Maye i give you a blowj0b scored 36.29 over 114.25. Easy Peasy Lemon Squeezy scored 6.75 over 114.19. Josh Allen scored 35.14 against a 19.26 projection. Drake London scored 26.6 against a 13.45 projection. Bears D/ST scored -1 against an 8.24 projection. Tony Pollard scored 24.8 against a 16.99 projection. Matthew Golden scored 25.4 against a 16.66 projection. Easy Peasy Lemon Squeezy is 7-7 with 1739.60 points, 131.06 behind Chewy's Warriors, and out. Maye i give you a blowj0b is 5-9.",
-      "projection": {
-        "home": 114.19,
-        "away": 114.25
-      },
-      "tag": "NOTE: Maye i give you a blowj0b was favored by 0.06 and won by 29.60."
-    },
-    {
-      "matchupId": "2026-mp14-4v8",
-      "homeTeamId": 4,
-      "awayTeamId": 8,
-      "homePoints": 161.22,
-      "awayPoints": 108.24,
-      "headline": "All Heart 161.22 – Dimes McSorley 108.24",
-      "roast": "161.22–108.24, a margin of 52.98.\nDimes McSorley was favored by 9.61, 129.22 to 119.61, and scored 20.98 under 129.22. All Heart scored 41.61 over 119.61. Jameson Williams scored 31.5 against a 14.58 projection. Chris Olave scored 27.6 against a 13.99 projection. Chase Brown scored 21 against a 12.36 projection. Bucky Irving scored 9.8 against a 20.28 projection. Saquon Barkley scored 6.1 against a 13.32 projection. Dimes McSorley is 8-6, the 3 seed. All Heart is 7-7 with 1676.64 points and out.",
-      "projection": {
-        "home": 119.61,
-        "away": 129.22
-      },
-      "tag": "UPSET ALERT: Dimes McSorley was favored by 9.61 and lost by 52.98."
-    },
-    {
-      "matchupId": "2026-mp14-2v11",
+      "matchupId": "2026-mp15-2v8",
       "homeTeamId": 2,
-      "awayTeamId": 11,
-      "homePoints": 99.24,
-      "awayPoints": 114.58,
-      "headline": "Jahmyr I Go Again 99.24 – Kabul FC 114.58",
-      "roast": "114.58–99.24, a margin of 15.34.\nKabul FC was favored by 8.60, 120.33 to 111.73, and won by 15.34. Jahmyr I Go Again scored 12.49 under 111.73. Kabul FC scored 5.75 under 120.33. Kyren Williams scored 3.5 against a 12.18 projection. Chuba Hubbard scored 39.5 against a 22.57 projection. Mike Evans scored 2.8 against a 14.42 projection. Jahmyr I Go Again is 8-6, the 2 seed. The four-game win streak is over. Kabul FC is 7-7 with 1586.00 points, the lowest points total among the 7-7 teams, and out.",
+      "awayTeamId": 8,
+      "homePoints": 110.44,
+      "awayPoints": 100.58,
+      "headline": "Jahmyr I Go Again 110.44 – Dimes McSorley 100.58",
+      "roast": "110.44–100.58, a margin of 9.86.\nJahmyr I Go Again leads Dimes McSorley after the first NFL week of the two-week round. Dimes McSorley scored 100.58 against a 123 Week 15 projection, 22.42 under. Jahmyr I Go Again scored 110.44 against a 121.84 Week 15 projection. Jared Goff scored 6.58 against a 15 projection. Breece Hall scored 5.9 against a 13.81 projection. Jahmyr Gibbs scored 30.2 against a 22.92 projection. Ladd McConkey scored 4.3 against a 12.79 projection. Bijan Robinson scored 11.5 against a 18.87 projection. Week 16 projection is Jahmyr I Go Again 129.54, Dimes McSorley 113.93. Jahmyr I Go Again is 8-6, the 2 seed. Dimes McSorley is 8-6, the 3 seed.",
       "projection": {
-        "home": 111.73,
-        "away": 120.33
+        "home": 129.54,
+        "away": 113.93
       },
-      "tag": "NOTE: Kabul FC was favored by 8.60 and won by 15.34."
+      "tag": "NOTE: Jahmyr I Go Again leads by 9.86 after the first NFL week. Week 16 projection is Jahmyr I Go Again 129.54, Dimes McSorley 113.93."
+    },
+    {
+      "matchupId": "2026-mp15-5v10",
+      "homeTeamId": 5,
+      "awayTeamId": 10,
+      "homePoints": 108.24,
+      "awayPoints": 74.58,
+      "headline": "Easy Peasy Lemon Squeezy 108.24 – Sandusky's Soldiers 74.58",
+      "roast": "108.24 to 74.58.\nEasy Peasy Lemon Squeezy leads by 33.66 after the first NFL week of the two-week round. Sandusky's Soldiers scored 74.58 against a 129.99 Week 15 projection, 55.41 under. Easy Peasy Lemon Squeezy scored 108.24 against a 115.87 Week 15 projection. Jonathan Taylor scored 9.6 against a 20.14 projection. Carnell Tate scored 5.1 against a 16.84 projection. Drake London had 0 against a 14.98 projection. Josh Allen scored 32.54 against a 21.49 projection. Week 16 projection is Easy Peasy Lemon Squeezy 123.2, Sandusky's Soldiers 100.81. Easy Peasy Lemon Squeezy is 7-7, the 5 seed. Sandusky's Soldiers is 7-7, the 6 seed.",
+      "projection": {
+        "home": 123.2,
+        "away": 100.81
+      },
+      "tag": "NOTE: Easy Peasy Lemon Squeezy leads by 33.66 after the first NFL week. Week 16 projection is Easy Peasy Lemon Squeezy 123.2, Sandusky's Soldiers 100.81."
+    },
+    {
+      "matchupId": "2026-mp15-4v11",
+      "homeTeamId": 4,
+      "awayTeamId": 11,
+      "homePoints": 114.36,
+      "awayPoints": 116.38,
+      "headline": "All Heart 114.36 – Kabul FC 116.38",
+      "roast": "116.38–114.36, a margin of 2.02.\nKabul FC leads All Heart after the first NFL week of the two-week round. All Heart scored 114.36 against a 133.12 Week 15 projection, 18.76 under. Kabul FC scored 116.38 against a 117.06 Week 15 projection. Patrick Mahomes scored 6.46 against a 18.19 projection. Jacory Croskey-Merritt scored 1.4 against a 13.62 projection. Christian McCaffrey scored 28.2 against a 21.43 projection. Lions D/ST scored 19 against a 5.98 projection. Jakobi Meyers had 0 against a 9.28 projection. Week 16 projection is All Heart 124.05, Kabul FC 112.34. All Heart is 7-7, the 7 seed. Kabul FC is 7-7, the 8 seed.",
+      "projection": {
+        "home": 124.05,
+        "away": 112.34
+      },
+      "tag": "NOTE: Kabul FC leads by 2.02 after the first NFL week. Week 16 projection is All Heart 124.05, Kabul FC 112.34."
+    },
+    {
+      "matchupId": "2026-mp15-7v6",
+      "homeTeamId": 7,
+      "awayTeamId": 6,
+      "homePoints": 114.46,
+      "awayPoints": 118.6,
+      "headline": "Maye i give you a blowj0b 114.46 – Smert Fellas 118.60",
+      "roast": "118.60–114.46, a margin of 4.14.\nSmert Fellas leads Maye i give you a blowj0b after the first NFL week of the two-week round. Maye i give you a blowj0b scored 114.46 against a 131.17 Week 15 projection, 16.71 under. Smert Fellas scored 118.6 against a 102.47 Week 15 projection. Matthew Golden scored 8.4 against a 18.02 projection. Isaiah Likely scored 4 against a 12.46 projection. DJ Moore scored 29.3 against a 13 projection. CeeDee Lamb scored 4.1 against a 20.52 projection. Kyle Pitts Sr. scored 17.7 against a 7.76 projection. Malik Nabers scored 21.4 against a 13.67 projection. Week 16 projection is Maye i give you a blowj0b 121.23, Smert Fellas 120.86. Maye i give you a blowj0b is 5-9, the 9 seed. Smert Fellas is 4-10, the 10 seed.",
+      "projection": {
+        "home": 121.23,
+        "away": 120.86
+      },
+      "tag": "NOTE: Smert Fellas leads by 4.14 after the first NFL week. Week 16 projection is Maye i give you a blowj0b 121.23, Smert Fellas 120.86."
     }
   ]
 }
