@@ -216,7 +216,7 @@ test("the live report ranks the current sample on roster facts only", () => {
   for (const squad of report.squads) {
     for (const row of squad.players) {
       const expected = { ...samples[squad.id][row.id] };
-      const pending = weekRaw.meta.pending;
+      const pending = weekRaw.meta.pending as { week: number; nflTeams: string[] } | undefined;
       if (pending?.nflTeams.includes(row.nflTeam ?? "") && expected[pending.week] === 0) {
         delete expected[pending.week];
       }
