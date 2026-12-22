@@ -26,7 +26,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "DET",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.92,
       "gp": 13
     },
@@ -936,7 +936,7 @@
       "pos": "WR",
       "slot": "FLEX",
       "team": "PHI",
-      "inj": null,
+      "inj": "Questionable",
       "own": 96.9,
       "gp": 9
     },
@@ -1128,7 +1128,7 @@
       "pos": "K",
       "slot": "K",
       "team": "WSH",
-      "inj": null,
+      "inj": "IR",
       "own": 47.65,
       "gp": 14
     },
@@ -1482,7 +1482,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "HOU",
-      "inj": null,
+      "inj": "Questionable",
       "own": 25.51,
       "gp": 14
     },
@@ -1644,7 +1644,7 @@
       "pos": "K",
       "slot": "Bench",
       "team": "NYG",
-      "inj": "Out",
+      "inj": null,
       "own": 26.22,
       "gp": 13
     },

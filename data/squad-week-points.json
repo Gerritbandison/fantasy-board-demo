@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "Flaim Fantasy get_matchups detail=players for ESPN league 12115010",
-    "pulledAt": "2026-12-20T23:55:00-05:00",
+    "pulledAt": "2026-12-21T23:58:00-05:00",
     "weeks": [
       9,
       10,
@@ -11,13 +11,10 @@
       14,
       15
     ],
-    "note": "Fantasy points while rostered. Week 14 final; Week 15 at the league snapshot cutoff. Ignore placeholder zeros for pending NFL teams until kickoff; keep real zeros.",
+    "note": "Fantasy points while rostered. Week 14 final; Week 15 at the league snapshot cutoff. Monday night is done, so no NFL teams are pending kickoff. Keep real zeros.",
     "pending": {
       "week": 15,
-      "nflTeams": [
-        "KC",
-        "NE"
-      ]
+      "nflTeams": []
     }
   },
   "teams": {
@@ -328,7 +325,7 @@
         "12": 2.3,
         "13": 16.6,
         "14": 3.7,
-        "15": 0
+        "15": 1.6
       },
       "4837248": {
         "11": 22.88,
@@ -444,7 +441,7 @@
         "12": 0,
         "13": 19,
         "14": 10.5,
-        "15": 0
+        "15": 24.8
       },
       "4567750": {
         "9": 6.9,
@@ -499,7 +496,7 @@
         "12": 19.6,
         "13": 6,
         "14": 0.4,
-        "15": 0
+        "15": 1.9
       },
       "4869645": {
         "12": 7.9
@@ -653,7 +650,7 @@
         "12": 42,
         "13": 15.6,
         "14": 7.5,
-        "15": 0
+        "15": 16.4
       },
       "4689936": {
         "9": 15,
