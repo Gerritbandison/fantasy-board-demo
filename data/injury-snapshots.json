@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Rates use the Week 13 archive with current roster fallback. Week 15 is live and excluded until final.",
+  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Rates use the Week 13 archive with current roster fallback. Week 15 is live after Monday night and excluded until final.",
   "weeks": [
     {
       "week": 10,
