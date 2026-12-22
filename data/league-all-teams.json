@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-12-21T23:58:00-05:00",
+    "generatedAt": "2026-12-22T09:05:00-05:00",
     "source": "Flaim Fantasy (ESPN)",
     "leagueId": "12115010",
     "season": 2026,
-    "currentWeek": 15,
+    "currentWeek": 16,
     "seasonPhase": "playoffs",
     "notes": [
       "Scores rounded to 2 decimals. Unknown values are null.",
@@ -53,16 +53,17 @@
       "2026-12-20T20:00:00-05:00. Sunday late-slate pull, about 8:00 PM ET, after the 4 PM NFL games and before Sunday Night Football. Week 15 is the first playoff round and is still in progress. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 108.72 vs Chewy's Warriors 97.7; Jahmyr I Go Again 80.24 vs Dimes McSorley 94; Easy Peasy Lemon Squeezy 97.24 vs Sandusky's Soldiers 55.18; All Heart 86.7 vs Kabul FC 94.68; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 136.52 vs Chewy's Warriors 129.83; Jahmyr I Go Again 103.16 vs Dimes McSorley 109; Easy Peasy Lemon Squeezy 105.83 vs Sandusky's Soldiers 75.47; All Heart 124.81 vs Kabul FC 110.22; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. The largest live score is 118.6 (Smert Fellas). The largest live margin is 42.06 (Easy Peasy Lemon Squeezy 97.24, Sandusky's Soldiers 55.18). Starter scores on the board: Bibi's Boys: Ja'Marr Chase 27.1, Brock Bowers 20, Luther Burden III 21.2, Zach Charbonnet 7.7, Steelers D/ST 10, Jonah Coleman 18.2, Shedeur Sanders 4.52; Jahmyr I Go Again: Bijan Robinson 11.5, Nico Collins 8.7, Ladd McConkey 4.3, Rome Odunze 15.2, Tyler Warren 12.5, Rams D/ST 7, Bo Nix 21.04; Chewy's Warriors: Jaxon Smith-Njigba 17.5, Tetairoa McMillan 34.1, Ka'imi Fairbairn 6, Jaylen Warren 4.9, C.J. Stroud 8.9, Broncos D/ST 5, Sean Tucker 21.3; All Heart: Christian McCaffrey 28.2, Chris Olave 19.4, Christian Watson 17.6, Chase Brown 11.1, Jacory Croskey-Merritt 1.4, Jason Sanders 9; Easy Peasy Lemon Squeezy: Josh Allen 32.54, Derrick Henry 13.4, Javonte Williams 9.8, Tee Higgins 21.6, Parker Washington 8.3, Dalton Kincaid 1.6, Jets D/ST 10; Smert Fellas: Omarion Hampton 8.6, CeeDee Lamb 4.1, D'Andre Swift 16.5, Kyle Pitts Sr. 17.7, Malik Nabers 21.4, DeVonta Smith 19.9, Cam Little 12, Eagles D/ST 2, Anthony Richardson Sr. 16.4; Maye i give you a blowj0b: Tony Pollard 17.8, Isaiah Likely 4, Matthew Golden 8.4, Josh Jacobs 17.5, DJ Moore 29.3, Drew Stevens 2, Cam Ward 18.76, RJ Harvey 11.7, Browns D/ST 5; Dimes McSorley: Zay Flowers 10.4, Breece Hall 5.9, George Kittle 13.8, Deebo Samuel Sr. 9.5, 49ers D/ST 8, Blake Corum 23.4, George Pickens 14, Tyler Bass 9; Sandusky's Soldiers: James Cook III 11.5, Jonathan Taylor 9.6, Carnell Tate 5.1, Joe Burrow 16.18, Jalen Coker 4.8, Spencer Shrader 2, Seahawks D/ST 6; Kabul FC: Ashton Jeanty 22.5, Mike Evans 15.6, Chuba Hubbard 26, Brock Purdy 22.58, AJ Barner 8. No newer completed add, drop, or waiver is in this pull. The two completed moves from the afternoon pulls were already stored: Chewy's Warriors add 2026-12-20: added Josh Williams (RB, TB); dropped nobody; Easy Peasy Lemon Squeezy add 2026-12-18: added Jets D/ST (D/ST, NYJ); dropped Bears D/ST (D/ST, CHI). No lineup slots changed. Injury tags that changed: All Heart: T.J. Hockenson: Questionable -> active; Maye i give you a blowj0b: Josh Jacobs: active -> Questionable. Failed, canceled, and pending claims are not stored. The Dec 16 Chewy's Warriors Bo Nix claim remains failed and unstored. No completed trade. The trade deadline was 2026-11-25. Week 14 roasts stay. Bye weeks, ESPN-wide roster rates, season totals, and games played were kept when the player was already on the roster. Week 15 player projections and scores come from the Week 15 matchup pull. Starter scores sum to the matchup currentPoints for every team. Season points, points per game, ESPN-wide roster rates, and percent started were not in this pull and stay from the previous file.",
       "Season stats and ESPN-wide ownership/start rates refreshed from the Dec 20 Flaim rosters. Season scoring matches the 8 PM ET scoreboard cutoff. For the Sunday night teams (MIN and DET), use the Week 13 archive plus final Week 14 player lines to exclude scoring after that cutoff. No pre-kickoff zeros count toward GP.",
       "2026-12-20T23:55:00-05:00. Sunday night pull, about 11:55 PM ET, after Sunday Night Football (Lions vs Vikings). Week 15 is the first playoff round and is still in progress. Monday Night Football is still remaining for Chewy's Warriors, All Heart, and Kabul FC. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 122.12 vs Chewy's Warriors 104; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 101.9 vs Kabul FC 113.68; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 122.12 vs Chewy's Warriors 126.58; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 128.43 vs Kabul FC 123.23; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. All Heart started T.J. Hockenson at TE and moved Travis Kelce to the bench. No new transactions since the Sunday late-slate pull. Season totals stay at the 8:00 PM ET roster pull.",
-      "2026-12-21T23:58:00-05:00. Monday pull, about 11:58 PM ET, after Monday Night Football. Week 15 is the first playoff round and is still in progress, pending Tuesday morning stat corrections. Monday night is done, and every team projection equals its current points. Matchup period 15 covers NFL scoring periods 15 and 16, so ESPN still marks every winner UNDECIDED. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull match those live scores. Chewy's Warriors moved from 104 to 128.8 after Kenneth Walker III scored 24.8. All Heart moved from 101.9 to 114.36 and Kabul FC from 113.68 to 116.38. No new transactions since the Sunday night pull. Season totals stay at the previous roster pull."
+      "2026-12-21T23:58:00-05:00. Monday pull, about 11:58 PM ET, after Monday Night Football. Week 15 is the first playoff round and is still in progress, pending Tuesday morning stat corrections. Monday night is done, and every team projection equals its current points. Matchup period 15 covers NFL scoring periods 15 and 16, so ESPN still marks every winner UNDECIDED. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull match those live scores. Chewy's Warriors moved from 104 to 128.8 after Kenneth Walker III scored 24.8. All Heart moved from 101.9 to 114.36 and Kabul FC from 113.68 to 116.38. No new transactions since the Sunday night pull. Season totals stay at the previous roster pull.",
+      "2026-12-22T09:05:00-05:00. Tuesday pull, about 9:05 AM ET. NFL Week 15 is final and ESPN scoring period is 16. Week 15 player scores match the Monday night box; this pull had no stat correction on those totals. Matchup period 15 still covers NFL weeks 15 and 16, so every winner stays UNDECIDED and the round is not archived. schedule.week15 keeps the opening seeds and the Week 15 scores, with the Dec 16 pregame projections restored. schedule.week16 carries the running two-week points and the Week 16 weekly projections: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Week 16 has not started, so those running points equal the Week 15 scores. Wins, losses, points for, points against, ranks, and playoff seeds stay at the Week 14 finals. Week 16 lineups, injury tags, and waiver priorities come from this pull. Season points, games played, and ESPN-wide ownership stay at the Dec 20 roster pull because this pull did not return those fields. No new completed transactions."
     ],
     "displayPolicy": "Team 7 shows its ESPN name and ESPN abbreviation. Other teams use their clean display names.",
-    "updatedAt": "2026-12-21T23:58:00-05:00",
-    "pulledAt": "2026-12-21T23:58:00-05:00",
+    "updatedAt": "2026-12-22T09:05:00-05:00",
+    "pulledAt": "2026-12-22T09:05:00-05:00",
     "weekInProgress": {
-      "week": 15,
+      "week": 16,
       "final": false,
-      "label": "Week 15 in progress. Monday night is done. NFL Week 15 games are complete pending Tuesday stat corrections. Matchup period 15 covers NFL weeks 15 and 16, so every winner stays UNDECIDED",
-      "asOf": "2026-12-21T23:58:00-05:00"
+      "label": "Week 16 not started. NFL Week 15 is final. Matchup period 15 covers NFL weeks 15 and 16, so every winner stays UNDECIDED",
+      "asOf": "2026-12-22T09:05:00-05:00"
     }
   },
   "league": {
@@ -151,7 +152,8 @@
       "ties": 0,
       "winPercentage": 0.714,
       "pointsFor": 1738.88,
-      "pointsAgainst": 1613.96
+      "pointsAgainst": 1613.96,
+      "waiverPriority": 10
     },
     {
       "teamId": 2,
@@ -163,7 +165,8 @@
       "ties": 0,
       "winPercentage": 0.571,
       "pointsFor": 1770.12,
-      "pointsAgainst": 1605.5
+      "pointsAgainst": 1605.5,
+      "waiverPriority": 9
     },
     {
       "teamId": 8,
@@ -175,7 +178,8 @@
       "ties": 0,
       "winPercentage": 0.571,
       "pointsFor": 1629.06,
-      "pointsAgainst": 1679.3
+      "pointsAgainst": 1679.3,
+      "waiverPriority": 8
     },
     {
       "teamId": 3,
@@ -187,7 +191,8 @@
       "ties": 0,
       "winPercentage": 0.5,
       "pointsFor": 1870.66,
-      "pointsAgainst": 1781.28
+      "pointsAgainst": 1781.28,
+      "waiverPriority": 7
     },
     {
       "teamId": 5,
@@ -199,7 +204,8 @@
       "ties": 0,
       "winPercentage": 0.5,
       "pointsFor": 1739.6,
-      "pointsAgainst": 1817.92
+      "pointsAgainst": 1817.92,
+      "waiverPriority": 6
     },
     {
       "teamId": 10,
@@ -211,7 +217,8 @@
       "ties": 0,
       "winPercentage": 0.5,
       "pointsFor": 1717.48,
-      "pointsAgainst": 1702.66
+      "pointsAgainst": 1702.66,
+      "waiverPriority": 5
     },
     {
       "teamId": 4,
@@ -223,7 +230,8 @@
       "ties": 0,
       "winPercentage": 0.5,
       "pointsFor": 1676.64,
-      "pointsAgainst": 1671.74
+      "pointsAgainst": 1671.74,
+      "waiverPriority": 4
     },
     {
       "teamId": 11,
@@ -235,7 +243,8 @@
       "ties": 0,
       "winPercentage": 0.5,
       "pointsFor": 1586,
-      "pointsAgainst": 1682.7
+      "pointsAgainst": 1682.7,
+      "waiverPriority": 3
     },
     {
       "teamId": 7,
@@ -247,7 +256,8 @@
       "ties": 0,
       "winPercentage": 0.357,
       "pointsFor": 1632,
-      "pointsAgainst": 1743.3
+      "pointsAgainst": 1743.3,
+      "waiverPriority": 2
     },
     {
       "teamId": 6,
@@ -259,7 +269,8 @@
       "ties": 0,
       "winPercentage": 0.286,
       "pointsFor": 1614.02,
-      "pointsAgainst": 1676.1
+      "pointsAgainst": 1676.1,
+      "waiverPriority": 1
     }
   ],
   "schedule": {
@@ -1966,8 +1977,8 @@
         "week": 15,
         "homeTeamId": 1,
         "awayTeamId": 3,
-        "homeProjected": 122.12,
-        "awayProjected": 128.8,
+        "homeProjected": 136.96,
+        "awayProjected": 130.89,
         "homeCurrentPoints": 122.12,
         "awayCurrentPoints": 128.8,
         "winner": "UNDECIDED",
@@ -1987,8 +1998,8 @@
         "week": 15,
         "homeTeamId": 2,
         "awayTeamId": 8,
-        "homeProjected": 110.44,
-        "awayProjected": 100.58,
+        "homeProjected": 121.84,
+        "awayProjected": 123.0,
         "homeCurrentPoints": 110.44,
         "awayCurrentPoints": 100.58,
         "winner": "UNDECIDED",
@@ -2008,8 +2019,8 @@
         "week": 15,
         "homeTeamId": 5,
         "awayTeamId": 10,
-        "homeProjected": 108.24,
-        "awayProjected": 74.58,
+        "homeProjected": 115.87,
+        "awayProjected": 129.99,
         "homeCurrentPoints": 108.24,
         "awayCurrentPoints": 74.58,
         "winner": "UNDECIDED",
@@ -2029,8 +2040,8 @@
         "week": 15,
         "homeTeamId": 4,
         "awayTeamId": 11,
-        "homeProjected": 114.36,
-        "awayProjected": 116.38,
+        "homeProjected": 133.12,
+        "awayProjected": 117.06,
         "homeCurrentPoints": 114.36,
         "awayCurrentPoints": 116.38,
         "winner": "UNDECIDED",
@@ -2050,8 +2061,115 @@
         "week": 15,
         "homeTeamId": 7,
         "awayTeamId": 6,
-        "homeProjected": 114.46,
-        "awayProjected": 118.6,
+        "homeProjected": 131.17,
+        "awayProjected": 102.47,
+        "homeCurrentPoints": 114.46,
+        "awayCurrentPoints": 118.6,
+        "winner": "UNDECIDED",
+        "margin": null,
+        "status": "in-progress",
+        "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+        "homeSeed": 9,
+        "awaySeed": 10,
+        "matchupPeriod": 15,
+        "scoringPeriods": [
+          15,
+          16
+        ],
+        "twoWeekMatchup": true
+      }
+    ],
+    "week16": [
+      {
+        "week": 16,
+        "homeTeamId": 1,
+        "awayTeamId": 3,
+        "homeProjected": 122.59,
+        "awayProjected": 128.15,
+        "homeCurrentPoints": 122.12,
+        "awayCurrentPoints": 128.8,
+        "winner": "UNDECIDED",
+        "margin": null,
+        "status": "in-progress",
+        "playoffTierType": "WINNERS_BRACKET",
+        "homeSeed": 1,
+        "awaySeed": 4,
+        "matchupPeriod": 15,
+        "scoringPeriods": [
+          15,
+          16
+        ],
+        "twoWeekMatchup": true
+      },
+      {
+        "week": 16,
+        "homeTeamId": 2,
+        "awayTeamId": 8,
+        "homeProjected": 129.54,
+        "awayProjected": 113.93,
+        "homeCurrentPoints": 110.44,
+        "awayCurrentPoints": 100.58,
+        "winner": "UNDECIDED",
+        "margin": null,
+        "status": "in-progress",
+        "playoffTierType": "WINNERS_BRACKET",
+        "homeSeed": 2,
+        "awaySeed": 3,
+        "matchupPeriod": 15,
+        "scoringPeriods": [
+          15,
+          16
+        ],
+        "twoWeekMatchup": true
+      },
+      {
+        "week": 16,
+        "homeTeamId": 5,
+        "awayTeamId": 10,
+        "homeProjected": 123.2,
+        "awayProjected": 100.81,
+        "homeCurrentPoints": 108.24,
+        "awayCurrentPoints": 74.58,
+        "winner": "UNDECIDED",
+        "margin": null,
+        "status": "in-progress",
+        "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+        "homeSeed": 5,
+        "awaySeed": 6,
+        "matchupPeriod": 15,
+        "scoringPeriods": [
+          15,
+          16
+        ],
+        "twoWeekMatchup": true
+      },
+      {
+        "week": 16,
+        "homeTeamId": 4,
+        "awayTeamId": 11,
+        "homeProjected": 124.05,
+        "awayProjected": 112.34,
+        "homeCurrentPoints": 114.36,
+        "awayCurrentPoints": 116.38,
+        "winner": "UNDECIDED",
+        "margin": null,
+        "status": "in-progress",
+        "playoffTierType": "LOSERS_CONSOLATION_LADDER",
+        "homeSeed": 7,
+        "awaySeed": 8,
+        "matchupPeriod": 15,
+        "scoringPeriods": [
+          15,
+          16
+        ],
+        "twoWeekMatchup": true
+      },
+      {
+        "week": 16,
+        "homeTeamId": 7,
+        "awayTeamId": 6,
+        "homeProjected": 121.23,
+        "awayProjected": 120.86,
         "homeCurrentPoints": 114.46,
         "awayCurrentPoints": 118.6,
         "winner": "UNDECIDED",
@@ -2151,7 +2269,8 @@
     ],
     "provider_scoring_period_ids": [
       14,
-      15
+      15,
+      16
     ],
     "start_date": null,
     "end_date": null,
@@ -2159,7 +2278,7 @@
     "timezone": "America/New_York",
     "returned_rows": 32,
     "stored_complete_add_drop_waiver": 140,
-    "note": "Complete add, drop, and waiver rows. This pull's recent window returned 32 rows. Already stored from the previous pull: 2026-12-20 add team 3 added Josh Williams (RB, TB); 2026-12-18 add team 5 added Jets D/ST (D/ST, NYJ), dropped Bears D/ST (D/ST, CHI). No newer completed add, drop, or waiver is in this pull. Not stored because the added player is not on that roster: 2026-12-16 waiver team 3 added Bo Nix (QB, DEN), failed FAILED_INVALIDPLAYERSOURCE. Also still not stored from this window: 2026-12-09 add team 2: added Raiders D/ST (D/ST, LV) (not on the current roster); 2026-12-09 waiver team 3: added Pat Bryant (WR, DEN) (not on the current roster); 2026-12-09 waiver team 2: added Bears D/ST (D/ST, CHI) (not on the current roster); 2026-12-09 waiver team 1: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-09 waiver team 3: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-08 waiver team 4: added Kirk Cousins (QB, MIN) (not on the current roster)."
+    "note": "Complete add, drop, and waiver rows. This Tuesday pull's recent window returned 32 rows, including scoring period 16. No newer completed add, drop, or waiver since the Dec 20 add of Josh Williams. Not stored because the added player is not on that roster: 2026-12-16 waiver team 3 added Bo Nix (QB, DEN), failed FAILED_INVALIDPLAYERSOURCE. Also still not stored from this window: 2026-12-09 add team 2: added Raiders D/ST (D/ST, LV) (not on the current roster); 2026-12-09 waiver team 3: added Pat Bryant (WR, DEN) (not on the current roster); 2026-12-09 waiver team 2: added Bears D/ST (D/ST, CHI) (not on the current roster); 2026-12-09 waiver team 1: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-09 waiver team 3: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-08 waiver team 4: added Kirk Cousins (QB, MIN) (not on the current roster)."
   },
   "teams": [
     {
@@ -2354,8 +2473,8 @@
             "percentStarted": 98.48,
             "seasonPoints": 275.7,
             "seasonAverage": 19.69,
-            "projection": 21.53,
-            "score": 27.1
+            "projection": 20.59,
+            "score": 0
           },
           {
             "name": "Brock Bowers",
@@ -2371,31 +2490,31 @@
             "percentStarted": 86.17,
             "seasonPoints": 178.3,
             "seasonAverage": 17.83,
-            "projection": 13.39,
-            "score": 20
+            "projection": 16.69,
+            "score": 0
           },
           {
-            "name": "Amon-Ra St. Brown",
-            "position": "WR",
-            "nflTeam": "DET",
-            "lineupSlot": "WR",
-            "injuryStatus": "Questionable",
-            "byeWeek": 6,
+            "name": "Travis Etienne Jr.",
+            "position": "RB",
+            "nflTeam": "NO",
+            "lineupSlot": "FLEX",
+            "injuryStatus": null,
+            "byeWeek": 8,
             "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 99.92,
-            "keeperValueRound": 3,
-            "playerId": 4374302,
-            "percentStarted": 97.61,
-            "seasonPoints": 257,
-            "seasonAverage": 19.77,
-            "projection": 17.55,
-            "score": 6.4
+            "percentOwnedEspnWide": 87.61,
+            "keeperValueRound": 11,
+            "playerId": 4239996,
+            "percentStarted": 45.71,
+            "seasonPoints": 99.5,
+            "seasonAverage": 11.06,
+            "projection": 14.92,
+            "score": 0
           },
           {
             "name": "Luther Burden III",
             "position": "WR",
             "nflTeam": "CHI",
-            "lineupSlot": "FLEX",
+            "lineupSlot": "WR",
             "injuryStatus": null,
             "byeWeek": 10,
             "acquisitionType": "DRAFT",
@@ -2405,25 +2524,25 @@
             "percentStarted": 50.98,
             "seasonPoints": 190.9,
             "seasonAverage": 13.64,
-            "projection": 12.36,
-            "score": 21.2
+            "projection": 13.25,
+            "score": 0
           },
           {
-            "name": "Zach Charbonnet",
-            "position": "RB",
-            "nflTeam": "SEA",
-            "lineupSlot": "RB",
+            "name": "Trevor Lawrence",
+            "position": "QB",
+            "nflTeam": "JAX",
+            "lineupSlot": "QB",
             "injuryStatus": "Questionable",
-            "byeWeek": 11,
+            "byeWeek": 7,
             "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 92.89,
-            "keeperValueRound": 12,
-            "playerId": 4426385,
-            "percentStarted": 79.92,
-            "seasonPoints": 86,
-            "seasonAverage": 12.29,
-            "projection": 19.77,
-            "score": 7.7
+            "percentOwnedEspnWide": 90.26,
+            "keeperValueRound": 0,
+            "playerId": 4360310,
+            "percentStarted": 22,
+            "seasonPoints": 220.88,
+            "seasonAverage": 16.99,
+            "projection": 19.42,
+            "score": 0
           },
           {
             "name": "Steelers D/ST",
@@ -2439,8 +2558,8 @@
             "percentStarted": 69.33,
             "seasonPoints": 121,
             "seasonAverage": 8.64,
-            "projection": 7.42,
-            "score": 10
+            "projection": 6.36,
+            "score": 0
           },
           {
             "name": "Will Reichard",
@@ -2456,8 +2575,8 @@
             "percentStarted": 78.59,
             "seasonPoints": 127,
             "seasonAverage": 9.77,
-            "projection": 10.25,
-            "score": 7
+            "projection": 9.31,
+            "score": 0
           },
           {
             "name": "Jonah Coleman",
@@ -2473,43 +2592,42 @@
             "percentStarted": 85.18,
             "seasonPoints": 158.4,
             "seasonAverage": 15.84,
-            "projection": 18.25,
-            "score": 18.2
+            "projection": 14.78,
+            "score": 0
           },
           {
-            "name": "Shedeur Sanders",
-            "position": "QB",
-            "nflTeam": "CLE",
-            "lineupSlot": "QB",
+            "name": "Emanuel Wilson",
+            "position": "RB",
+            "nflTeam": "SEA",
+            "lineupSlot": "RB",
             "injuryStatus": null,
             "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 29.62,
-            "keeperValueRound": 0,
-            "playerId": 4432762,
-            "percentStarted": 14.2,
-            "seasonPoints": 64.84,
-            "seasonAverage": 8.11,
-            "projection": 16.48,
-            "score": 4.52
+            "playerId": 4887558,
+            "projection": 7.27,
+            "score": 0,
+            "seasonPoints": 104.8,
+            "seasonAverage": 9.53,
+            "percentOwnedEspnWide": 29.84,
+            "percentStarted": 5.71
           }
         ],
         "bench": [
           {
-            "name": "Travis Etienne Jr.",
-            "position": "RB",
-            "nflTeam": "NO",
+            "name": "Amon-Ra St. Brown",
+            "position": "WR",
+            "nflTeam": "DET",
             "lineupSlot": "Bench",
-            "injuryStatus": null,
-            "byeWeek": 8,
+            "injuryStatus": "Questionable",
+            "byeWeek": 6,
             "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 87.61,
-            "keeperValueRound": 11,
-            "playerId": 4239996,
-            "percentStarted": 45.71,
-            "seasonPoints": 99.5,
-            "seasonAverage": 11.06,
-            "projection": 12.66,
-            "score": 14.4
+            "percentOwnedEspnWide": 99.92,
+            "keeperValueRound": 3,
+            "playerId": 4374302,
+            "percentStarted": 97.61,
+            "seasonPoints": 257,
+            "seasonAverage": 19.77,
+            "projection": 18.6,
+            "score": 0
           },
           {
             "name": "Jayden Daniels",
@@ -2525,24 +2643,24 @@
             "percentStarted": 57.48,
             "seasonPoints": 188.96,
             "seasonAverage": 15.75,
-            "projection": 18.89,
-            "score": 13.78
+            "projection": 13.68,
+            "score": 0
           },
           {
-            "name": "Trevor Lawrence",
-            "position": "QB",
-            "nflTeam": "JAX",
+            "name": "Zach Charbonnet",
+            "position": "RB",
+            "nflTeam": "SEA",
             "lineupSlot": "Bench",
-            "injuryStatus": "Out",
-            "byeWeek": 7,
+            "injuryStatus": "Questionable",
+            "byeWeek": 11,
             "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 90.26,
-            "keeperValueRound": 0,
-            "playerId": 4360310,
-            "percentStarted": 22,
-            "seasonPoints": 220.88,
-            "seasonAverage": 16.99,
-            "projection": 0,
+            "percentOwnedEspnWide": 92.89,
+            "keeperValueRound": 12,
+            "playerId": 4426385,
+            "percentStarted": 79.92,
+            "seasonPoints": 86,
+            "seasonAverage": 12.29,
+            "projection": 15.66,
             "score": 0
           },
           {
@@ -2558,8 +2676,8 @@
             "percentStarted": 10.73,
             "seasonPoints": 134.4,
             "seasonAverage": 9.6,
-            "projection": 7.53,
-            "score": 3.3
+            "projection": 6.21,
+            "score": 0
           },
           {
             "name": "Jordan Mason",
@@ -2574,8 +2692,8 @@
             "percentStarted": 15.59,
             "seasonPoints": 73.5,
             "seasonAverage": 8.17,
-            "projection": 9,
-            "score": 3.8
+            "projection": 7.92,
+            "score": 0
           },
           {
             "name": "Chig Okonkwo",
@@ -2590,23 +2708,24 @@
             "percentStarted": 31.72,
             "seasonPoints": 78,
             "seasonAverage": 6.5,
-            "projection": 9.23,
-            "score": 1.9
+            "projection": 6.78,
+            "score": 0
           },
           {
-            "name": "Emanuel Wilson",
-            "position": "RB",
-            "nflTeam": "SEA",
+            "name": "Shedeur Sanders",
+            "position": "QB",
+            "nflTeam": "CLE",
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "acquisitionType": "ADD",
-            "playerId": 4887558,
-            "projection": 7.6,
-            "score": 11.6,
-            "seasonPoints": 104.8,
-            "seasonAverage": 9.53,
-            "percentOwnedEspnWide": 29.84,
-            "percentStarted": 5.71
+            "percentOwnedEspnWide": 29.62,
+            "keeperValueRound": 0,
+            "playerId": 4432762,
+            "percentStarted": 14.2,
+            "seasonPoints": 64.84,
+            "seasonAverage": 8.11,
+            "projection": 14.96,
+            "score": 0
           }
         ],
         "ir": []
@@ -2982,13 +3101,24 @@
       "week15": {
         "opponentTeamId": 3,
         "homeAway": "home",
-        "projected": 122.12,
-        "opponentProjected": 128.8,
+        "projected": 136.96,
+        "opponentProjected": 130.89,
         "currentPoints": 122.12,
         "status": "in-progress",
         "opponentCurrentPoints": 128.8,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 3,
+        "homeAway": "home",
+        "projected": 122.59,
+        "opponentProjected": 128.15,
+        "currentPoints": 122.12,
+        "status": "in-progress",
+        "opponentCurrentPoints": 128.8,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 10
     },
     {
       "teamId": 2,
@@ -3182,8 +3312,8 @@
             "percentStarted": 91.93,
             "seasonPoints": 352.9,
             "seasonAverage": 29.41,
-            "projection": 22.92,
-            "score": 30.2
+            "projection": 26.49,
+            "score": 0
           },
           {
             "name": "Bijan Robinson",
@@ -3199,8 +3329,8 @@
             "percentStarted": 97,
             "seasonPoints": 265.1,
             "seasonAverage": 18.94,
-            "projection": 18.87,
-            "score": 11.5
+            "projection": 19.08,
+            "score": 0
           },
           {
             "name": "Nico Collins",
@@ -3216,8 +3346,8 @@
             "percentStarted": 77.75,
             "seasonPoints": 175.5,
             "seasonAverage": 14.63,
-            "projection": 12.69,
-            "score": 8.7
+            "projection": 13.07,
+            "score": 0
           },
           {
             "name": "Ladd McConkey",
@@ -3233,8 +3363,8 @@
             "percentStarted": 52.89,
             "seasonPoints": 117.6,
             "seasonAverage": 10.69,
-            "projection": 12.79,
-            "score": 4.3
+            "projection": 13.5,
+            "score": 0
           },
           {
             "name": "Rome Odunze",
@@ -3250,8 +3380,8 @@
             "percentStarted": 59.07,
             "seasonPoints": 179.4,
             "seasonAverage": 12.81,
-            "projection": 12.81,
-            "score": 15.2
+            "projection": 13.28,
+            "score": 0
           },
           {
             "name": "Tyler Warren",
@@ -3267,8 +3397,8 @@
             "percentStarted": 59.01,
             "seasonPoints": 120.9,
             "seasonAverage": 10.08,
-            "projection": 10.19,
-            "score": 12.5
+            "projection": 10.18,
+            "score": 0
           },
           {
             "name": "Rams D/ST",
@@ -3284,15 +3414,15 @@
             "percentStarted": 29.4,
             "seasonPoints": 87,
             "seasonAverage": 6.21,
-            "projection": 5.38,
-            "score": 7
+            "projection": 6.91,
+            "score": 0
           },
           {
             "name": "Chris Boswell",
             "position": "K",
             "nflTeam": "PIT",
             "lineupSlot": "K",
-            "injuryStatus": "Out",
+            "injuryStatus": "Questionable",
             "acquisitionType": "ADD",
             "percentOwnedEspnWide": 50.62,
             "keeperValueRound": 0,
@@ -3300,7 +3430,7 @@
             "percentStarted": 32,
             "seasonPoints": 123,
             "seasonAverage": 9.46,
-            "projection": 0,
+            "projection": 9.88,
             "score": 0
           },
           {
@@ -3311,8 +3441,8 @@
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": 4426338,
-            "projection": 18.91,
-            "score": 21.04,
+            "projection": 17.15,
+            "score": 0,
             "seasonPoints": 204.38,
             "seasonAverage": 14.6,
             "percentOwnedEspnWide": 70.94,
@@ -3334,8 +3464,8 @@
             "percentStarted": 56.98,
             "seasonPoints": 200.7,
             "seasonAverage": 14.34,
-            "projection": 14.34,
-            "score": 13.9
+            "projection": 9.2,
+            "score": 0
           },
           {
             "name": "Matthew Stafford",
@@ -3351,8 +3481,8 @@
             "percentStarted": 20.26,
             "seasonPoints": 196.5,
             "seasonAverage": 14.04,
-            "projection": 15.63,
-            "score": 15
+            "projection": 10.56,
+            "score": 0
           },
           {
             "name": "Josh Downs",
@@ -3368,8 +3498,8 @@
             "percentStarted": 19.6,
             "seasonPoints": 122.9,
             "seasonAverage": 8.78,
-            "projection": 9.74,
-            "score": 1.6
+            "projection": 8.45,
+            "score": 0
           },
           {
             "name": "DK Metcalf",
@@ -3384,8 +3514,8 @@
             "percentStarted": 29.9,
             "seasonPoints": 141.8,
             "seasonAverage": 10.13,
-            "projection": 11.47,
-            "score": 12.7
+            "projection": 10.73,
+            "score": 0
           },
           {
             "name": "Pat Bryant",
@@ -3400,8 +3530,8 @@
             "percentStarted": 28.92,
             "seasonPoints": 132.7,
             "seasonAverage": 13.27,
-            "projection": 11.7,
-            "score": 21.4
+            "projection": 12.71,
+            "score": 0
           },
           {
             "name": "Jaguars D/ST",
@@ -3411,8 +3541,8 @@
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": -16030,
-            "projection": 6.44,
-            "score": 13,
+            "projection": 5.1,
+            "score": 0,
             "seasonPoints": 101,
             "seasonAverage": 7.21,
             "percentOwnedEspnWide": 64.45,
@@ -3426,8 +3556,8 @@
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": 4601080,
-            "projection": 12.39,
-            "score": 12.2,
+            "projection": 0.45,
+            "score": 0,
             "seasonPoints": 58.9,
             "seasonAverage": 6.54,
             "percentOwnedEspnWide": 37.39,
@@ -3448,8 +3578,8 @@
             "percentStarted": 1.32,
             "seasonPoints": 115.6,
             "seasonAverage": 9.63,
-            "projection": 9.38,
-            "score": 14.6
+            "projection": 8.75,
+            "score": 0
           }
         ]
       },
@@ -3868,13 +3998,24 @@
       "week15": {
         "opponentTeamId": 8,
         "homeAway": "home",
-        "projected": 110.44,
-        "opponentProjected": 100.58,
+        "projected": 121.84,
+        "opponentProjected": 123.0,
         "currentPoints": 110.44,
         "status": "in-progress",
         "opponentCurrentPoints": 100.58,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 8,
+        "homeAway": "home",
+        "projected": 129.54,
+        "opponentProjected": 113.93,
+        "currentPoints": 110.44,
+        "status": "in-progress",
+        "opponentCurrentPoints": 100.58,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 9
     },
     {
       "teamId": 3,
@@ -4068,8 +4209,8 @@
             "percentStarted": 98.28,
             "seasonPoints": 354.76,
             "seasonAverage": 25.34,
-            "projection": 21.07,
-            "score": 17.5
+            "projection": 20.01,
+            "score": 0
           },
           {
             "name": "Kenneth Walker III",
@@ -4085,8 +4226,8 @@
             "percentStarted": 94.76,
             "seasonPoints": 225.9,
             "seasonAverage": 22.59,
-            "projection": 22.58,
-            "score": 24.8
+            "projection": 19.52,
+            "score": 0
           },
           {
             "name": "Tetairoa McMillan",
@@ -4102,8 +4243,8 @@
             "percentStarted": 85.01,
             "seasonPoints": 238.4,
             "seasonAverage": 17.03,
-            "projection": 14.74,
-            "score": 34.1
+            "projection": 13.65,
+            "score": 0
           },
           {
             "name": "Sam LaPorta",
@@ -4119,8 +4260,25 @@
             "percentStarted": 70.22,
             "seasonPoints": 130.4,
             "seasonAverage": 10.03,
-            "projection": 9.55,
-            "score": 6.3
+            "projection": 9.83,
+            "score": 0
+          },
+          {
+            "name": "Kyle Monangai",
+            "position": "RB",
+            "nflTeam": "CHI",
+            "lineupSlot": "FLEX",
+            "injuryStatus": null,
+            "byeWeek": 10,
+            "acquisitionType": "DRAFT",
+            "percentOwnedEspnWide": 80.42,
+            "keeperValueRound": 0,
+            "playerId": 4608686,
+            "percentStarted": 23.7,
+            "seasonPoints": 113.9,
+            "seasonAverage": 12.66,
+            "projection": 11.66,
+            "score": 0
           },
           {
             "name": "Ka'imi Fairbairn",
@@ -4136,25 +4294,25 @@
             "percentStarted": 83.38,
             "seasonPoints": 146,
             "seasonAverage": 10.43,
-            "projection": 10.28,
-            "score": 6
+            "projection": 10.19,
+            "score": 0
           },
           {
-            "name": "Jaylen Warren",
-            "position": "RB",
-            "nflTeam": "PIT",
-            "lineupSlot": "RB",
+            "name": "Vikings D/ST",
+            "position": "D/ST",
+            "nflTeam": "MIN",
+            "lineupSlot": "D/ST",
             "injuryStatus": null,
-            "byeWeek": 9,
-            "acquisitionType": "TRADE",
-            "percentOwnedEspnWide": 94.08,
-            "keeperValueRound": 9,
-            "playerId": 4569987,
-            "percentStarted": 67.54,
-            "seasonPoints": 186.4,
-            "seasonAverage": 13.31,
-            "projection": 15.56,
-            "score": 4.9
+            "byeWeek": 6,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 89.71,
+            "keeperValueRound": 0,
+            "playerId": -16016,
+            "percentStarted": 55.69,
+            "seasonPoints": 142,
+            "seasonAverage": 10.92,
+            "projection": 7.13,
+            "score": 0
           },
           {
             "name": "C.J. Stroud",
@@ -4170,35 +4328,19 @@
             "percentStarted": 40.52,
             "seasonPoints": 263.46,
             "seasonAverage": 18.82,
-            "projection": 15.24,
-            "score": 8.9
-          },
-          {
-            "name": "Broncos D/ST",
-            "position": "D/ST",
-            "nflTeam": "DEN",
-            "lineupSlot": "D/ST",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 89.58,
-            "keeperValueRound": 0,
-            "playerId": -16007,
-            "percentStarted": 74.64,
-            "seasonPoints": 94,
-            "seasonAverage": 6.71,
-            "projection": 7.58,
-            "score": 5
+            "projection": 18.21,
+            "score": 0
           },
           {
             "name": "Sean Tucker",
             "position": "RB",
             "nflTeam": "TB",
-            "lineupSlot": "FLEX",
+            "lineupSlot": "RB",
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": 4430871,
-            "projection": 15.53,
-            "score": 21.3,
+            "projection": 17.95,
+            "score": 0,
             "seasonPoints": 45.6,
             "seasonAverage": 3.8,
             "percentOwnedEspnWide": 71.24,
@@ -4220,25 +4362,8 @@
             "percentStarted": 43.8,
             "seasonPoints": 125.9,
             "seasonAverage": 10.49,
-            "projection": 11.86,
-            "score": 4.1
-          },
-          {
-            "name": "Kyle Monangai",
-            "position": "RB",
-            "nflTeam": "CHI",
-            "lineupSlot": "Bench",
-            "injuryStatus": null,
-            "byeWeek": 10,
-            "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 80.42,
-            "keeperValueRound": 0,
-            "playerId": 4608686,
-            "percentStarted": 23.7,
-            "seasonPoints": 113.9,
-            "seasonAverage": 12.66,
-            "projection": 9.61,
-            "score": 12.9
+            "projection": 9.91,
+            "score": 0
           },
           {
             "name": "Emmett Johnson",
@@ -4254,25 +4379,25 @@
             "percentStarted": 6.21,
             "seasonPoints": 146.2,
             "seasonAverage": 11.25,
-            "projection": 6.1,
-            "score": 1.9
+            "projection": 5.09,
+            "score": 0
           },
           {
-            "name": "Vikings D/ST",
-            "position": "D/ST",
-            "nflTeam": "MIN",
+            "name": "Jaylen Warren",
+            "position": "RB",
+            "nflTeam": "PIT",
             "lineupSlot": "Bench",
             "injuryStatus": null,
-            "byeWeek": 6,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 89.71,
-            "keeperValueRound": 0,
-            "playerId": -16016,
-            "percentStarted": 55.69,
-            "seasonPoints": 142,
-            "seasonAverage": 10.92,
-            "projection": 4.93,
-            "score": 3
+            "byeWeek": 9,
+            "acquisitionType": "TRADE",
+            "percentOwnedEspnWide": 94.08,
+            "keeperValueRound": 9,
+            "playerId": 4569987,
+            "percentStarted": 67.54,
+            "seasonPoints": 186.4,
+            "seasonAverage": 13.31,
+            "projection": 14.01,
+            "score": 0
           },
           {
             "name": "Jordyn Tyson",
@@ -4288,8 +4413,24 @@
             "percentStarted": 4.56,
             "seasonPoints": 58,
             "seasonAverage": 8.29,
-            "projection": 8.23,
-            "score": 7.8
+            "projection": 8.09,
+            "score": 0
+          },
+          {
+            "name": "Broncos D/ST",
+            "position": "D/ST",
+            "nflTeam": "DEN",
+            "lineupSlot": "Bench",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 89.58,
+            "keeperValueRound": 0,
+            "playerId": -16007,
+            "percentStarted": 74.64,
+            "seasonPoints": 94,
+            "seasonAverage": 6.71,
+            "projection": 4.01,
+            "score": 0
           },
           {
             "name": "Justice Hill",
@@ -4304,8 +4445,8 @@
             "percentStarted": 9.66,
             "seasonPoints": 127.9,
             "seasonAverage": 9.14,
-            "projection": 8.15,
-            "score": 13
+            "projection": 10.07,
+            "score": 0
           },
           {
             "name": "Josh Williams",
@@ -4314,8 +4455,8 @@
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "playerId": 4568024,
-            "projection": 9.5,
-            "score": 8.2,
+            "projection": 8.2,
+            "score": 0,
             "acquisitionType": "ADD",
             "seasonPoints": 15.9,
             "seasonAverage": 2.27,
@@ -4338,7 +4479,7 @@
             "percentStarted": 9.73,
             "seasonPoints": 24.6,
             "seasonAverage": 8.2,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           }
         ]
@@ -4757,13 +4898,24 @@
       "week15": {
         "opponentTeamId": 1,
         "homeAway": "away",
-        "projected": 128.8,
-        "opponentProjected": 122.12,
+        "projected": 130.89,
+        "opponentProjected": 136.96,
         "currentPoints": 128.8,
         "status": "in-progress",
         "opponentCurrentPoints": 122.12,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 1,
+        "homeAway": "away",
+        "projected": 128.15,
+        "opponentProjected": 122.59,
+        "currentPoints": 128.8,
+        "status": "in-progress",
+        "opponentCurrentPoints": 122.12,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 7
     },
     {
       "teamId": 4,
@@ -4957,8 +5109,8 @@
             "percentStarted": 98.43,
             "seasonPoints": 312.9,
             "seasonAverage": 22.35,
-            "projection": 21.43,
-            "score": 28.2
+            "projection": 19.24,
+            "score": 0
           },
           {
             "name": "Chris Olave",
@@ -4974,8 +5126,8 @@
             "percentStarted": 86.66,
             "seasonPoints": 235.4,
             "seasonAverage": 16.81,
-            "projection": 14.66,
-            "score": 19.4
+            "projection": 15.45,
+            "score": 0
           },
           {
             "name": "Patrick Mahomes",
@@ -4991,8 +5143,25 @@
             "percentStarted": 52.87,
             "seasonPoints": 236.64,
             "seasonAverage": 18.2,
-            "projection": 18.19,
-            "score": 6.46
+            "projection": 14.94,
+            "score": 0
+          },
+          {
+            "name": "Jameson Williams",
+            "position": "WR",
+            "nflTeam": "DET",
+            "lineupSlot": "FLEX",
+            "injuryStatus": null,
+            "byeWeek": 6,
+            "acquisitionType": "TRADE",
+            "percentOwnedEspnWide": 93.3,
+            "keeperValueRound": 7,
+            "playerId": 4426388,
+            "percentStarted": 59.53,
+            "seasonPoints": 182.9,
+            "seasonAverage": 14.07,
+            "projection": 13.1,
+            "score": 0
           },
           {
             "name": "Christian Watson",
@@ -5008,73 +5177,8 @@
             "percentStarted": 82.47,
             "seasonPoints": 254.8,
             "seasonAverage": 18.2,
-            "projection": 16.62,
-            "score": 17.6
-          },
-          {
-            "name": "Chase Brown",
-            "position": "RB",
-            "nflTeam": "CIN",
-            "lineupSlot": "RB",
-            "injuryStatus": "Questionable",
-            "byeWeek": 6,
-            "acquisitionType": "TRADE",
-            "percentOwnedEspnWide": 97.24,
-            "keeperValueRound": 3,
-            "playerId": 4362238,
-            "percentStarted": 80.93,
-            "seasonPoints": 184.7,
-            "seasonAverage": 13.19,
-            "projection": 15.39,
-            "score": 11.1
-          },
-          {
-            "name": "Chiefs D/ST",
-            "position": "D/ST",
-            "nflTeam": "KC",
-            "lineupSlot": "D/ST",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 78.13,
-            "keeperValueRound": 0,
-            "playerId": -16012,
-            "percentStarted": 64.71,
-            "seasonPoints": 90,
-            "seasonAverage": 6.92,
-            "projection": 8.34,
-            "score": 6
-          },
-          {
-            "name": "Jacory Croskey-Merritt",
-            "position": "RB",
-            "nflTeam": "WSH",
-            "lineupSlot": "FLEX",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 78.16,
-            "keeperValueRound": 0,
-            "playerId": 4575131,
-            "percentStarted": 44.2,
-            "seasonPoints": 104,
-            "seasonAverage": 10.4,
-            "projection": 13.62,
-            "score": 1.4
-          },
-          {
-            "name": "Jason Sanders",
-            "position": "K",
-            "nflTeam": "NYJ",
-            "lineupSlot": "K",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 70.7,
-            "keeperValueRound": 0,
-            "playerId": 3124679,
-            "percentStarted": 67.64,
-            "seasonPoints": 149,
-            "seasonAverage": 10.64,
-            "projection": 13.2,
-            "score": 9
+            "projection": 16.3,
+            "score": 0
           },
           {
             "name": "T.J. Hockenson",
@@ -5090,8 +5194,57 @@
             "percentStarted": 57.67,
             "seasonPoints": 136.2,
             "seasonAverage": 11.35,
-            "projection": 11.66,
-            "score": 15.2
+            "projection": 11.57,
+            "score": 0
+          },
+          {
+            "name": "Chase Brown",
+            "position": "RB",
+            "nflTeam": "CIN",
+            "lineupSlot": "RB",
+            "injuryStatus": "Questionable",
+            "byeWeek": 6,
+            "acquisitionType": "TRADE",
+            "percentOwnedEspnWide": 97.24,
+            "keeperValueRound": 3,
+            "playerId": 4362238,
+            "percentStarted": 80.93,
+            "seasonPoints": 184.7,
+            "seasonAverage": 13.19,
+            "projection": 15.06,
+            "score": 0
+          },
+          {
+            "name": "Buccaneers D/ST",
+            "position": "D/ST",
+            "nflTeam": "TB",
+            "lineupSlot": "D/ST",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 70.42,
+            "keeperValueRound": 0,
+            "playerId": -16027,
+            "percentStarted": 58.96,
+            "seasonPoints": 113,
+            "seasonAverage": 8.07,
+            "projection": 5.73,
+            "score": 0
+          },
+          {
+            "name": "Jason Sanders",
+            "position": "K",
+            "nflTeam": "NYJ",
+            "lineupSlot": "K",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 70.7,
+            "keeperValueRound": 0,
+            "playerId": 3124679,
+            "percentStarted": 67.64,
+            "seasonPoints": 149,
+            "seasonAverage": 10.64,
+            "projection": 12.66,
+            "score": 0
           }
         ],
         "bench": [
@@ -5109,8 +5262,8 @@
             "percentStarted": 75.16,
             "seasonPoints": 170.2,
             "seasonAverage": 13.09,
-            "projection": 11.58,
-            "score": 11.2
+            "projection": 12.0,
+            "score": 0
           },
           {
             "name": "Brandon Aubrey",
@@ -5126,8 +5279,8 @@
             "percentStarted": 51.2,
             "seasonPoints": 121,
             "seasonAverage": 8.64,
-            "projection": 9.03,
-            "score": 6
+            "projection": 8.44,
+            "score": 0
           },
           {
             "name": "Jordan Addison",
@@ -5143,25 +5296,8 @@
             "percentStarted": 11.1,
             "seasonPoints": 70,
             "seasonAverage": 7.78,
-            "projection": 9.13,
-            "score": 23.6
-          },
-          {
-            "name": "Jameson Williams",
-            "position": "WR",
-            "nflTeam": "DET",
-            "lineupSlot": "Bench",
-            "injuryStatus": null,
-            "byeWeek": 6,
-            "acquisitionType": "TRADE",
-            "percentOwnedEspnWide": 93.3,
-            "keeperValueRound": 7,
-            "playerId": 4426388,
-            "percentStarted": 59.53,
-            "seasonPoints": 182.9,
-            "seasonAverage": 14.07,
-            "projection": 12.23,
-            "score": 13.8
+            "projection": 11.32,
+            "score": 0
           },
           {
             "name": "Kaelon Black",
@@ -5176,24 +5312,40 @@
             "percentStarted": 3.19,
             "seasonPoints": 81.6,
             "seasonAverage": 5.83,
-            "projection": 5.99,
-            "score": 9.1
+            "projection": 5.13,
+            "score": 0
           },
           {
-            "name": "Buccaneers D/ST",
+            "name": "Chiefs D/ST",
             "position": "D/ST",
-            "nflTeam": "TB",
+            "nflTeam": "KC",
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 70.42,
+            "percentOwnedEspnWide": 78.13,
             "keeperValueRound": 0,
-            "playerId": -16027,
-            "percentStarted": 58.96,
-            "seasonPoints": 113,
-            "seasonAverage": 8.07,
-            "projection": 7.77,
-            "score": 5
+            "playerId": -16012,
+            "percentStarted": 64.71,
+            "seasonPoints": 90,
+            "seasonAverage": 6.92,
+            "projection": 3.48,
+            "score": 0
+          },
+          {
+            "name": "Jacory Croskey-Merritt",
+            "position": "RB",
+            "nflTeam": "WSH",
+            "lineupSlot": "Bench",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 78.16,
+            "keeperValueRound": 0,
+            "playerId": 4575131,
+            "percentStarted": 44.2,
+            "seasonPoints": 104,
+            "seasonAverage": 10.4,
+            "projection": 9.82,
+            "score": 0
           },
           {
             "name": "Geno Smith",
@@ -5208,8 +5360,8 @@
             "percentStarted": 6.44,
             "seasonPoints": 195.18,
             "seasonAverage": 13.94,
-            "projection": 17.02,
-            "score": 12.34
+            "projection": 15.96,
+            "score": 0
           }
         ],
         "ir": [
@@ -5226,7 +5378,7 @@
             "percentStarted": 7.91,
             "seasonPoints": 102,
             "seasonAverage": 17,
-            "projection": 0,
+            "projection": 11.85,
             "score": 0
           }
         ]
@@ -5673,13 +5825,24 @@
       "week15": {
         "opponentTeamId": 11,
         "homeAway": "home",
-        "projected": 114.36,
-        "opponentProjected": 116.38,
+        "projected": 133.12,
+        "opponentProjected": 117.06,
         "currentPoints": 114.36,
         "status": "in-progress",
         "opponentCurrentPoints": 116.38,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 11,
+        "homeAway": "home",
+        "projected": 124.05,
+        "opponentProjected": 112.34,
+        "currentPoints": 114.36,
+        "status": "in-progress",
+        "opponentCurrentPoints": 116.38,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 4
     },
     {
       "teamId": 5,
@@ -5873,8 +6036,8 @@
             "percentStarted": 92.72,
             "seasonPoints": 328.08,
             "seasonAverage": 23.43,
-            "projection": 21.49,
-            "score": 32.54
+            "projection": 20.82,
+            "score": 0
           },
           {
             "name": "Drake London",
@@ -5890,7 +6053,7 @@
             "percentStarted": 90.34,
             "seasonPoints": 204.7,
             "seasonAverage": 14.62,
-            "projection": 14.98,
+            "projection": 15.64,
             "score": 0
           },
           {
@@ -5907,8 +6070,8 @@
             "percentStarted": 71.45,
             "seasonPoints": 211.98,
             "seasonAverage": 15.14,
-            "projection": 13.39,
-            "score": 13.4
+            "projection": 15.39,
+            "score": 0
           },
           {
             "name": "Javonte Williams",
@@ -5924,8 +6087,8 @@
             "percentStarted": 71.36,
             "seasonPoints": 242.1,
             "seasonAverage": 17.29,
-            "projection": 15.51,
-            "score": 9.8
+            "projection": 16.26,
+            "score": 0
           },
           {
             "name": "Tee Higgins",
@@ -5941,8 +6104,8 @@
             "percentStarted": 81.28,
             "seasonPoints": 212.9,
             "seasonAverage": 17.74,
-            "projection": 15.02,
-            "score": 21.6
+            "projection": 13.96,
+            "score": 0
           },
           {
             "name": "Parker Washington",
@@ -5958,8 +6121,8 @@
             "percentStarted": 47.09,
             "seasonPoints": 164.4,
             "seasonAverage": 14.95,
-            "projection": 13.56,
-            "score": 8.3
+            "projection": 16.72,
+            "score": 0
           },
           {
             "name": "Dalton Kincaid",
@@ -5975,8 +6138,8 @@
             "percentStarted": 31.54,
             "seasonPoints": 119.5,
             "seasonAverage": 9.19,
-            "projection": 7.78,
-            "score": 1.6
+            "projection": 7.71,
+            "score": 0
           },
           {
             "name": "Jake Bates",
@@ -5992,8 +6155,8 @@
             "percentStarted": 60.82,
             "seasonPoints": 118,
             "seasonAverage": 9.08,
-            "projection": 8.59,
-            "score": 11
+            "projection": 9.71,
+            "score": 0
           },
           {
             "name": "Jets D/ST",
@@ -6002,8 +6165,8 @@
             "lineupSlot": "D/ST",
             "injuryStatus": null,
             "playerId": -16020,
-            "projection": 7.53,
-            "score": 10,
+            "projection": 6.99,
+            "score": 0,
             "acquisitionType": "ADD",
             "seasonPoints": 79,
             "seasonAverage": 5.64,
@@ -6026,8 +6189,8 @@
             "percentStarted": 9.06,
             "seasonPoints": 74.1,
             "seasonAverage": 5.29,
-            "projection": 8.17,
-            "score": 3.6
+            "projection": 6.33,
+            "score": 0
           },
           {
             "name": "Rhamondre Stevenson",
@@ -6043,8 +6206,8 @@
             "percentStarted": 51.17,
             "seasonPoints": 180.3,
             "seasonAverage": 13.87,
-            "projection": 13.57,
-            "score": 16.4
+            "projection": 15.76,
+            "score": 0
           },
           {
             "name": "Stefon Diggs",
@@ -6060,8 +6223,8 @@
             "percentStarted": 35.78,
             "seasonPoints": 159.9,
             "seasonAverage": 12.3,
-            "projection": 11.18,
-            "score": 12.4
+            "projection": 10.37,
+            "score": 0
           },
           {
             "name": "Makai Lemon",
@@ -6077,8 +6240,8 @@
             "percentStarted": 4.8,
             "seasonPoints": 115.3,
             "seasonAverage": 8.24,
-            "projection": 7.66,
-            "score": 10.4
+            "projection": 7.54,
+            "score": 0
           },
           {
             "name": "Tre Tucker",
@@ -6094,8 +6257,8 @@
             "percentStarted": 4.57,
             "seasonPoints": 150.8,
             "seasonAverage": 10.77,
-            "projection": 7.31,
-            "score": 9.5
+            "projection": 8.99,
+            "score": 0
           },
           {
             "name": "Tyler Allgeier",
@@ -6110,8 +6273,8 @@
             "percentStarted": 19.59,
             "seasonPoints": 139.2,
             "seasonAverage": 9.94,
-            "projection": 11.58,
-            "score": 6.4
+            "projection": 8.15,
+            "score": 0
           },
           {
             "name": "Mike Gesicki",
@@ -6126,7 +6289,7 @@
             "percentStarted": 12.13,
             "seasonPoints": 105,
             "seasonAverage": 7.5,
-            "projection": 6.87,
+            "projection": 6.62,
             "score": 0
           }
         ],
@@ -6409,13 +6572,24 @@
       "week15": {
         "opponentTeamId": 10,
         "homeAway": "home",
-        "projected": 108.24,
-        "opponentProjected": 74.58,
+        "projected": 115.87,
+        "opponentProjected": 129.99,
         "currentPoints": 108.24,
         "status": "in-progress",
         "opponentCurrentPoints": 74.58,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 10,
+        "homeAway": "home",
+        "projected": 123.2,
+        "opponentProjected": 100.81,
+        "currentPoints": 108.24,
+        "status": "in-progress",
+        "opponentCurrentPoints": 74.58,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 6
     },
     {
       "teamId": 6,
@@ -6609,8 +6783,8 @@
             "percentStarted": 56.69,
             "seasonPoints": 142.3,
             "seasonAverage": 10.16,
-            "projection": 11.62,
-            "score": 8.6
+            "projection": 14.1,
+            "score": 0
           },
           {
             "name": "CeeDee Lamb",
@@ -6626,8 +6800,8 @@
             "percentStarted": 86.63,
             "seasonPoints": 297.6,
             "seasonAverage": 21.26,
-            "projection": 20.52,
-            "score": 4.1
+            "projection": 19.49,
+            "score": 0
           },
           {
             "name": "D'Andre Swift",
@@ -6643,8 +6817,8 @@
             "percentStarted": 65.51,
             "seasonPoints": 214.9,
             "seasonAverage": 16.53,
-            "projection": 14.22,
-            "score": 16.5
+            "projection": 15.95,
+            "score": 0
           },
           {
             "name": "Kyle Pitts Sr.",
@@ -6660,8 +6834,8 @@
             "percentStarted": 34.1,
             "seasonPoints": 114.8,
             "seasonAverage": 8.2,
-            "projection": 7.76,
-            "score": 17.7
+            "projection": 8.03,
+            "score": 0
           },
           {
             "name": "Malik Nabers",
@@ -6677,8 +6851,8 @@
             "percentStarted": 73.78,
             "seasonPoints": 207.1,
             "seasonAverage": 14.79,
-            "projection": 13.67,
-            "score": 21.4
+            "projection": 15.01,
+            "score": 0
           },
           {
             "name": "DeVonta Smith",
@@ -6694,8 +6868,8 @@
             "percentStarted": 65.59,
             "seasonPoints": 157,
             "seasonAverage": 17.44,
-            "projection": 14.73,
-            "score": 19.9
+            "projection": 15.05,
+            "score": 0
           },
           {
             "name": "Cam Little",
@@ -6710,8 +6884,8 @@
             "percentStarted": 87.51,
             "seasonPoints": 150,
             "seasonAverage": 10.71,
-            "projection": 9.75,
-            "score": 12
+            "projection": 11.39,
+            "score": 0
           },
           {
             "name": "Eagles D/ST",
@@ -6726,8 +6900,8 @@
             "percentStarted": 25.74,
             "seasonPoints": 48,
             "seasonAverage": 3.43,
-            "projection": 4.55,
-            "score": 2
+            "projection": 4.23,
+            "score": 0
           },
           {
             "name": "Anthony Richardson Sr.",
@@ -6742,8 +6916,8 @@
             "percentStarted": 43.14,
             "seasonPoints": 61.24,
             "seasonAverage": 10.21,
-            "projection": 19.91,
-            "score": 16.4
+            "projection": 17.61,
+            "score": 0
           }
         ],
         "bench": [
@@ -6761,7 +6935,7 @@
             "percentStarted": 8.01,
             "seasonPoints": 75.7,
             "seasonAverage": 9.46,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           },
           {
@@ -6778,8 +6952,8 @@
             "percentStarted": 44.35,
             "seasonPoints": 299.16,
             "seasonAverage": 21.37,
-            "projection": 16.56,
-            "score": 28.04
+            "projection": 17.96,
+            "score": 0
           },
           {
             "name": "Woody Marks",
@@ -6795,15 +6969,15 @@
             "percentStarted": 13.84,
             "seasonPoints": 108.2,
             "seasonAverage": 8.32,
-            "projection": 9.11,
-            "score": 4.6
+            "projection": 10.17,
+            "score": 0
           },
           {
             "name": "Quinshon Judkins",
             "position": "RB",
             "nflTeam": "CLE",
             "lineupSlot": "Bench",
-            "injuryStatus": "Out",
+            "injuryStatus": "Questionable",
             "byeWeek": 11,
             "acquisitionType": "TRADE",
             "percentOwnedEspnWide": 89.99,
@@ -6812,7 +6986,7 @@
             "percentStarted": 22.33,
             "seasonPoints": 127.2,
             "seasonAverage": 11.56,
-            "projection": 0,
+            "projection": 12.22,
             "score": 0
           },
           {
@@ -6829,8 +7003,8 @@
             "percentStarted": 43.22,
             "seasonPoints": 151.3,
             "seasonAverage": 10.81,
-            "projection": 12.72,
-            "score": 5.6
+            "projection": 11.19,
+            "score": 0
           },
           {
             "name": "Khalil Shakir",
@@ -6846,8 +7020,8 @@
             "percentStarted": 29.45,
             "seasonPoints": 171.6,
             "seasonAverage": 12.26,
-            "projection": 11.52,
-            "score": 25
+            "projection": 11.88,
+            "score": 0
           },
           {
             "name": "Braelon Allen",
@@ -6862,8 +7036,8 @@
             "percentStarted": 19.03,
             "seasonPoints": 157.3,
             "seasonAverage": 11.24,
-            "projection": 11.01,
-            "score": 20.6
+            "projection": 11.54,
+            "score": 0
           }
         ],
         "ir": []
@@ -7151,13 +7325,24 @@
       "week15": {
         "opponentTeamId": 7,
         "homeAway": "away",
-        "projected": 118.6,
-        "opponentProjected": 114.46,
+        "projected": 102.47,
+        "opponentProjected": 131.17,
         "currentPoints": 118.6,
         "status": "in-progress",
         "opponentCurrentPoints": 114.46,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 7,
+        "homeAway": "away",
+        "projected": 120.86,
+        "opponentProjected": 121.23,
+        "currentPoints": 118.6,
+        "status": "in-progress",
+        "opponentCurrentPoints": 114.46,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 1
     },
     {
       "teamId": 7,
@@ -7351,8 +7536,8 @@
             "percentStarted": 82.45,
             "seasonPoints": 219.9,
             "seasonAverage": 15.71,
-            "projection": 19.95,
-            "score": 17.8
+            "projection": 22.08,
+            "score": 0
           },
           {
             "name": "Isaiah Likely",
@@ -7368,8 +7553,8 @@
             "percentStarted": 79.98,
             "seasonPoints": 207.3,
             "seasonAverage": 14.81,
-            "projection": 12.46,
-            "score": 4
+            "projection": 13.94,
+            "score": 0
           },
           {
             "name": "Matthew Golden",
@@ -7385,8 +7570,8 @@
             "percentStarted": 85.31,
             "seasonPoints": 240.2,
             "seasonAverage": 17.16,
-            "projection": 18.02,
-            "score": 8.4
+            "projection": 16.51,
+            "score": 0
           },
           {
             "name": "Josh Jacobs",
@@ -7402,8 +7587,8 @@
             "percentStarted": 70.31,
             "seasonPoints": 90.1,
             "seasonAverage": 15.02,
-            "projection": 17.71,
-            "score": 17.5
+            "projection": 15.86,
+            "score": 0
           },
           {
             "name": "DJ Moore",
@@ -7419,8 +7604,8 @@
             "percentStarted": 61.81,
             "seasonPoints": 162.3,
             "seasonAverage": 13.53,
-            "projection": 13,
-            "score": 29.3
+            "projection": 12.7,
+            "score": 0
           },
           {
             "name": "Drew Stevens",
@@ -7435,8 +7620,8 @@
             "percentStarted": 39.84,
             "seasonPoints": 128,
             "seasonAverage": 9.14,
-            "projection": 10.83,
-            "score": 2
+            "projection": 0.0,
+            "score": 0
           },
           {
             "name": "Cam Ward",
@@ -7451,8 +7636,8 @@
             "percentStarted": 41.99,
             "seasonPoints": 232.7,
             "seasonAverage": 16.62,
-            "projection": 18.09,
-            "score": 18.76
+            "projection": 20.84,
+            "score": 0
           },
           {
             "name": "RJ Harvey",
@@ -7467,8 +7652,8 @@
             "percentStarted": 27.72,
             "seasonPoints": 111.8,
             "seasonAverage": 12.42,
-            "projection": 12.07,
-            "score": 11.7
+            "projection": 12.4,
+            "score": 0
           },
           {
             "name": "Browns D/ST",
@@ -7478,8 +7663,8 @@
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": -16005,
-            "projection": 7.35,
-            "score": 5,
+            "projection": 6.9,
+            "score": 0,
             "seasonPoints": 90,
             "seasonAverage": 6.43,
             "percentOwnedEspnWide": 63.18,
@@ -7501,7 +7686,7 @@
             "percentStarted": 12.98,
             "seasonPoints": 182.2,
             "seasonAverage": 18.22,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           },
           {
@@ -7518,8 +7703,8 @@
             "percentStarted": 73.15,
             "seasonPoints": 175.3,
             "seasonAverage": 12.52,
-            "projection": 11.87,
-            "score": 18.4
+            "projection": 11.63,
+            "score": 0
           },
           {
             "name": "Denzel Boston",
@@ -7535,15 +7720,15 @@
             "percentStarted": 9.09,
             "seasonPoints": 114,
             "seasonAverage": 8.77,
-            "projection": 10.71,
-            "score": 2.6
+            "projection": 11.56,
+            "score": 0
           },
           {
             "name": "Ollie Gordon II",
             "position": "RB",
             "nflTeam": "MIA",
             "lineupSlot": "Bench",
-            "injuryStatus": "Out",
+            "injuryStatus": "Questionable",
             "byeWeek": 6,
             "acquisitionType": "ADD",
             "percentOwnedEspnWide": 83.26,
@@ -7552,7 +7737,7 @@
             "percentStarted": 16.05,
             "seasonPoints": 127.7,
             "seasonAverage": 10.64,
-            "projection": 0,
+            "projection": 13.28,
             "score": 0
           },
           {
@@ -7569,8 +7754,8 @@
             "percentStarted": 32.22,
             "seasonPoints": 136.1,
             "seasonAverage": 11.34,
-            "projection": 9.89,
-            "score": 19.2
+            "projection": 9.9,
+            "score": 0
           },
           {
             "name": "Bills D/ST",
@@ -7585,8 +7770,8 @@
             "percentStarted": 30.53,
             "seasonPoints": 65,
             "seasonAverage": 4.64,
-            "projection": 5,
-            "score": -1
+            "projection": 4.24,
+            "score": 0
           },
           {
             "name": "Bryce Young",
@@ -7601,8 +7786,8 @@
             "percentStarted": 40.96,
             "seasonPoints": 269.68,
             "seasonAverage": 19.26,
-            "projection": 16.99,
-            "score": 30.5
+            "projection": 15.11,
+            "score": 0
           }
         ],
         "ir": [
@@ -7620,7 +7805,7 @@
             "percentStarted": 14.06,
             "seasonPoints": 173.6,
             "seasonAverage": 24.8,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           }
         ]
@@ -7997,13 +8182,24 @@
       "week15": {
         "opponentTeamId": 6,
         "homeAway": "home",
-        "projected": 114.46,
-        "opponentProjected": 118.6,
+        "projected": 131.17,
+        "opponentProjected": 102.47,
         "currentPoints": 114.46,
         "status": "in-progress",
         "opponentCurrentPoints": 118.6,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 6,
+        "homeAway": "home",
+        "projected": 121.23,
+        "opponentProjected": 120.86,
+        "currentPoints": 114.46,
+        "status": "in-progress",
+        "opponentCurrentPoints": 118.6,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 2
     },
     {
       "teamId": 8,
@@ -8197,8 +8393,8 @@
             "percentStarted": 73.28,
             "seasonPoints": 206.5,
             "seasonAverage": 15.88,
-            "projection": 13.98,
-            "score": 10.4
+            "projection": 13.99,
+            "score": 0
           },
           {
             "name": "Breece Hall",
@@ -8214,8 +8410,8 @@
             "percentStarted": 56.91,
             "seasonPoints": 104.8,
             "seasonAverage": 11.64,
-            "projection": 13.81,
-            "score": 5.9
+            "projection": 13.07,
+            "score": 0
           },
           {
             "name": "George Kittle",
@@ -8231,25 +8427,8 @@
             "percentStarted": 92.94,
             "seasonPoints": 199.2,
             "seasonAverage": 14.23,
-            "projection": 14.09,
-            "score": 13.8
-          },
-          {
-            "name": "Deebo Samuel Sr.",
-            "position": "WR",
-            "nflTeam": "SF",
-            "lineupSlot": "WR",
-            "injuryStatus": "Questionable",
-            "byeWeek": 8,
-            "acquisitionType": "DRAFT",
-            "percentOwnedEspnWide": 84.19,
-            "keeperValueRound": 11,
-            "playerId": 3126486,
-            "percentStarted": 41.85,
-            "seasonPoints": 134.6,
-            "seasonAverage": 13.46,
-            "projection": 14.32,
-            "score": 9.5
+            "projection": 12.29,
+            "score": 0
           },
           {
             "name": "49ers D/ST",
@@ -8265,8 +8444,8 @@
             "percentStarted": 72.41,
             "seasonPoints": 123,
             "seasonAverage": 8.79,
-            "projection": 8.85,
-            "score": 8
+            "projection": 5.26,
+            "score": 0
           },
           {
             "name": "Jared Goff",
@@ -8282,8 +8461,8 @@
             "percentStarted": 40.72,
             "seasonPoints": 245.12,
             "seasonAverage": 18.86,
-            "projection": 15,
-            "score": 6.58
+            "projection": 17.48,
+            "score": 0
           },
           {
             "name": "Blake Corum",
@@ -8299,8 +8478,8 @@
             "percentStarted": 79.64,
             "seasonPoints": 192.5,
             "seasonAverage": 13.75,
-            "projection": 19.46,
-            "score": 23.4
+            "projection": 15.87,
+            "score": 0
           },
           {
             "name": "George Pickens",
@@ -8316,8 +8495,25 @@
             "percentStarted": 64.32,
             "seasonPoints": 202.6,
             "seasonAverage": 15.58,
-            "projection": 14.09,
-            "score": 14
+            "projection": 14.44,
+            "score": 0
+          },
+          {
+            "name": "Garrett Wilson",
+            "position": "WR",
+            "nflTeam": "NYJ",
+            "lineupSlot": "WR",
+            "injuryStatus": null,
+            "byeWeek": 13,
+            "acquisitionType": "TRADE",
+            "percentOwnedEspnWide": 95.86,
+            "keeperValueRound": 5,
+            "playerId": 4569618,
+            "percentStarted": 62.29,
+            "seasonPoints": 174.9,
+            "seasonAverage": 13.45,
+            "projection": 12.53,
+            "score": 0
           },
           {
             "name": "Tyler Bass",
@@ -8332,8 +8528,8 @@
             "percentStarted": 76.31,
             "seasonPoints": 146,
             "seasonAverage": 10.43,
-            "projection": 9.46,
-            "score": 9
+            "projection": 9.0,
+            "score": 0
           }
         ],
         "bench": [
@@ -8351,15 +8547,15 @@
             "percentStarted": 45.8,
             "seasonPoints": 110.4,
             "seasonAverage": 9.2,
-            "projection": 8.35,
-            "score": 7.6
+            "projection": 12.43,
+            "score": 0
           },
           {
             "name": "Bucky Irving",
             "position": "RB",
             "nflTeam": "TB",
             "lineupSlot": "Bench",
-            "injuryStatus": "Out",
+            "injuryStatus": "Questionable",
             "byeWeek": 10,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 95.72,
@@ -8368,7 +8564,7 @@
             "percentStarted": 25.55,
             "seasonPoints": 238.4,
             "seasonAverage": 18.34,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           },
           {
@@ -8385,25 +8581,25 @@
             "percentStarted": 32.45,
             "seasonPoints": 147.2,
             "seasonAverage": 11.32,
-            "projection": 10.36,
-            "score": 9.3
+            "projection": 10.53,
+            "score": 0
           },
           {
-            "name": "Garrett Wilson",
+            "name": "Deebo Samuel Sr.",
             "position": "WR",
-            "nflTeam": "NYJ",
+            "nflTeam": "SF",
             "lineupSlot": "Bench",
-            "injuryStatus": null,
-            "byeWeek": 13,
-            "acquisitionType": "TRADE",
-            "percentOwnedEspnWide": 95.86,
-            "keeperValueRound": 5,
-            "playerId": 4569618,
-            "percentStarted": 62.29,
-            "seasonPoints": 174.9,
-            "seasonAverage": 13.45,
-            "projection": 13.26,
-            "score": 17.7
+            "injuryStatus": "Questionable",
+            "byeWeek": 8,
+            "acquisitionType": "DRAFT",
+            "percentOwnedEspnWide": 84.19,
+            "keeperValueRound": 11,
+            "playerId": 3126486,
+            "percentStarted": 41.85,
+            "seasonPoints": 134.6,
+            "seasonAverage": 13.46,
+            "projection": 12.63,
+            "score": 0
           },
           {
             "name": "Commanders D/ST",
@@ -8419,8 +8615,8 @@
             "percentStarted": 21.05,
             "seasonPoints": 81,
             "seasonAverage": 5.79,
-            "projection": 6.92,
-            "score": 9
+            "projection": 6.33,
+            "score": 0
           },
           {
             "name": "Konata Mumpfield",
@@ -8435,8 +8631,8 @@
             "percentStarted": 9.56,
             "seasonPoints": 88.1,
             "seasonAverage": 6.29,
-            "projection": 10.67,
-            "score": 16.9
+            "projection": 6.37,
+            "score": 0
           },
           {
             "name": "Sam Darnold",
@@ -8446,8 +8642,8 @@
             "injuryStatus": null,
             "acquisitionType": "ADD",
             "playerId": 3912547,
-            "projection": 15.12,
-            "score": 16.74,
+            "projection": 12.85,
+            "score": 0,
             "seasonPoints": 159.74,
             "seasonAverage": 14.52,
             "percentOwnedEspnWide": 40.5,
@@ -8715,13 +8911,24 @@
       "week15": {
         "opponentTeamId": 2,
         "homeAway": "away",
-        "projected": 100.58,
-        "opponentProjected": 110.44,
+        "projected": 123.0,
+        "opponentProjected": 121.84,
         "currentPoints": 100.58,
         "status": "in-progress",
         "opponentCurrentPoints": 110.44,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 2,
+        "homeAway": "away",
+        "projected": 113.93,
+        "opponentProjected": 129.54,
+        "currentPoints": 100.58,
+        "status": "in-progress",
+        "opponentCurrentPoints": 110.44,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 8
     },
     {
       "teamId": 10,
@@ -8915,8 +9122,8 @@
             "percentStarted": 96.78,
             "seasonPoints": 259.3,
             "seasonAverage": 18.52,
-            "projection": 17.85,
-            "score": 11.5
+            "projection": 15.97,
+            "score": 0
           },
           {
             "name": "Justin Jefferson",
@@ -8932,8 +9139,8 @@
             "percentStarted": 97.5,
             "seasonPoints": 196.9,
             "seasonAverage": 16.41,
-            "projection": 20.29,
-            "score": 19.4
+            "projection": 19.65,
+            "score": 0
           },
           {
             "name": "Jonathan Taylor",
@@ -8949,8 +9156,8 @@
             "percentStarted": 93.56,
             "seasonPoints": 238.6,
             "seasonAverage": 17.04,
-            "projection": 20.14,
-            "score": 9.6
+            "projection": 17.56,
+            "score": 0
           },
           {
             "name": "Carnell Tate",
@@ -8966,8 +9173,8 @@
             "percentStarted": 75.88,
             "seasonPoints": 172.2,
             "seasonAverage": 14.35,
-            "projection": 16.84,
-            "score": 5.1
+            "projection": 0.0,
+            "score": 0
           },
           {
             "name": "Joe Burrow",
@@ -8983,8 +9190,8 @@
             "percentStarted": 87.69,
             "seasonPoints": 312.44,
             "seasonAverage": 22.32,
-            "projection": 21.88,
-            "score": 16.18
+            "projection": 19.46,
+            "score": 0
           },
           {
             "name": "Tucker Kraft",
@@ -9000,7 +9207,7 @@
             "percentStarted": 16.9,
             "seasonPoints": 109.1,
             "seasonAverage": 8.39,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           },
           {
@@ -9017,8 +9224,8 @@
             "percentStarted": 35.15,
             "seasonPoints": 147,
             "seasonAverage": 11.31,
-            "projection": 12.8,
-            "score": 4.8
+            "projection": 11.22,
+            "score": 0
           },
           {
             "name": "Spencer Shrader",
@@ -9034,8 +9241,8 @@
             "percentStarted": 65.58,
             "seasonPoints": 136,
             "seasonAverage": 9.71,
-            "projection": 11.54,
-            "score": 2
+            "projection": 9.92,
+            "score": 0
           },
           {
             "name": "Seahawks D/ST",
@@ -9051,8 +9258,8 @@
             "percentStarted": 87.38,
             "seasonPoints": 128,
             "seasonAverage": 9.14,
-            "projection": 9.19,
-            "score": 6
+            "projection": 7.03,
+            "score": 0
           }
         ],
         "bench": [
@@ -9061,7 +9268,7 @@
             "position": "TE",
             "nflTeam": "CHI",
             "lineupSlot": "Bench",
-            "injuryStatus": "Out",
+            "injuryStatus": "Doubtful",
             "byeWeek": 10,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 82.78,
@@ -9070,7 +9277,7 @@
             "percentStarted": 17.11,
             "seasonPoints": 94.7,
             "seasonAverage": 8.61,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           },
           {
@@ -9087,8 +9294,8 @@
             "percentStarted": 8.8,
             "seasonPoints": 75.4,
             "seasonAverage": 6.85,
-            "projection": 7.8,
-            "score": 6.8
+            "projection": 9.65,
+            "score": 0
           },
           {
             "name": "Caleb Williams",
@@ -9104,8 +9311,8 @@
             "percentStarted": 55.41,
             "seasonPoints": 220.56,
             "seasonAverage": 20.05,
-            "projection": 16.8,
-            "score": 32.54
+            "projection": 19.65,
+            "score": 0
           },
           {
             "name": "Texans D/ST",
@@ -9121,8 +9328,8 @@
             "percentStarted": 45.64,
             "seasonPoints": 77,
             "seasonAverage": 5.5,
-            "projection": 6.14,
-            "score": 6
+            "projection": 7.35,
+            "score": 0
           },
           {
             "name": "Xavier Hutchinson",
@@ -9137,8 +9344,8 @@
             "percentStarted": 5.04,
             "seasonPoints": 122.9,
             "seasonAverage": 8.78,
-            "projection": 8.59,
-            "score": 6.4
+            "projection": 9.54,
+            "score": 0
           },
           {
             "name": "Chase McLaughlin",
@@ -9153,8 +9360,8 @@
             "percentStarted": 20.6,
             "seasonPoints": 125,
             "seasonAverage": 8.93,
-            "projection": 8.42,
-            "score": 10
+            "projection": 7.92,
+            "score": 0
           },
           {
             "name": "Dylan Sampson",
@@ -9169,8 +9376,8 @@
             "percentStarted": 19.65,
             "seasonPoints": 79.6,
             "seasonAverage": 8.84,
-            "projection": 11.55,
-            "score": 8.2
+            "projection": 8.66,
+            "score": 0
           }
         ],
         "ir": [
@@ -9179,7 +9386,7 @@
             "position": "RB",
             "nflTeam": "DET",
             "lineupSlot": "IR",
-            "injuryStatus": "Out",
+            "injuryStatus": "Questionable",
             "byeWeek": 6,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 21.69,
@@ -9188,7 +9395,7 @@
             "percentStarted": 0.93,
             "seasonPoints": 8.7,
             "seasonAverage": 8.7,
-            "projection": 0,
+            "projection": 1.98,
             "score": 0
           }
         ]
@@ -9430,13 +9637,24 @@
       "week15": {
         "opponentTeamId": 5,
         "homeAway": "away",
-        "projected": 74.58,
-        "opponentProjected": 108.24,
+        "projected": 129.99,
+        "opponentProjected": 115.87,
         "currentPoints": 74.58,
         "status": "in-progress",
         "opponentCurrentPoints": 108.24,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 5,
+        "homeAway": "away",
+        "projected": 100.81,
+        "opponentProjected": 123.2,
+        "currentPoints": 74.58,
+        "status": "in-progress",
+        "opponentCurrentPoints": 108.24,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 5
     },
     {
       "teamId": 11,
@@ -9630,8 +9848,8 @@
             "percentStarted": 81.11,
             "seasonPoints": 226.4,
             "seasonAverage": 16.17,
-            "projection": 15.12,
-            "score": 22.5
+            "projection": 18.94,
+            "score": 0
           },
           {
             "name": "Rashee Rice",
@@ -9647,8 +9865,8 @@
             "percentStarted": 40,
             "seasonPoints": 109.3,
             "seasonAverage": 9.94,
-            "projection": 9.55,
-            "score": 2.7
+            "projection": 8.83,
+            "score": 0
           },
           {
             "name": "Mike Evans",
@@ -9664,8 +9882,8 @@
             "percentStarted": 56.58,
             "seasonPoints": 145.6,
             "seasonAverage": 13.24,
-            "projection": 14.39,
-            "score": 15.6
+            "projection": 12.41,
+            "score": 0
           },
           {
             "name": "Chuba Hubbard",
@@ -9681,8 +9899,8 @@
             "percentStarted": 91.71,
             "seasonPoints": 329.5,
             "seasonAverage": 23.54,
-            "projection": 21.97,
-            "score": 26
+            "projection": 18.88,
+            "score": 0
           },
           {
             "name": "Jakobi Meyers",
@@ -9698,7 +9916,7 @@
             "percentStarted": 24.13,
             "seasonPoints": 147.6,
             "seasonAverage": 10.54,
-            "projection": 9.28,
+            "projection": 11.53,
             "score": 0
           },
           {
@@ -9715,7 +9933,7 @@
             "percentStarted": 47.03,
             "seasonPoints": 103,
             "seasonAverage": 7.36,
-            "projection": 8.55,
+            "projection": 8.34,
             "score": 0
           },
           {
@@ -9732,8 +9950,8 @@
             "percentStarted": 82.9,
             "seasonPoints": 296.54,
             "seasonAverage": 22.81,
-            "projection": 22.99,
-            "score": 22.58
+            "projection": 19.19,
+            "score": 0
           },
           {
             "name": "Lions D/ST",
@@ -9748,8 +9966,8 @@
             "percentStarted": 31.2,
             "seasonPoints": 71,
             "seasonAverage": 5.46,
-            "projection": 5.98,
-            "score": 19
+            "projection": 7.12,
+            "score": 0
           },
           {
             "name": "AJ Barner",
@@ -9764,8 +9982,8 @@
             "percentStarted": 27.62,
             "seasonPoints": 99.9,
             "seasonAverage": 7.14,
-            "projection": 8.24,
-            "score": 8
+            "projection": 7.1,
+            "score": 0
           }
         ],
         "bench": [
@@ -9783,8 +10001,8 @@
             "percentStarted": 87.22,
             "seasonPoints": 231.5,
             "seasonAverage": 16.54,
-            "projection": 15.21,
-            "score": 13.1
+            "projection": 14.65,
+            "score": 0
           },
           {
             "name": "Jeremiyah Love",
@@ -9800,7 +10018,7 @@
             "percentStarted": 14.07,
             "seasonPoints": 53.4,
             "seasonAverage": 8.9,
-            "projection": 0,
+            "projection": 9.65,
             "score": 0
           },
           {
@@ -9817,8 +10035,8 @@
             "percentStarted": 23.31,
             "seasonPoints": 132.1,
             "seasonAverage": 9.44,
-            "projection": 9.24,
-            "score": 10.4
+            "projection": 9.81,
+            "score": 0
           },
           {
             "name": "Bhayshul Tuten",
@@ -9834,8 +10052,8 @@
             "percentStarted": 55.47,
             "seasonPoints": 183.6,
             "seasonAverage": 15.3,
-            "projection": 14.71,
-            "score": 13.9
+            "projection": 18.24,
+            "score": 0
           },
           {
             "name": "Jordan Love",
@@ -9851,8 +10069,8 @@
             "percentStarted": 64.21,
             "seasonPoints": 284.78,
             "seasonAverage": 20.34,
-            "projection": 20.28,
-            "score": 27.3
+            "projection": 17.92,
+            "score": 0
           },
           {
             "name": "Dominic Zvada",
@@ -9868,7 +10086,7 @@
             "percentStarted": 16.54,
             "seasonPoints": 109,
             "seasonAverage": 8.38,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           }
         ],
@@ -9887,7 +10105,7 @@
             "percentStarted": 6.1,
             "seasonPoints": 27.4,
             "seasonAverage": 13.7,
-            "projection": 0,
+            "projection": 0.0,
             "score": 0
           }
         ]
@@ -10105,13 +10323,24 @@
       "week15": {
         "opponentTeamId": 4,
         "homeAway": "away",
-        "projected": 116.38,
-        "opponentProjected": 114.36,
+        "projected": 117.06,
+        "opponentProjected": 133.12,
         "currentPoints": 116.38,
         "status": "in-progress",
         "opponentCurrentPoints": 114.36,
-        "asOf": "2026-12-21T23:58:00-05:00"
-      }
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "week16": {
+        "opponentTeamId": 4,
+        "homeAway": "away",
+        "projected": 112.34,
+        "opponentProjected": 124.05,
+        "currentPoints": 116.38,
+        "status": "in-progress",
+        "opponentCurrentPoints": 114.36,
+        "asOf": "2026-12-22T09:05:00-05:00"
+      },
+      "waiverPriority": 3
     }
   ]
 }

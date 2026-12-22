@@ -21,20 +21,10 @@
       "gp": 10
     },
     {
-      "id": "4374302",
-      "name": "Amon-Ra St. Brown",
-      "pos": "WR",
-      "slot": "WR",
-      "team": "DET",
-      "inj": "Questionable",
-      "own": 99.92,
-      "gp": 13
-    },
-    {
       "id": "4239996",
       "name": "Travis Etienne Jr.",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "NO",
       "inj": null,
       "own": 87.61,
@@ -44,41 +34,21 @@
       "id": "4685278",
       "name": "Luther Burden III",
       "pos": "WR",
-      "slot": "FLEX",
+      "slot": "WR",
       "team": "CHI",
       "inj": null,
       "own": 92.67,
       "gp": 14
     },
     {
-      "id": "4426348",
-      "name": "Jayden Daniels",
-      "pos": "QB",
-      "slot": "Bench",
-      "team": "WSH",
-      "inj": null,
-      "own": 92.25,
-      "gp": 12
-    },
-    {
       "id": "4360310",
       "name": "Trevor Lawrence",
       "pos": "QB",
-      "slot": "Bench",
+      "slot": "QB",
       "team": "JAX",
-      "inj": "Out",
+      "inj": "Questionable",
       "own": 90.26,
       "gp": 13
-    },
-    {
-      "id": "4426385",
-      "name": "Zach Charbonnet",
-      "pos": "RB",
-      "slot": "RB",
-      "team": "SEA",
-      "inj": "Questionable",
-      "own": 92.89,
-      "gp": 7
     },
     {
       "id": "-16023",
@@ -109,6 +79,46 @@
       "inj": null,
       "own": 94.39,
       "gp": 10
+    },
+    {
+      "id": "4887558",
+      "name": "Emanuel Wilson",
+      "pos": "RB",
+      "slot": "RB",
+      "team": "SEA",
+      "inj": null,
+      "own": 29.84,
+      "gp": 11
+    },
+    {
+      "id": "4374302",
+      "name": "Amon-Ra St. Brown",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "DET",
+      "inj": "Questionable",
+      "own": 99.92,
+      "gp": 13
+    },
+    {
+      "id": "4426348",
+      "name": "Jayden Daniels",
+      "pos": "QB",
+      "slot": "Bench",
+      "team": "WSH",
+      "inj": null,
+      "own": 92.25,
+      "gp": 12
+    },
+    {
+      "id": "4426385",
+      "name": "Zach Charbonnet",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "SEA",
+      "inj": "Questionable",
+      "own": 92.89,
+      "gp": 7
     },
     {
       "id": "15818",
@@ -144,21 +154,11 @@
       "id": "4432762",
       "name": "Shedeur Sanders",
       "pos": "QB",
-      "slot": "QB",
+      "slot": "Bench",
       "team": "CLE",
       "inj": null,
       "own": 29.62,
       "gp": 8
-    },
-    {
-      "id": "4887558",
-      "name": "Emanuel Wilson",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "SEA",
-      "inj": null,
-      "own": 29.84,
-      "gp": 11
     }
   ],
   "2": [
@@ -193,16 +193,6 @@
       "gp": 12
     },
     {
-      "id": "4430737",
-      "name": "Kyren Williams",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "LAR",
-      "inj": null,
-      "own": 95.83,
-      "gp": 14
-    },
-    {
       "id": "4612826",
       "name": "Ladd McConkey",
       "pos": "WR",
@@ -233,16 +223,6 @@
       "gp": 12
     },
     {
-      "id": "12483",
-      "name": "Matthew Stafford",
-      "pos": "QB",
-      "slot": "Bench",
-      "team": "LAR",
-      "inj": null,
-      "own": 70.89,
-      "gp": 14
-    },
-    {
       "id": "-16014",
       "name": "Rams D/ST",
       "pos": "D/ST",
@@ -250,6 +230,46 @@
       "team": "LAR",
       "inj": null,
       "own": 61.25,
+      "gp": 14
+    },
+    {
+      "id": "17372",
+      "name": "Chris Boswell",
+      "pos": "K",
+      "slot": "K",
+      "team": "PIT",
+      "inj": "Questionable",
+      "own": 50.62,
+      "gp": 13
+    },
+    {
+      "id": "4426338",
+      "name": "Bo Nix",
+      "pos": "QB",
+      "slot": "QB",
+      "team": "DEN",
+      "inj": null,
+      "own": 70.94,
+      "gp": 14
+    },
+    {
+      "id": "4430737",
+      "name": "Kyren Williams",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "LAR",
+      "inj": null,
+      "own": 95.83,
+      "gp": 14
+    },
+    {
+      "id": "12483",
+      "name": "Matthew Stafford",
+      "pos": "QB",
+      "slot": "Bench",
+      "team": "LAR",
+      "inj": null,
+      "own": 70.89,
       "gp": 14
     },
     {
@@ -261,26 +281,6 @@
       "inj": null,
       "own": 76.85,
       "gp": 14
-    },
-    {
-      "id": "17372",
-      "name": "Chris Boswell",
-      "pos": "K",
-      "slot": "K",
-      "team": "PIT",
-      "inj": "Out",
-      "own": 50.62,
-      "gp": 13
-    },
-    {
-      "id": "5081432",
-      "name": "Antonio Williams",
-      "pos": "WR",
-      "slot": "IR",
-      "team": "WSH",
-      "inj": null,
-      "own": 22.7,
-      "gp": 12
     },
     {
       "id": "4047650",
@@ -313,16 +313,6 @@
       "gp": 14
     },
     {
-      "id": "4426338",
-      "name": "Bo Nix",
-      "pos": "QB",
-      "slot": "QB",
-      "team": "DEN",
-      "inj": null,
-      "own": 70.94,
-      "gp": 14
-    },
-    {
       "id": "4601080",
       "name": "Raheim Sanders",
       "pos": "RB",
@@ -331,19 +321,19 @@
       "inj": null,
       "own": 37.39,
       "gp": 9
+    },
+    {
+      "id": "5081432",
+      "name": "Antonio Williams",
+      "pos": "WR",
+      "slot": "IR",
+      "team": "WSH",
+      "inj": null,
+      "own": 22.7,
+      "gp": 12
     }
   ],
   "3": [
-    {
-      "id": "4429160",
-      "name": "De'Von Achane",
-      "pos": "RB",
-      "slot": "IR",
-      "team": "MIA",
-      "inj": "IR",
-      "own": 24.89,
-      "gp": 3
-    },
     {
       "id": "4430878",
       "name": "Jaxon Smith-Njigba",
@@ -363,16 +353,6 @@
       "inj": null,
       "own": 99.89,
       "gp": 10
-    },
-    {
-      "id": "4567750",
-      "name": "Emeka Egbuka",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "TB",
-      "inj": null,
-      "own": 90.54,
-      "gp": 12
     },
     {
       "id": "4685472",
@@ -398,7 +378,7 @@
       "id": "4608686",
       "name": "Kyle Monangai",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "CHI",
       "inj": null,
       "own": 80.42,
@@ -415,6 +395,46 @@
       "gp": 14
     },
     {
+      "id": "-16016",
+      "name": "Vikings D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "MIN",
+      "inj": null,
+      "own": 89.71,
+      "gp": 13
+    },
+    {
+      "id": "4432577",
+      "name": "C.J. Stroud",
+      "pos": "QB",
+      "slot": "QB",
+      "team": "HOU",
+      "inj": null,
+      "own": 86.65,
+      "gp": 14
+    },
+    {
+      "id": "4430871",
+      "name": "Sean Tucker",
+      "pos": "RB",
+      "slot": "RB",
+      "team": "TB",
+      "inj": null,
+      "own": 71.24,
+      "gp": 12
+    },
+    {
+      "id": "4567750",
+      "name": "Emeka Egbuka",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "TB",
+      "inj": null,
+      "own": 90.54,
+      "gp": 12
+    },
+    {
       "id": "4832955",
       "name": "Emmett Johnson",
       "pos": "RB",
@@ -428,21 +448,11 @@
       "id": "4569987",
       "name": "Jaylen Warren",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "PIT",
       "inj": null,
       "own": 94.08,
       "gp": 14
-    },
-    {
-      "id": "-16016",
-      "name": "Vikings D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "MIN",
-      "inj": null,
-      "own": 89.71,
-      "gp": 13
     },
     {
       "id": "4880281",
@@ -455,20 +465,10 @@
       "gp": 7
     },
     {
-      "id": "4432577",
-      "name": "C.J. Stroud",
-      "pos": "QB",
-      "slot": "QB",
-      "team": "HOU",
-      "inj": null,
-      "own": 86.65,
-      "gp": 14
-    },
-    {
       "id": "-16007",
       "name": "Broncos D/ST",
       "pos": "D/ST",
-      "slot": "D/ST",
+      "slot": "Bench",
       "team": "DEN",
       "inj": null,
       "own": 89.58,
@@ -485,16 +485,6 @@
       "gp": 14
     },
     {
-      "id": "4430871",
-      "name": "Sean Tucker",
-      "pos": "RB",
-      "slot": "FLEX",
-      "team": "TB",
-      "inj": null,
-      "own": 71.24,
-      "gp": 12
-    },
-    {
       "id": "4568024",
       "name": "Josh Williams",
       "pos": "RB",
@@ -503,6 +493,16 @@
       "inj": null,
       "own": 9.14,
       "gp": 7
+    },
+    {
+      "id": "4429160",
+      "name": "De'Von Achane",
+      "pos": "RB",
+      "slot": "IR",
+      "team": "MIA",
+      "inj": "IR",
+      "own": 24.89,
+      "gp": 3
     }
   ],
   "4": [
@@ -527,36 +527,6 @@
       "gp": 14
     },
     {
-      "id": "15847",
-      "name": "Travis Kelce",
-      "pos": "TE",
-      "slot": "Bench",
-      "team": "KC",
-      "inj": null,
-      "own": 95.65,
-      "gp": 13
-    },
-    {
-      "id": "3953687",
-      "name": "Brandon Aubrey",
-      "pos": "K",
-      "slot": "Bench",
-      "team": "DAL",
-      "inj": null,
-      "own": 83.38,
-      "gp": 14
-    },
-    {
-      "id": "4429205",
-      "name": "Jordan Addison",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "MIN",
-      "inj": null,
-      "own": 64.37,
-      "gp": 9
-    },
-    {
       "id": "3139477",
       "name": "Patrick Mahomes",
       "pos": "QB",
@@ -570,7 +540,7 @@
       "id": "4426388",
       "name": "Jameson Williams",
       "pos": "WR",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "DET",
       "inj": null,
       "own": 93.3,
@@ -607,6 +577,56 @@
       "gp": 14
     },
     {
+      "id": "-16027",
+      "name": "Buccaneers D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "TB",
+      "inj": null,
+      "own": 70.42,
+      "gp": 14
+    },
+    {
+      "id": "3124679",
+      "name": "Jason Sanders",
+      "pos": "K",
+      "slot": "K",
+      "team": "NYJ",
+      "inj": null,
+      "own": 70.7,
+      "gp": 14
+    },
+    {
+      "id": "15847",
+      "name": "Travis Kelce",
+      "pos": "TE",
+      "slot": "Bench",
+      "team": "KC",
+      "inj": null,
+      "own": 95.65,
+      "gp": 13
+    },
+    {
+      "id": "3953687",
+      "name": "Brandon Aubrey",
+      "pos": "K",
+      "slot": "Bench",
+      "team": "DAL",
+      "inj": null,
+      "own": 83.38,
+      "gp": 14
+    },
+    {
+      "id": "4429205",
+      "name": "Jordan Addison",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "MIN",
+      "inj": null,
+      "own": 64.37,
+      "gp": 9
+    },
+    {
       "id": "4696044",
       "name": "Kaelon Black",
       "pos": "RB",
@@ -620,51 +640,21 @@
       "id": "-16012",
       "name": "Chiefs D/ST",
       "pos": "D/ST",
-      "slot": "D/ST",
+      "slot": "Bench",
       "team": "KC",
       "inj": null,
       "own": 78.13,
       "gp": 13
     },
     {
-      "id": "-16027",
-      "name": "Buccaneers D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "TB",
-      "inj": null,
-      "own": 70.42,
-      "gp": 14
-    },
-    {
       "id": "4575131",
       "name": "Jacory Croskey-Merritt",
       "pos": "RB",
-      "slot": "FLEX",
+      "slot": "Bench",
       "team": "WSH",
       "inj": null,
       "own": 78.16,
       "gp": 10
-    },
-    {
-      "id": "16800",
-      "name": "Davante Adams",
-      "pos": "WR",
-      "slot": "IR",
-      "team": "LAR",
-      "inj": "IR",
-      "own": 88.39,
-      "gp": 6
-    },
-    {
-      "id": "3124679",
-      "name": "Jason Sanders",
-      "pos": "K",
-      "slot": "K",
-      "team": "NYJ",
-      "inj": null,
-      "own": 70.7,
-      "gp": 14
     },
     {
       "id": "15864",
@@ -675,6 +665,16 @@
       "inj": null,
       "own": 16.39,
       "gp": 14
+    },
+    {
+      "id": "16800",
+      "name": "Davante Adams",
+      "pos": "WR",
+      "slot": "IR",
+      "team": "LAR",
+      "inj": "IR",
+      "own": 88.39,
+      "gp": 6
     }
   ],
   "5": [
@@ -729,6 +729,46 @@
       "gp": 12
     },
     {
+      "id": "4432620",
+      "name": "Parker Washington",
+      "pos": "WR",
+      "slot": "FLEX",
+      "team": "JAX",
+      "inj": null,
+      "own": 95.72,
+      "gp": 11
+    },
+    {
+      "id": "4385690",
+      "name": "Dalton Kincaid",
+      "pos": "TE",
+      "slot": "TE",
+      "team": "BUF",
+      "inj": null,
+      "own": 76.61,
+      "gp": 13
+    },
+    {
+      "id": "4689936",
+      "name": "Jake Bates",
+      "pos": "K",
+      "slot": "K",
+      "team": "DET",
+      "inj": null,
+      "own": 72.57,
+      "gp": 13
+    },
+    {
+      "id": "-16020",
+      "name": "Jets D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "NYJ",
+      "inj": null,
+      "own": 33.39,
+      "gp": 14
+    },
+    {
       "id": "3128429",
       "name": "Courtland Sutton",
       "pos": "WR",
@@ -747,16 +787,6 @@
       "inj": null,
       "own": 91.07,
       "gp": 13
-    },
-    {
-      "id": "4432620",
-      "name": "Parker Washington",
-      "pos": "WR",
-      "slot": "FLEX",
-      "team": "JAX",
-      "inj": null,
-      "own": 95.72,
-      "gp": 11
     },
     {
       "id": "2976212",
@@ -779,16 +809,6 @@
       "gp": 14
     },
     {
-      "id": "4385690",
-      "name": "Dalton Kincaid",
-      "pos": "TE",
-      "slot": "TE",
-      "team": "BUF",
-      "inj": null,
-      "own": 76.61,
-      "gp": 13
-    },
-    {
       "id": "4428718",
       "name": "Tre Tucker",
       "pos": "WR",
@@ -797,16 +817,6 @@
       "inj": null,
       "own": 37.14,
       "gp": 14
-    },
-    {
-      "id": "4689936",
-      "name": "Jake Bates",
-      "pos": "K",
-      "slot": "K",
-      "team": "DET",
-      "inj": null,
-      "own": 72.57,
-      "gp": 13
     },
     {
       "id": "4373626",
@@ -826,16 +836,6 @@
       "team": "CIN",
       "inj": null,
       "own": 31,
-      "gp": 14
-    },
-    {
-      "id": "-16020",
-      "name": "Jets D/ST",
-      "pos": "D/ST",
-      "slot": "D/ST",
-      "team": "NYJ",
-      "inj": null,
-      "own": 33.39,
       "gp": 14
     }
   ],
@@ -871,6 +871,66 @@
       "gp": 13
     },
     {
+      "id": "4360248",
+      "name": "Kyle Pitts Sr.",
+      "pos": "TE",
+      "slot": "TE",
+      "team": "ATL",
+      "inj": null,
+      "own": 71.47,
+      "gp": 14
+    },
+    {
+      "id": "4595348",
+      "name": "Malik Nabers",
+      "pos": "WR",
+      "slot": "WR",
+      "team": "NYG",
+      "inj": null,
+      "own": 98.48,
+      "gp": 14
+    },
+    {
+      "id": "4241478",
+      "name": "DeVonta Smith",
+      "pos": "WR",
+      "slot": "FLEX",
+      "team": "PHI",
+      "inj": "Questionable",
+      "own": 96.9,
+      "gp": 9
+    },
+    {
+      "id": "4686361",
+      "name": "Cam Little",
+      "pos": "K",
+      "slot": "K",
+      "team": "JAX",
+      "inj": null,
+      "own": 93.25,
+      "gp": 14
+    },
+    {
+      "id": "-16021",
+      "name": "Eagles D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "PHI",
+      "inj": null,
+      "own": 35.87,
+      "gp": 14
+    },
+    {
+      "id": "4429084",
+      "name": "Anthony Richardson Sr.",
+      "pos": "QB",
+      "slot": "QB",
+      "team": "IND",
+      "inj": null,
+      "own": 54.69,
+      "gp": 6
+    },
+    {
       "id": "4035538",
       "name": "David Montgomery",
       "pos": "RB",
@@ -891,16 +951,6 @@
       "gp": 14
     },
     {
-      "id": "4360248",
-      "name": "Kyle Pitts Sr.",
-      "pos": "TE",
-      "slot": "TE",
-      "team": "ATL",
-      "inj": null,
-      "own": 71.47,
-      "gp": 14
-    },
-    {
       "id": "4429059",
       "name": "Woody Marks",
       "pos": "RB",
@@ -911,34 +961,14 @@
       "gp": 13
     },
     {
-      "id": "4595348",
-      "name": "Malik Nabers",
-      "pos": "WR",
-      "slot": "WR",
-      "team": "NYG",
-      "inj": null,
-      "own": 98.48,
-      "gp": 14
-    },
-    {
       "id": "4685702",
       "name": "Quinshon Judkins",
       "pos": "RB",
       "slot": "Bench",
       "team": "CLE",
-      "inj": "Out",
+      "inj": "Questionable",
       "own": 89.99,
       "gp": 11
-    },
-    {
-      "id": "4241478",
-      "name": "DeVonta Smith",
-      "pos": "WR",
-      "slot": "FLEX",
-      "team": "PHI",
-      "inj": "Questionable",
-      "own": 96.9,
-      "gp": 9
     },
     {
       "id": "4870653",
@@ -961,16 +991,6 @@
       "gp": 14
     },
     {
-      "id": "4686361",
-      "name": "Cam Little",
-      "pos": "K",
-      "slot": "K",
-      "team": "JAX",
-      "inj": null,
-      "own": 93.25,
-      "gp": 14
-    },
-    {
       "id": "4685247",
       "name": "Braelon Allen",
       "pos": "RB",
@@ -979,59 +999,9 @@
       "inj": null,
       "own": 63.97,
       "gp": 14
-    },
-    {
-      "id": "-16021",
-      "name": "Eagles D/ST",
-      "pos": "D/ST",
-      "slot": "D/ST",
-      "team": "PHI",
-      "inj": null,
-      "own": 35.87,
-      "gp": 14
-    },
-    {
-      "id": "4429084",
-      "name": "Anthony Richardson Sr.",
-      "pos": "QB",
-      "slot": "QB",
-      "team": "IND",
-      "inj": null,
-      "own": 54.69,
-      "gp": 6
     }
   ],
   "7": [
-    {
-      "id": "4426515",
-      "name": "Puka Nacua",
-      "pos": "WR",
-      "slot": "IR",
-      "team": "LAR",
-      "inj": "IR",
-      "own": 61.7,
-      "gp": 7
-    },
-    {
-      "id": "4431452",
-      "name": "Drake Maye",
-      "pos": "QB",
-      "slot": "Bench",
-      "team": "NE",
-      "inj": "Out",
-      "own": 58.84,
-      "gp": 10
-    },
-    {
-      "id": "5083076",
-      "name": "Harold Fannin Jr.",
-      "pos": "TE",
-      "slot": "Bench",
-      "team": "CLE",
-      "inj": null,
-      "own": 93.64,
-      "gp": 14
-    },
     {
       "id": "3916148",
       "name": "Tony Pollard",
@@ -1063,36 +1033,6 @@
       "gp": 14
     },
     {
-      "id": "4832800",
-      "name": "Denzel Boston",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "CLE",
-      "inj": null,
-      "own": 64.53,
-      "gp": 13
-    },
-    {
-      "id": "4711533",
-      "name": "Ollie Gordon II",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "MIA",
-      "inj": "Out",
-      "own": 83.26,
-      "gp": 12
-    },
-    {
-      "id": "4696981",
-      "name": "Cam Skattebo",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "NYG",
-      "inj": null,
-      "own": 90.2,
-      "gp": 12
-    },
-    {
       "id": "4047365",
       "name": "Josh Jacobs",
       "pos": "RB",
@@ -1111,16 +1051,6 @@
       "inj": null,
       "own": 93.02,
       "gp": 12
-    },
-    {
-      "id": "-16002",
-      "name": "Bills D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "BUF",
-      "inj": null,
-      "own": 51.44,
-      "gp": 14
     },
     {
       "id": "5081335",
@@ -1153,6 +1083,76 @@
       "gp": 9
     },
     {
+      "id": "-16005",
+      "name": "Browns D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "CLE",
+      "inj": null,
+      "own": 63.18,
+      "gp": 14
+    },
+    {
+      "id": "4431452",
+      "name": "Drake Maye",
+      "pos": "QB",
+      "slot": "Bench",
+      "team": "NE",
+      "inj": "Out",
+      "own": 58.84,
+      "gp": 10
+    },
+    {
+      "id": "5083076",
+      "name": "Harold Fannin Jr.",
+      "pos": "TE",
+      "slot": "Bench",
+      "team": "CLE",
+      "inj": null,
+      "own": 93.64,
+      "gp": 14
+    },
+    {
+      "id": "4832800",
+      "name": "Denzel Boston",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "CLE",
+      "inj": null,
+      "own": 64.53,
+      "gp": 13
+    },
+    {
+      "id": "4711533",
+      "name": "Ollie Gordon II",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "MIA",
+      "inj": "Questionable",
+      "own": 83.26,
+      "gp": 12
+    },
+    {
+      "id": "4696981",
+      "name": "Cam Skattebo",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "NYG",
+      "inj": null,
+      "own": 90.2,
+      "gp": 12
+    },
+    {
+      "id": "-16002",
+      "name": "Bills D/ST",
+      "pos": "D/ST",
+      "slot": "Bench",
+      "team": "BUF",
+      "inj": null,
+      "own": 51.44,
+      "gp": 14
+    },
+    {
       "id": "4685720",
       "name": "Bryce Young",
       "pos": "QB",
@@ -1163,27 +1163,17 @@
       "gp": 14
     },
     {
-      "id": "-16005",
-      "name": "Browns D/ST",
-      "pos": "D/ST",
-      "slot": "D/ST",
-      "team": "CLE",
-      "inj": null,
-      "own": 63.18,
-      "gp": 14
+      "id": "4426515",
+      "name": "Puka Nacua",
+      "pos": "WR",
+      "slot": "IR",
+      "team": "LAR",
+      "inj": "IR",
+      "own": 61.7,
+      "gp": 7
     }
   ],
   "8": [
-    {
-      "id": "3929630",
-      "name": "Saquon Barkley",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "PHI",
-      "inj": "Questionable",
-      "own": 94.49,
-      "gp": 12
-    },
     {
       "id": "4429615",
       "name": "Zay Flowers",
@@ -1205,16 +1195,6 @@
       "gp": 9
     },
     {
-      "id": "4596448",
-      "name": "Bucky Irving",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "TB",
-      "inj": "Out",
-      "own": 95.72,
-      "gp": 13
-    },
-    {
       "id": "3040151",
       "name": "George Kittle",
       "pos": "TE",
@@ -1223,26 +1203,6 @@
       "inj": null,
       "own": 99.29,
       "gp": 14
-    },
-    {
-      "id": "3042519",
-      "name": "Aaron Jones Sr.",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "MIN",
-      "inj": null,
-      "own": 83.68,
-      "gp": 13
-    },
-    {
-      "id": "3126486",
-      "name": "Deebo Samuel Sr.",
-      "pos": "WR",
-      "slot": "WR",
-      "team": "SF",
-      "inj": "Questionable",
-      "own": 84.19,
-      "gp": 10
     },
     {
       "id": "-16025",
@@ -1288,21 +1248,11 @@
       "id": "4569618",
       "name": "Garrett Wilson",
       "pos": "WR",
-      "slot": "Bench",
+      "slot": "WR",
       "team": "NYJ",
       "inj": null,
       "own": 95.86,
       "gp": 13
-    },
-    {
-      "id": "-16028",
-      "name": "Commanders D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "WSH",
-      "inj": null,
-      "own": 28.04,
-      "gp": 14
     },
     {
       "id": "3917232",
@@ -1312,6 +1262,56 @@
       "team": "BUF",
       "inj": null,
       "own": 84.71,
+      "gp": 14
+    },
+    {
+      "id": "3929630",
+      "name": "Saquon Barkley",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "PHI",
+      "inj": "Questionable",
+      "own": 94.49,
+      "gp": 12
+    },
+    {
+      "id": "4596448",
+      "name": "Bucky Irving",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "TB",
+      "inj": "Questionable",
+      "own": 95.72,
+      "gp": 13
+    },
+    {
+      "id": "3042519",
+      "name": "Aaron Jones Sr.",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "MIN",
+      "inj": null,
+      "own": 83.68,
+      "gp": 13
+    },
+    {
+      "id": "3126486",
+      "name": "Deebo Samuel Sr.",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "SF",
+      "inj": "Questionable",
+      "own": 84.19,
+      "gp": 10
+    },
+    {
+      "id": "-16028",
+      "name": "Commanders D/ST",
+      "pos": "D/ST",
+      "slot": "Bench",
+      "team": "WSH",
+      "inj": null,
+      "own": 28.04,
       "gp": 14
     },
     {
@@ -1367,16 +1367,6 @@
       "gp": 14
     },
     {
-      "id": "4723086",
-      "name": "Colston Loveland",
-      "pos": "TE",
-      "slot": "Bench",
-      "team": "CHI",
-      "inj": "Out",
-      "own": 82.78,
-      "gp": 11
-    },
-    {
       "id": "4871023",
       "name": "Carnell Tate",
       "pos": "WR",
@@ -1397,26 +1387,6 @@
       "gp": 14
     },
     {
-      "id": "4038815",
-      "name": "Rico Dowdle",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "PIT",
-      "inj": null,
-      "own": 55.04,
-      "gp": 11
-    },
-    {
-      "id": "4431611",
-      "name": "Caleb Williams",
-      "pos": "QB",
-      "slot": "Bench",
-      "team": "CHI",
-      "inj": null,
-      "own": 92.11,
-      "gp": 11
-    },
-    {
       "id": "4572680",
       "name": "Tucker Kraft",
       "pos": "TE",
@@ -1425,26 +1395,6 @@
       "inj": "IR",
       "own": 56.33,
       "gp": 13
-    },
-    {
-      "id": "-16034",
-      "name": "Texans D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "HOU",
-      "inj": null,
-      "own": 71.28,
-      "gp": 14
-    },
-    {
-      "id": "4361529",
-      "name": "Isiah Pacheco",
-      "pos": "RB",
-      "slot": "IR",
-      "team": "DET",
-      "inj": "Out",
-      "own": 21.69,
-      "gp": 1
     },
     {
       "id": "4695883",
@@ -1477,6 +1427,46 @@
       "gp": 14
     },
     {
+      "id": "4723086",
+      "name": "Colston Loveland",
+      "pos": "TE",
+      "slot": "Bench",
+      "team": "CHI",
+      "inj": "Doubtful",
+      "own": 82.78,
+      "gp": 11
+    },
+    {
+      "id": "4038815",
+      "name": "Rico Dowdle",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "PIT",
+      "inj": null,
+      "own": 55.04,
+      "gp": 11
+    },
+    {
+      "id": "4431611",
+      "name": "Caleb Williams",
+      "pos": "QB",
+      "slot": "Bench",
+      "team": "CHI",
+      "inj": null,
+      "own": 92.11,
+      "gp": 11
+    },
+    {
+      "id": "-16034",
+      "name": "Texans D/ST",
+      "pos": "D/ST",
+      "slot": "Bench",
+      "team": "HOU",
+      "inj": null,
+      "own": 71.28,
+      "gp": 14
+    },
+    {
       "id": "4686422",
       "name": "Xavier Hutchinson",
       "pos": "WR",
@@ -1505,6 +1495,16 @@
       "inj": null,
       "own": 49.9,
       "gp": 9
+    },
+    {
+      "id": "4361529",
+      "name": "Isiah Pacheco",
+      "pos": "RB",
+      "slot": "IR",
+      "team": "DET",
+      "inj": "Questionable",
+      "own": 21.69,
+      "gp": 1
     }
   ],
   "11": [
@@ -1519,26 +1519,6 @@
       "gp": 14
     },
     {
-      "id": "4361307",
-      "name": "Trey McBride",
-      "pos": "TE",
-      "slot": "Bench",
-      "team": "ARI",
-      "inj": null,
-      "own": 99.86,
-      "gp": 14
-    },
-    {
-      "id": "4870808",
-      "name": "Jeremiyah Love",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "ARI",
-      "inj": "IR",
-      "own": 80.91,
-      "gp": 6
-    },
-    {
       "id": "4428331",
       "name": "Rashee Rice",
       "pos": "WR",
@@ -1549,26 +1529,6 @@
       "gp": 11
     },
     {
-      "id": "4372016",
-      "name": "Jaylen Waddle",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "DEN",
-      "inj": null,
-      "own": 79.39,
-      "gp": 14
-    },
-    {
-      "id": "4882093",
-      "name": "Bhayshul Tuten",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "JAX",
-      "inj": null,
-      "own": 94,
-      "gp": 12
-    },
-    {
       "id": "16737",
       "name": "Mike Evans",
       "pos": "WR",
@@ -1577,16 +1537,6 @@
       "inj": "Questionable",
       "own": 92.75,
       "gp": 11
-    },
-    {
-      "id": "4689114",
-      "name": "Jaxson Dart",
-      "pos": "QB",
-      "slot": "IR",
-      "team": "NYG",
-      "inj": "IR",
-      "own": 18.71,
-      "gp": 2
     },
     {
       "id": "4241416",
@@ -1629,6 +1579,66 @@
       "gp": 13
     },
     {
+      "id": "-16008",
+      "name": "Lions D/ST",
+      "pos": "D/ST",
+      "slot": "D/ST",
+      "team": "DET",
+      "inj": null,
+      "own": 43.81,
+      "gp": 13
+    },
+    {
+      "id": "4576297",
+      "name": "AJ Barner",
+      "pos": "TE",
+      "slot": "TE",
+      "team": "SEA",
+      "inj": null,
+      "own": 54.04,
+      "gp": 14
+    },
+    {
+      "id": "4361307",
+      "name": "Trey McBride",
+      "pos": "TE",
+      "slot": "Bench",
+      "team": "ARI",
+      "inj": null,
+      "own": 99.86,
+      "gp": 14
+    },
+    {
+      "id": "4870808",
+      "name": "Jeremiyah Love",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "ARI",
+      "inj": "IR",
+      "own": 80.91,
+      "gp": 6
+    },
+    {
+      "id": "4372016",
+      "name": "Jaylen Waddle",
+      "pos": "WR",
+      "slot": "Bench",
+      "team": "DEN",
+      "inj": null,
+      "own": 79.39,
+      "gp": 14
+    },
+    {
+      "id": "4882093",
+      "name": "Bhayshul Tuten",
+      "pos": "RB",
+      "slot": "Bench",
+      "team": "JAX",
+      "inj": null,
+      "own": 94,
+      "gp": 12
+    },
+    {
       "id": "4036378",
       "name": "Jordan Love",
       "pos": "QB",
@@ -1649,24 +1659,14 @@
       "gp": 13
     },
     {
-      "id": "-16008",
-      "name": "Lions D/ST",
-      "pos": "D/ST",
-      "slot": "D/ST",
-      "team": "DET",
-      "inj": null,
-      "own": 43.81,
-      "gp": 13
-    },
-    {
-      "id": "4576297",
-      "name": "AJ Barner",
-      "pos": "TE",
-      "slot": "TE",
-      "team": "SEA",
-      "inj": null,
-      "own": 54.04,
-      "gp": 14
+      "id": "4689114",
+      "name": "Jaxson Dart",
+      "pos": "QB",
+      "slot": "IR",
+      "team": "NYG",
+      "inj": "IR",
+      "own": 18.71,
+      "gp": 2
     }
   ]
 }
