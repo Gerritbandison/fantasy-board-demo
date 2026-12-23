@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "Flaim Fantasy get_matchups detail=players for ESPN league 12115010",
-    "pulledAt": "2026-12-22T09:05:00-05:00",
+    "pulledAt": "2026-12-23T10:15:00-05:00",
     "weeks": [
       9,
       10,
@@ -12,7 +12,7 @@
       15,
       16
     ],
-    "note": "Fantasy points while rostered. Week 15 is final. Week 16 has not started, so every NFL team on these rosters is pending kickoff. Week 16 zeros are pre-kickoff placeholders.",
+    "note": "Fantasy points while rostered. Week 15 is final. Week 16 has not started, so every NFL team on these rosters is pending kickoff. Week 16 zeros are pre-kickoff placeholders. Wednesday waivers added Jason Myers and Brian Robinson Jr. to Jahmyr I Go Again, and Fernando Mendoza and Juwan Johnson to Chewy's Warriors.",
     "pending": {
       "week": 16,
       "nflTeams": [
@@ -243,8 +243,7 @@
         "12": 10,
         "13": 7,
         "14": 11,
-        "15": 0,
-        "16": 0
+        "15": 0
       },
       "17427": {
         "9": 9
@@ -365,8 +364,7 @@
         "16": 0
       },
       "4601080": {
-        "15": 12.2,
-        "16": 0
+        "15": 12.2
       },
       "4612826": {
         "9": 0,
@@ -398,8 +396,7 @@
         "12": 7.2,
         "13": 0,
         "14": 0,
-        "15": 14.6,
-        "16": 0
+        "15": 14.6
       },
       "-16014": {
         "9": 11,
@@ -418,6 +415,12 @@
       "-16030": {
         "14": 10,
         "15": 13.0,
+        "16": 0
+      },
+      "2473037": {
+        "16": 0
+      },
+      "4241474": {
         "16": 0
       }
     },
@@ -441,8 +444,7 @@
       },
       "4038441": {
         "14": 12.9,
-        "15": 13.0,
-        "16": 0
+        "15": 13.0
       },
       "4242512": {
         "9": 3.82
@@ -586,8 +588,7 @@
         "12": 6.8,
         "13": 5.8,
         "14": 11.6,
-        "15": 7.8,
-        "16": 0
+        "15": 7.8
       },
       "4912274": {
         "14": 6.4
@@ -610,6 +611,12 @@
         "13": 10,
         "14": 3,
         "15": 5.0,
+        "16": 0
+      },
+      "4837248": {
+        "16": 0
+      },
+      "3929645": {
         "16": 0
       }
     },

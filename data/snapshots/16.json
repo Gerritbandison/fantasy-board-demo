@@ -1,6 +1,6 @@
 {
   "week": 16,
-  "asOf": "2026-12-22T09:05:00-05:00",
+  "asOf": "2026-12-23T10:15:00-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -486,6 +486,70 @@
     }
   ],
   "adds": [
+    {
+      "teamId": 2,
+      "date": "2026-12-23",
+      "type": "waiver",
+      "added": [
+        "Brian Robinson Jr. (RB, ATL)"
+      ],
+      "dropped": [
+        "Antonio Williams (WR, WSH)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-23",
+      "type": "waiver",
+      "added": [
+        "Jason Myers (K, SEA)"
+      ],
+      "dropped": [
+        "Chris Boswell (K, PIT)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-23",
+      "type": "waiver",
+      "added": [
+        "Fernando Mendoza (QB, LV)"
+      ],
+      "dropped": [
+        "Jordyn Tyson (WR, NO)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-23",
+      "type": "waiver",
+      "added": [
+        "Juwan Johnson (TE, NO)"
+      ],
+      "dropped": [
+        "Justice Hill (RB, BAL)"
+      ]
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-23",
+      "type": "waiver",
+      "added": [
+        "Samaje Perine (RB, CIN)"
+      ],
+      "dropped": [
+        "Geno Smith (QB, NYJ)"
+      ]
+    },
+    {
+      "teamId": 2,
+      "date": "2026-12-22",
+      "type": "drop",
+      "added": [],
+      "dropped": [
+        "Raheim Sanders (RB, CLE)"
+      ]
+    },
     {
       "teamId": 3,
       "date": "2026-12-20",

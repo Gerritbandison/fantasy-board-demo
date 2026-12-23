@@ -233,16 +233,6 @@
       "gp": 14
     },
     {
-      "id": "17372",
-      "name": "Chris Boswell",
-      "pos": "K",
-      "slot": "K",
-      "team": "PIT",
-      "inj": "Questionable",
-      "own": 50.62,
-      "gp": 13
-    },
-    {
       "id": "4426338",
       "name": "Bo Nix",
       "pos": "QB",
@@ -250,6 +240,16 @@
       "team": "DEN",
       "inj": null,
       "own": 70.94,
+      "gp": 14
+    },
+    {
+      "id": "2473037",
+      "name": "Jason Myers",
+      "pos": "K",
+      "slot": "K",
+      "team": "SEA",
+      "inj": null,
+      "own": 54.19,
       "gp": 14
     },
     {
@@ -313,24 +313,14 @@
       "gp": 14
     },
     {
-      "id": "4601080",
-      "name": "Raheim Sanders",
+      "id": "4241474",
+      "name": "Brian Robinson Jr.",
       "pos": "RB",
       "slot": "Bench",
-      "team": "CLE",
+      "team": "ATL",
       "inj": null,
-      "own": 37.39,
-      "gp": 9
-    },
-    {
-      "id": "5081432",
-      "name": "Antonio Williams",
-      "pos": "WR",
-      "slot": "IR",
-      "team": "WSH",
-      "inj": null,
-      "own": 22.7,
-      "gp": 12
+      "own": 15.38,
+      "gp": 7
     }
   ],
   "3": [
@@ -405,16 +395,6 @@
       "gp": 13
     },
     {
-      "id": "4432577",
-      "name": "C.J. Stroud",
-      "pos": "QB",
-      "slot": "QB",
-      "team": "HOU",
-      "inj": null,
-      "own": 86.65,
-      "gp": 14
-    },
-    {
       "id": "4430871",
       "name": "Sean Tucker",
       "pos": "RB",
@@ -423,6 +403,16 @@
       "inj": null,
       "own": 71.24,
       "gp": 12
+    },
+    {
+      "id": "4837248",
+      "name": "Fernando Mendoza",
+      "pos": "QB",
+      "slot": "QB",
+      "team": "LV",
+      "inj": null,
+      "own": 49.75,
+      "gp": 8
     },
     {
       "id": "4567750",
@@ -455,14 +445,14 @@
       "gp": 14
     },
     {
-      "id": "4880281",
-      "name": "Jordyn Tyson",
-      "pos": "WR",
+      "id": "4432577",
+      "name": "C.J. Stroud",
+      "pos": "QB",
       "slot": "Bench",
-      "team": "NO",
+      "team": "HOU",
       "inj": null,
-      "own": 44.8,
-      "gp": 7
+      "own": 86.65,
+      "gp": 14
     },
     {
       "id": "-16007",
@@ -475,16 +465,6 @@
       "gp": 14
     },
     {
-      "id": "4038441",
-      "name": "Justice Hill",
-      "pos": "RB",
-      "slot": "Bench",
-      "team": "BAL",
-      "inj": null,
-      "own": 41.2,
-      "gp": 14
-    },
-    {
       "id": "4568024",
       "name": "Josh Williams",
       "pos": "RB",
@@ -493,6 +473,16 @@
       "inj": null,
       "own": 9.14,
       "gp": 7
+    },
+    {
+      "id": "3929645",
+      "name": "Juwan Johnson",
+      "pos": "TE",
+      "slot": "Bench",
+      "team": "NO",
+      "inj": null,
+      "own": 28.34,
+      "gp": 13
     },
     {
       "id": "4429160",
@@ -552,7 +542,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "GB",
-      "inj": null,
+      "inj": "Questionable",
       "own": 97.76,
       "gp": 14
     },
@@ -562,7 +552,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "MIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 91.65,
       "gp": 12
     },
@@ -657,13 +647,13 @@
       "gp": 10
     },
     {
-      "id": "15864",
-      "name": "Geno Smith",
-      "pos": "QB",
+      "id": "3116389",
+      "name": "Samaje Perine",
+      "pos": "RB",
       "slot": "Bench",
-      "team": "NYJ",
-      "inj": null,
-      "own": 16.39,
+      "team": "CIN",
+      "inj": "Questionable",
+      "own": 39.01,
       "gp": 14
     },
     {
@@ -794,7 +784,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "WSH",
-      "inj": null,
+      "inj": "Questionable",
       "own": 87.18,
       "gp": 13
     },
@@ -896,7 +886,7 @@
       "pos": "WR",
       "slot": "FLEX",
       "team": "PHI",
-      "inj": "Questionable",
+      "inj": null,
       "own": 96.9,
       "gp": 9
     },
@@ -1290,7 +1280,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "MIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 83.68,
       "gp": 13
     },
@@ -1382,7 +1372,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "CIN",
-      "inj": null,
+      "inj": "Questionable",
       "own": 99.59,
       "gp": 14
     },
@@ -1432,7 +1422,7 @@
       "pos": "TE",
       "slot": "Bench",
       "team": "CHI",
-      "inj": "Doubtful",
+      "inj": "Questionable",
       "own": 82.78,
       "gp": 11
     },
@@ -1472,7 +1462,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "HOU",
-      "inj": "Questionable",
+      "inj": null,
       "own": 25.51,
       "gp": 14
     },
