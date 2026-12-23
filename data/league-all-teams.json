@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-22T09:05:00-05:00",
+    "generatedAt": "2026-12-23T10:15:00-05:00",
     "source": "Flaim Fantasy (ESPN)",
     "leagueId": "12115010",
     "season": 2026,
@@ -54,16 +54,17 @@
       "Season stats and ESPN-wide ownership/start rates refreshed from the Dec 20 Flaim rosters. Season scoring matches the 8 PM ET scoreboard cutoff. For the Sunday night teams (MIN and DET), use the Week 13 archive plus final Week 14 player lines to exclude scoring after that cutoff. No pre-kickoff zeros count toward GP.",
       "2026-12-20T23:55:00-05:00. Sunday night pull, about 11:55 PM ET, after Sunday Night Football (Lions vs Vikings). Week 15 is the first playoff round and is still in progress. Monday Night Football is still remaining for Chewy's Warriors, All Heart, and Kabul FC. Matchup period 15 covers NFL scoring periods 15 and 16. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 122.12 vs Chewy's Warriors 104; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 101.9 vs Kabul FC 113.68; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Every Week 15 winner is UNDECIDED. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull, single-week ESPN team totals for scoring period 15, not a two-week sum: Bibi's Boys 122.12 vs Chewy's Warriors 126.58; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 128.43 vs Kabul FC 123.23; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. All Heart started T.J. Hockenson at TE and moved Travis Kelce to the bench. No new transactions since the Sunday late-slate pull. Season totals stay at the 8:00 PM ET roster pull.",
       "2026-12-21T23:58:00-05:00. Monday pull, about 11:58 PM ET, after Monday Night Football. Week 15 is the first playoff round and is still in progress, pending Tuesday morning stat corrections. Monday night is done, and every team projection equals its current points. Matchup period 15 covers NFL scoring periods 15 and 16, so ESPN still marks every winner UNDECIDED. Live scores use ESPN currentPoints because totalPoints stays 0 until the two-week round is final: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Wins, losses, points for, points against, ranks, playoff seeds, and weekly results stay at the Week 14 finals. Week 15 projections from this pull match those live scores. Chewy's Warriors moved from 104 to 128.8 after Kenneth Walker III scored 24.8. All Heart moved from 101.9 to 114.36 and Kabul FC from 113.68 to 116.38. No new transactions since the Sunday night pull. Season totals stay at the previous roster pull.",
-      "2026-12-22T09:05:00-05:00. Tuesday pull, about 9:05 AM ET. NFL Week 15 is final and ESPN scoring period is 16. Week 15 player scores match the Monday night box; this pull had no stat correction on those totals. Matchup period 15 still covers NFL weeks 15 and 16, so every winner stays UNDECIDED and the round is not archived. schedule.week15 keeps the opening seeds and the Week 15 scores, with the Dec 16 pregame projections restored. schedule.week16 carries the running two-week points and the Week 16 weekly projections: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Week 16 has not started, so those running points equal the Week 15 scores. Wins, losses, points for, points against, ranks, and playoff seeds stay at the Week 14 finals. Week 16 lineups, injury tags, and waiver priorities come from this pull. Season points, games played, and ESPN-wide ownership stay at the Dec 20 roster pull because this pull did not return those fields. No new completed transactions."
+      "2026-12-22T09:05:00-05:00. Tuesday pull, about 9:05 AM ET. NFL Week 15 is final and ESPN scoring period is 16. Week 15 player scores match the Monday night box; this pull had no stat correction on those totals. Matchup period 15 still covers NFL weeks 15 and 16, so every winner stays UNDECIDED and the round is not archived. schedule.week15 keeps the opening seeds and the Week 15 scores, with the Dec 16 pregame projections restored. schedule.week16 carries the running two-week points and the Week 16 weekly projections: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Week 16 has not started, so those running points equal the Week 15 scores. Wins, losses, points for, points against, ranks, and playoff seeds stay at the Week 14 finals. Week 16 lineups, injury tags, and waiver priorities come from this pull. Season points, games played, and ESPN-wide ownership stay at the Dec 20 roster pull because this pull did not return those fields. No new completed transactions.",
+      "2026-12-23T10:15:00-05:00. Wednesday post-waivers pull, about 10:15 AM ET. NFL Week 16 has not started. Week 15 scores are unchanged and final. Matchup period 15 still covers NFL weeks 15 and 16, so every winner stays UNDECIDED and the round is not archived. schedule.week16 keeps the running two-week points and updates the Week 16 weekly projections: Bibi's Boys 122.12 vs Chewy's Warriors 128.8; Jahmyr I Go Again 110.44 vs Dimes McSorley 100.58; Easy Peasy Lemon Squeezy 108.24 vs Sandusky's Soldiers 74.58; All Heart 114.36 vs Kabul FC 116.38; Maye i give you a blowj0b 114.46 vs Smert Fellas 118.6. Week 16 projections: Bibi's Boys 122.59 vs Chewy's Warriors 131.14; Jahmyr I Go Again 128.28 vs Dimes McSorley 113.83; Easy Peasy Lemon Squeezy 122.11 vs Sandusky's Soldiers 100.81; All Heart 125.25 vs Kabul FC 112.33; Maye i give you a blowj0b 121.23 vs Smert Fellas 121.71. Wins, losses, points for, points against, ranks, and playoff seeds stay at the Week 14 finals. Completed waivers: All Heart added Samaje Perine (RB, CIN) and dropped Geno Smith (QB, NYJ); Chewy's Warriors added Fernando Mendoza (QB, LV) and dropped Jordyn Tyson (WR, NO), and added Juwan Johnson (TE, NO) and dropped Justice Hill (RB, BAL); Jahmyr I Go Again added Jason Myers (K, SEA) and dropped Chris Boswell (K, PIT), added Brian Robinson Jr. (RB, ATL) and dropped Antonio Williams (WR, WSH), and dropped Raheim Sanders (RB, CLE) on Dec 22. Failed claims are not stored: Jahmyr I Go Again on Fernando Mendoza, Chewy's Warriors on Samaje Perine, Bibi's Boys on Samaje Perine. Chewy's Warriors started Fernando Mendoza at QB and moved C.J. Stroud to the bench. Injury tags that changed: T.J. Hockenson and Christian Watson to Questionable; Stefon Diggs to Questionable; DeVonta Smith cleared; Aaron Jones Sr. to Questionable; Joe Burrow to Questionable; Xavier Hutchinson cleared; Colston Loveland from Doubtful to Questionable; Samaje Perine is Questionable. Waiver priority: Smert Fellas 1, Maye i give you a blowj0b 2, Kabul FC 3, Sandusky's Soldiers 4, Easy Peasy Lemon Squeezy 5, Dimes McSorley 6, Bibi's Boys 7, All Heart 8, Chewy's Warriors 9, Jahmyr I Go Again 10. Season points, games played, and ESPN-wide ownership stay at the previous roster pull for players already on the board. New adds use this pull's ESPN season totals."
     ],
     "displayPolicy": "Team 7 shows its ESPN name and ESPN abbreviation. Other teams use their clean display names.",
-    "updatedAt": "2026-12-22T09:05:00-05:00",
-    "pulledAt": "2026-12-22T09:05:00-05:00",
+    "updatedAt": "2026-12-23T10:15:00-05:00",
+    "pulledAt": "2026-12-23T10:15:00-05:00",
     "weekInProgress": {
       "week": 16,
       "final": false,
       "label": "Week 16 not started. NFL Week 15 is final. Matchup period 15 covers NFL weeks 15 and 16, so every winner stays UNDECIDED",
-      "asOf": "2026-12-22T09:05:00-05:00"
+      "asOf": "2026-12-23T10:15:00-05:00"
     }
   },
   "league": {
@@ -153,7 +154,7 @@
       "winPercentage": 0.714,
       "pointsFor": 1738.88,
       "pointsAgainst": 1613.96,
-      "waiverPriority": 10
+      "waiverPriority": 7
     },
     {
       "teamId": 2,
@@ -166,7 +167,7 @@
       "winPercentage": 0.571,
       "pointsFor": 1770.12,
       "pointsAgainst": 1605.5,
-      "waiverPriority": 9
+      "waiverPriority": 10
     },
     {
       "teamId": 8,
@@ -179,7 +180,7 @@
       "winPercentage": 0.571,
       "pointsFor": 1629.06,
       "pointsAgainst": 1679.3,
-      "waiverPriority": 8
+      "waiverPriority": 6
     },
     {
       "teamId": 3,
@@ -192,7 +193,7 @@
       "winPercentage": 0.5,
       "pointsFor": 1870.66,
       "pointsAgainst": 1781.28,
-      "waiverPriority": 7
+      "waiverPriority": 9
     },
     {
       "teamId": 5,
@@ -205,7 +206,7 @@
       "winPercentage": 0.5,
       "pointsFor": 1739.6,
       "pointsAgainst": 1817.92,
-      "waiverPriority": 6
+      "waiverPriority": 5
     },
     {
       "teamId": 10,
@@ -218,7 +219,7 @@
       "winPercentage": 0.5,
       "pointsFor": 1717.48,
       "pointsAgainst": 1702.66,
-      "waiverPriority": 5
+      "waiverPriority": 4
     },
     {
       "teamId": 4,
@@ -231,7 +232,7 @@
       "winPercentage": 0.5,
       "pointsFor": 1676.64,
       "pointsAgainst": 1671.74,
-      "waiverPriority": 4
+      "waiverPriority": 8
     },
     {
       "teamId": 11,
@@ -2085,7 +2086,7 @@
         "homeTeamId": 1,
         "awayTeamId": 3,
         "homeProjected": 122.59,
-        "awayProjected": 128.15,
+        "awayProjected": 131.14,
         "homeCurrentPoints": 122.12,
         "awayCurrentPoints": 128.8,
         "winner": "UNDECIDED",
@@ -2105,8 +2106,8 @@
         "week": 16,
         "homeTeamId": 2,
         "awayTeamId": 8,
-        "homeProjected": 129.54,
-        "awayProjected": 113.93,
+        "homeProjected": 128.28,
+        "awayProjected": 113.83,
         "homeCurrentPoints": 110.44,
         "awayCurrentPoints": 100.58,
         "winner": "UNDECIDED",
@@ -2126,7 +2127,7 @@
         "week": 16,
         "homeTeamId": 5,
         "awayTeamId": 10,
-        "homeProjected": 123.2,
+        "homeProjected": 122.11,
         "awayProjected": 100.81,
         "homeCurrentPoints": 108.24,
         "awayCurrentPoints": 74.58,
@@ -2147,8 +2148,8 @@
         "week": 16,
         "homeTeamId": 4,
         "awayTeamId": 11,
-        "homeProjected": 124.05,
-        "awayProjected": 112.34,
+        "homeProjected": 125.25,
+        "awayProjected": 112.33,
         "homeCurrentPoints": 114.36,
         "awayCurrentPoints": 116.38,
         "winner": "UNDECIDED",
@@ -2169,7 +2170,7 @@
         "homeTeamId": 7,
         "awayTeamId": 6,
         "homeProjected": 121.23,
-        "awayProjected": 120.86,
+        "awayProjected": 121.71,
         "homeCurrentPoints": 114.46,
         "awayCurrentPoints": 118.6,
         "winner": "UNDECIDED",
@@ -2276,9 +2277,9 @@
     "end_date": null,
     "date_bounds_kind": "unavailable",
     "timezone": "America/New_York",
-    "returned_rows": 32,
-    "stored_complete_add_drop_waiver": 140,
-    "note": "Complete add, drop, and waiver rows. This Tuesday pull's recent window returned 32 rows, including scoring period 16. No newer completed add, drop, or waiver since the Dec 20 add of Josh Williams. Not stored because the added player is not on that roster: 2026-12-16 waiver team 3 added Bo Nix (QB, DEN), failed FAILED_INVALIDPLAYERSOURCE. Also still not stored from this window: 2026-12-09 add team 2: added Raiders D/ST (D/ST, LV) (not on the current roster); 2026-12-09 waiver team 3: added Pat Bryant (WR, DEN) (not on the current roster); 2026-12-09 waiver team 2: added Bears D/ST (D/ST, CHI) (not on the current roster); 2026-12-09 waiver team 1: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-09 waiver team 3: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-08 waiver team 4: added Kirk Cousins (QB, MIN) (not on the current roster)."
+    "returned_rows": 41,
+    "stored_complete_add_drop_waiver": 146,
+    "note": "Complete add, drop, and waiver rows. This Wednesday pull's recent window returned 41 rows, including scoring period 16. Completed moves stored: 2026-12-22 drop team 2 Raheim Sanders (RB, CLE); 2026-12-23 waiver team 4 added Samaje Perine (RB, CIN) and dropped Geno Smith (QB, NYJ); 2026-12-23 waiver team 3 added Fernando Mendoza (QB, LV) and dropped Jordyn Tyson (WR, NO); 2026-12-23 waiver team 3 added Juwan Johnson (TE, NO) and dropped Justice Hill (RB, BAL); 2026-12-23 waiver team 2 added Jason Myers (K, SEA) and dropped Chris Boswell (K, PIT); 2026-12-23 waiver team 2 added Brian Robinson Jr. (RB, ATL) and dropped Antonio Williams (WR, WSH). Not stored because the claim failed: 2026-12-23 waiver team 2 added Fernando Mendoza (QB, LV), failed FAILED_INVALIDPLAYERSOURCE; 2026-12-23 waiver team 3 added Samaje Perine (RB, CIN), failed FAILED_INVALIDPLAYERSOURCE; 2026-12-23 waiver team 1 added Samaje Perine (RB, CIN), failed FAILED_INVALIDPLAYERSOURCE. Also still not stored from this window: 2026-12-16 waiver team 3 added Bo Nix (QB, DEN), failed FAILED_INVALIDPLAYERSOURCE. Also still not stored from this window: 2026-12-09 add team 2: added Raiders D/ST (D/ST, LV) (not on the current roster); 2026-12-09 waiver team 3: added Pat Bryant (WR, DEN) (not on the current roster); 2026-12-09 waiver team 2: added Bears D/ST (D/ST, CHI) (not on the current roster); 2026-12-09 waiver team 1: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-09 waiver team 3: added Davante Adams (WR, LAR) (not on the current roster); 2026-12-08 waiver team 4: added Kirk Cousins (QB, MIN) (not on the current roster)."
   },
   "teams": [
     {
@@ -2602,13 +2603,13 @@
             "lineupSlot": "RB",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 29.84,
             "playerId": 4887558,
-            "projection": 7.27,
-            "score": 0,
+            "percentStarted": 5.71,
             "seasonPoints": 104.8,
             "seasonAverage": 9.53,
-            "percentOwnedEspnWide": 29.84,
-            "percentStarted": 5.71
+            "projection": 7.27,
+            "score": 0
           }
         ],
         "bench": [
@@ -2676,7 +2677,7 @@
             "percentStarted": 10.73,
             "seasonPoints": 134.4,
             "seasonAverage": 9.6,
-            "projection": 6.21,
+            "projection": 6.22,
             "score": 0
           },
           {
@@ -3112,13 +3113,13 @@
         "opponentTeamId": 3,
         "homeAway": "home",
         "projected": 122.59,
-        "opponentProjected": 128.15,
+        "opponentProjected": 131.14,
         "currentPoints": 122.12,
         "status": "in-progress",
         "opponentCurrentPoints": 128.8,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 10
+      "waiverPriority": 7
     },
     {
       "teamId": 2,
@@ -3329,7 +3330,7 @@
             "percentStarted": 97,
             "seasonPoints": 265.1,
             "seasonAverage": 18.94,
-            "projection": 19.08,
+            "projection": 18.61,
             "score": 0
           },
           {
@@ -3363,7 +3364,7 @@
             "percentStarted": 52.89,
             "seasonPoints": 117.6,
             "seasonAverage": 10.69,
-            "projection": 13.5,
+            "projection": 13.42,
             "score": 0
           },
           {
@@ -3418,35 +3419,34 @@
             "score": 0
           },
           {
-            "name": "Chris Boswell",
-            "position": "K",
-            "nflTeam": "PIT",
-            "lineupSlot": "K",
-            "injuryStatus": "Questionable",
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 50.62,
-            "keeperValueRound": 0,
-            "playerId": 17372,
-            "percentStarted": 32,
-            "seasonPoints": 123,
-            "seasonAverage": 9.46,
-            "projection": 9.88,
-            "score": 0
-          },
-          {
             "name": "Bo Nix",
             "position": "QB",
             "nflTeam": "DEN",
             "lineupSlot": "QB",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 70.94,
             "playerId": 4426338,
-            "projection": 17.15,
-            "score": 0,
+            "percentStarted": 38.15,
             "seasonPoints": 204.38,
             "seasonAverage": 14.6,
-            "percentOwnedEspnWide": 70.94,
-            "percentStarted": 38.15
+            "projection": 17.15,
+            "score": 0
+          },
+          {
+            "name": "Jason Myers",
+            "position": "K",
+            "nflTeam": "SEA",
+            "lineupSlot": "K",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 54.19,
+            "playerId": 2473037,
+            "percentStarted": 40.02,
+            "seasonPoints": 119,
+            "seasonAverage": 8.5,
+            "projection": 9.17,
+            "score": 0
           }
         ],
         "bench": [
@@ -3540,50 +3540,67 @@
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 64.45,
             "playerId": -16030,
-            "projection": 5.1,
-            "score": 0,
+            "percentStarted": 45.27,
             "seasonPoints": 101,
             "seasonAverage": 7.21,
-            "percentOwnedEspnWide": 64.45,
-            "percentStarted": 45.27
+            "projection": 5.02,
+            "score": 0
           },
           {
-            "name": "Raheim Sanders",
+            "name": "Brian Robinson Jr.",
             "position": "RB",
-            "nflTeam": "CLE",
+            "nflTeam": "ATL",
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "acquisitionType": "ADD",
-            "playerId": 4601080,
-            "projection": 0.45,
-            "score": 0,
-            "seasonPoints": 58.9,
-            "seasonAverage": 6.54,
-            "percentOwnedEspnWide": 37.39,
-            "percentStarted": 19.31
-          }
-        ],
-        "ir": [
-          {
-            "name": "Antonio Williams",
-            "position": "WR",
-            "nflTeam": "WSH",
-            "lineupSlot": "IR",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 22.7,
-            "keeperValueRound": 0,
-            "playerId": 5081432,
-            "percentStarted": 1.32,
-            "seasonPoints": 115.6,
-            "seasonAverage": 9.63,
-            "projection": 8.75,
+            "percentOwnedEspnWide": 15.38,
+            "playerId": 4241474,
+            "percentStarted": 0.81,
+            "seasonPoints": 59.9,
+            "seasonAverage": 8.56,
+            "projection": 5.38,
             "score": 0
           }
-        ]
+        ],
+        "ir": []
       },
       "recentTransactions": [
+        {
+          "date": "2026-12-23",
+          "week": 16,
+          "type": "waiver",
+          "added": [
+            "Brian Robinson Jr. (RB, ATL)"
+          ],
+          "dropped": [
+            "Antonio Williams (WR, WSH)"
+          ],
+          "faabBid": 0
+        },
+        {
+          "date": "2026-12-23",
+          "week": 16,
+          "type": "waiver",
+          "added": [
+            "Jason Myers (K, SEA)"
+          ],
+          "dropped": [
+            "Chris Boswell (K, PIT)"
+          ],
+          "faabBid": 0
+        },
+        {
+          "date": "2026-12-22",
+          "week": 16,
+          "type": "drop",
+          "added": [],
+          "dropped": [
+            "Raheim Sanders (RB, CLE)"
+          ],
+          "faabBid": 0
+        },
         {
           "date": "2026-12-17",
           "week": 15,
@@ -4008,14 +4025,14 @@
       "week16": {
         "opponentTeamId": 8,
         "homeAway": "home",
-        "projected": 129.54,
-        "opponentProjected": 113.93,
+        "projected": 128.28,
+        "opponentProjected": 113.83,
         "currentPoints": 110.44,
         "status": "in-progress",
         "opponentCurrentPoints": 100.58,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 9
+      "waiverPriority": 10
     },
     {
       "teamId": 3,
@@ -4315,36 +4332,34 @@
             "score": 0
           },
           {
-            "name": "C.J. Stroud",
-            "position": "QB",
-            "nflTeam": "HOU",
-            "lineupSlot": "QB",
-            "injuryStatus": null,
-            "byeWeek": 8,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 86.65,
-            "keeperValueRound": 0,
-            "playerId": 4432577,
-            "percentStarted": 40.52,
-            "seasonPoints": 263.46,
-            "seasonAverage": 18.82,
-            "projection": 18.21,
-            "score": 0
-          },
-          {
             "name": "Sean Tucker",
             "position": "RB",
             "nflTeam": "TB",
             "lineupSlot": "RB",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 71.24,
             "playerId": 4430871,
-            "projection": 17.95,
-            "score": 0,
+            "percentStarted": 46.54,
             "seasonPoints": 45.6,
             "seasonAverage": 3.8,
-            "percentOwnedEspnWide": 71.24,
-            "percentStarted": 46.54
+            "projection": 17.95,
+            "score": 0
+          },
+          {
+            "name": "Fernando Mendoza",
+            "position": "QB",
+            "nflTeam": "LV",
+            "lineupSlot": "QB",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 49.75,
+            "playerId": 4837248,
+            "percentStarted": 20.34,
+            "seasonPoints": 89.28,
+            "seasonAverage": 11.16,
+            "projection": 21.2,
+            "score": 0
           }
         ],
         "bench": [
@@ -4400,20 +4415,20 @@
             "score": 0
           },
           {
-            "name": "Jordyn Tyson",
-            "position": "WR",
-            "nflTeam": "NO",
+            "name": "C.J. Stroud",
+            "position": "QB",
+            "nflTeam": "HOU",
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "byeWeek": 8,
             "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 44.8,
+            "percentOwnedEspnWide": 86.65,
             "keeperValueRound": 0,
-            "playerId": 4880281,
-            "percentStarted": 4.56,
-            "seasonPoints": 58,
-            "seasonAverage": 8.29,
-            "projection": 8.09,
+            "playerId": 4432577,
+            "percentStarted": 40.52,
+            "seasonPoints": 263.46,
+            "seasonAverage": 18.82,
+            "projection": 18.21,
             "score": 0
           },
           {
@@ -4433,35 +4448,34 @@
             "score": 0
           },
           {
-            "name": "Justice Hill",
-            "position": "RB",
-            "nflTeam": "BAL",
-            "lineupSlot": "Bench",
-            "injuryStatus": null,
-            "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 41.2,
-            "keeperValueRound": 0,
-            "playerId": 4038441,
-            "percentStarted": 9.66,
-            "seasonPoints": 127.9,
-            "seasonAverage": 9.14,
-            "projection": 10.07,
-            "score": 0
-          },
-          {
             "name": "Josh Williams",
             "position": "RB",
             "nflTeam": "TB",
             "lineupSlot": "Bench",
             "injuryStatus": null,
-            "playerId": 4568024,
-            "projection": 8.2,
-            "score": 0,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 9.14,
+            "playerId": 4568024,
+            "percentStarted": 1.68,
             "seasonPoints": 15.9,
             "seasonAverage": 2.27,
-            "percentOwnedEspnWide": 9.14,
-            "percentStarted": 1.68
+            "projection": 8.2,
+            "score": 0
+          },
+          {
+            "name": "Juwan Johnson",
+            "position": "TE",
+            "nflTeam": "NO",
+            "lineupSlot": "Bench",
+            "injuryStatus": null,
+            "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 28.34,
+            "playerId": 3929645,
+            "percentStarted": 9.19,
+            "seasonPoints": 109.5,
+            "seasonAverage": 8.42,
+            "projection": 9.5,
+            "score": 0
           }
         ],
         "ir": [
@@ -4479,12 +4493,36 @@
             "percentStarted": 9.73,
             "seasonPoints": 24.6,
             "seasonAverage": 8.2,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           }
         ]
       },
       "recentTransactions": [
+        {
+          "date": "2026-12-23",
+          "week": 16,
+          "type": "waiver",
+          "added": [
+            "Fernando Mendoza (QB, LV)"
+          ],
+          "dropped": [
+            "Jordyn Tyson (WR, NO)"
+          ],
+          "faabBid": 0
+        },
+        {
+          "date": "2026-12-23",
+          "week": 16,
+          "type": "waiver",
+          "added": [
+            "Juwan Johnson (TE, NO)"
+          ],
+          "dropped": [
+            "Justice Hill (RB, BAL)"
+          ],
+          "faabBid": 0
+        },
         {
           "date": "2026-12-20",
           "week": 15,
@@ -4908,14 +4946,14 @@
       "week16": {
         "opponentTeamId": 1,
         "homeAway": "away",
-        "projected": 128.15,
+        "projected": 131.14,
         "opponentProjected": 122.59,
         "currentPoints": 128.8,
         "status": "in-progress",
         "opponentCurrentPoints": 122.12,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 7
+      "waiverPriority": 9
     },
     {
       "teamId": 4,
@@ -5160,7 +5198,7 @@
             "percentStarted": 59.53,
             "seasonPoints": 182.9,
             "seasonAverage": 14.07,
-            "projection": 13.1,
+            "projection": 13.11,
             "score": 0
           },
           {
@@ -5168,7 +5206,7 @@
             "position": "WR",
             "nflTeam": "GB",
             "lineupSlot": "WR",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 11,
             "acquisitionType": "TRADE",
             "percentOwnedEspnWide": 97.76,
@@ -5185,7 +5223,7 @@
             "position": "TE",
             "nflTeam": "MIN",
             "lineupSlot": "TE",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 6,
             "acquisitionType": "ADD",
             "percentOwnedEspnWide": 91.65,
@@ -5227,7 +5265,7 @@
             "percentStarted": 58.96,
             "seasonPoints": 113,
             "seasonAverage": 8.07,
-            "projection": 5.73,
+            "projection": 6.92,
             "score": 0
           },
           {
@@ -5262,7 +5300,7 @@
             "percentStarted": 75.16,
             "seasonPoints": 170.2,
             "seasonAverage": 13.09,
-            "projection": 12.0,
+            "projection": 12,
             "score": 0
           },
           {
@@ -5348,19 +5386,18 @@
             "score": 0
           },
           {
-            "name": "Geno Smith",
-            "position": "QB",
-            "nflTeam": "NYJ",
+            "name": "Samaje Perine",
+            "position": "RB",
+            "nflTeam": "CIN",
             "lineupSlot": "Bench",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "acquisitionType": "ADD",
-            "percentOwnedEspnWide": 16.39,
-            "keeperValueRound": 0,
-            "playerId": 15864,
-            "percentStarted": 6.44,
-            "seasonPoints": 195.18,
-            "seasonAverage": 13.94,
-            "projection": 15.96,
+            "percentOwnedEspnWide": 39.01,
+            "playerId": 3116389,
+            "percentStarted": 9.65,
+            "seasonPoints": 91.3,
+            "seasonAverage": 6.52,
+            "projection": 6.94,
             "score": 0
           }
         ],
@@ -5384,6 +5421,18 @@
         ]
       },
       "recentTransactions": [
+        {
+          "date": "2026-12-23",
+          "week": 16,
+          "type": "waiver",
+          "added": [
+            "Samaje Perine (RB, CIN)"
+          ],
+          "dropped": [
+            "Geno Smith (QB, NYJ)"
+          ],
+          "faabBid": 0
+        },
         {
           "date": "2026-12-10",
           "week": 14,
@@ -5835,14 +5884,14 @@
       "week16": {
         "opponentTeamId": 11,
         "homeAway": "home",
-        "projected": 124.05,
-        "opponentProjected": 112.34,
+        "projected": 125.25,
+        "opponentProjected": 112.33,
         "currentPoints": 114.36,
         "status": "in-progress",
         "opponentCurrentPoints": 116.38,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 4
+      "waiverPriority": 8
     },
     {
       "teamId": 5,
@@ -6053,7 +6102,7 @@
             "percentStarted": 90.34,
             "seasonPoints": 204.7,
             "seasonAverage": 14.62,
-            "projection": 15.64,
+            "projection": 14.65,
             "score": 0
           },
           {
@@ -6070,7 +6119,7 @@
             "percentStarted": 71.45,
             "seasonPoints": 211.98,
             "seasonAverage": 15.14,
-            "projection": 15.39,
+            "projection": 15.38,
             "score": 0
           },
           {
@@ -6164,14 +6213,14 @@
             "nflTeam": "NYJ",
             "lineupSlot": "D/ST",
             "injuryStatus": null,
-            "playerId": -16020,
-            "projection": 6.99,
-            "score": 0,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 33.39,
+            "playerId": -16020,
+            "percentStarted": 26.39,
             "seasonPoints": 79,
             "seasonAverage": 5.64,
-            "percentOwnedEspnWide": 33.39,
-            "percentStarted": 26.39
+            "projection": 6.9,
+            "score": 0
           }
         ],
         "bench": [
@@ -6214,7 +6263,7 @@
             "position": "WR",
             "nflTeam": "WSH",
             "lineupSlot": "Bench",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 7,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 87.18,
@@ -6582,14 +6631,14 @@
       "week16": {
         "opponentTeamId": 10,
         "homeAway": "home",
-        "projected": 123.2,
+        "projected": 122.11,
         "opponentProjected": 100.81,
         "currentPoints": 108.24,
         "status": "in-progress",
         "opponentCurrentPoints": 74.58,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 6
+      "waiverPriority": 5
     },
     {
       "teamId": 6,
@@ -6783,7 +6832,7 @@
             "percentStarted": 56.69,
             "seasonPoints": 142.3,
             "seasonAverage": 10.16,
-            "projection": 14.1,
+            "projection": 15.34,
             "score": 0
           },
           {
@@ -6834,7 +6883,7 @@
             "percentStarted": 34.1,
             "seasonPoints": 114.8,
             "seasonAverage": 8.2,
-            "projection": 8.03,
+            "projection": 7.64,
             "score": 0
           },
           {
@@ -6859,7 +6908,7 @@
             "position": "WR",
             "nflTeam": "PHI",
             "lineupSlot": "FLEX",
-            "injuryStatus": "Questionable",
+            "injuryStatus": null,
             "byeWeek": 10,
             "acquisitionType": "TRADE",
             "percentOwnedEspnWide": 96.9,
@@ -6935,7 +6984,7 @@
             "percentStarted": 8.01,
             "seasonPoints": 75.7,
             "seasonAverage": 9.46,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -7335,12 +7384,12 @@
       "week16": {
         "opponentTeamId": 7,
         "homeAway": "away",
-        "projected": 120.86,
+        "projected": 121.71,
         "opponentProjected": 121.23,
         "currentPoints": 118.6,
         "status": "in-progress",
         "opponentCurrentPoints": 114.46,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
       "waiverPriority": 1
     },
@@ -7620,7 +7669,7 @@
             "percentStarted": 39.84,
             "seasonPoints": 128,
             "seasonAverage": 9.14,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -7662,13 +7711,13 @@
             "lineupSlot": "D/ST",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 63.18,
             "playerId": -16005,
-            "projection": 6.9,
-            "score": 0,
+            "percentStarted": 51.65,
             "seasonPoints": 90,
             "seasonAverage": 6.43,
-            "percentOwnedEspnWide": 63.18,
-            "percentStarted": 51.65
+            "projection": 6.9,
+            "score": 0
           }
         ],
         "bench": [
@@ -7686,7 +7735,7 @@
             "percentStarted": 12.98,
             "seasonPoints": 182.2,
             "seasonAverage": 18.22,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -7805,7 +7854,7 @@
             "percentStarted": 14.06,
             "seasonPoints": 173.6,
             "seasonAverage": 24.8,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           }
         ]
@@ -8193,11 +8242,11 @@
         "opponentTeamId": 6,
         "homeAway": "home",
         "projected": 121.23,
-        "opponentProjected": 120.86,
+        "opponentProjected": 121.71,
         "currentPoints": 114.46,
         "status": "in-progress",
         "opponentCurrentPoints": 118.6,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
       "waiverPriority": 2
     },
@@ -8393,7 +8442,7 @@
             "percentStarted": 73.28,
             "seasonPoints": 206.5,
             "seasonAverage": 15.88,
-            "projection": 13.99,
+            "projection": 13.97,
             "score": 0
           },
           {
@@ -8444,7 +8493,7 @@
             "percentStarted": 72.41,
             "seasonPoints": 123,
             "seasonAverage": 8.79,
-            "projection": 5.26,
+            "projection": 5.18,
             "score": 0
           },
           {
@@ -8528,7 +8577,7 @@
             "percentStarted": 76.31,
             "seasonPoints": 146,
             "seasonAverage": 10.43,
-            "projection": 9.0,
+            "projection": 9,
             "score": 0
           }
         ],
@@ -8564,7 +8613,7 @@
             "percentStarted": 25.55,
             "seasonPoints": 238.4,
             "seasonAverage": 18.34,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -8572,7 +8621,7 @@
             "position": "RB",
             "nflTeam": "MIN",
             "lineupSlot": "Bench",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 6,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 83.68,
@@ -8641,13 +8690,13 @@
             "lineupSlot": "Bench",
             "injuryStatus": null,
             "acquisitionType": "ADD",
+            "percentOwnedEspnWide": 40.5,
             "playerId": 3912547,
-            "projection": 12.85,
-            "score": 0,
+            "percentStarted": 15.59,
             "seasonPoints": 159.74,
             "seasonAverage": 14.52,
-            "percentOwnedEspnWide": 40.5,
-            "percentStarted": 15.59
+            "projection": 12.85,
+            "score": 0
           }
         ],
         "ir": []
@@ -8921,14 +8970,14 @@
       "week16": {
         "opponentTeamId": 2,
         "homeAway": "away",
-        "projected": 113.93,
-        "opponentProjected": 129.54,
+        "projected": 113.83,
+        "opponentProjected": 128.28,
         "currentPoints": 100.58,
         "status": "in-progress",
         "opponentCurrentPoints": 110.44,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 8
+      "waiverPriority": 6
     },
     {
       "teamId": 10,
@@ -9173,7 +9222,7 @@
             "percentStarted": 75.88,
             "seasonPoints": 172.2,
             "seasonAverage": 14.35,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -9181,7 +9230,7 @@
             "position": "QB",
             "nflTeam": "CIN",
             "lineupSlot": "QB",
-            "injuryStatus": null,
+            "injuryStatus": "Questionable",
             "byeWeek": 6,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 99.59,
@@ -9207,7 +9256,7 @@
             "percentStarted": 16.9,
             "seasonPoints": 109.1,
             "seasonAverage": 8.39,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -9268,7 +9317,7 @@
             "position": "TE",
             "nflTeam": "CHI",
             "lineupSlot": "Bench",
-            "injuryStatus": "Doubtful",
+            "injuryStatus": "Questionable",
             "byeWeek": 10,
             "acquisitionType": "DRAFT",
             "percentOwnedEspnWide": 82.78,
@@ -9277,7 +9326,7 @@
             "percentStarted": 17.11,
             "seasonPoints": 94.7,
             "seasonAverage": 8.61,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           },
           {
@@ -9336,7 +9385,7 @@
             "position": "WR",
             "nflTeam": "HOU",
             "lineupSlot": "Bench",
-            "injuryStatus": "Questionable",
+            "injuryStatus": null,
             "acquisitionType": "ADD",
             "percentOwnedEspnWide": 25.51,
             "keeperValueRound": 0,
@@ -9648,13 +9697,13 @@
         "opponentTeamId": 5,
         "homeAway": "away",
         "projected": 100.81,
-        "opponentProjected": 123.2,
+        "opponentProjected": 122.11,
         "currentPoints": 74.58,
         "status": "in-progress",
         "opponentCurrentPoints": 108.24,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
-      "waiverPriority": 5
+      "waiverPriority": 4
     },
     {
       "teamId": 11,
@@ -9966,7 +10015,7 @@
             "percentStarted": 31.2,
             "seasonPoints": 71,
             "seasonAverage": 5.46,
-            "projection": 7.12,
+            "projection": 7.11,
             "score": 0
           },
           {
@@ -10069,7 +10118,7 @@
             "percentStarted": 64.21,
             "seasonPoints": 284.78,
             "seasonAverage": 20.34,
-            "projection": 17.92,
+            "projection": 17.91,
             "score": 0
           },
           {
@@ -10086,7 +10135,7 @@
             "percentStarted": 16.54,
             "seasonPoints": 109,
             "seasonAverage": 8.38,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           }
         ],
@@ -10105,7 +10154,7 @@
             "percentStarted": 6.1,
             "seasonPoints": 27.4,
             "seasonAverage": 13.7,
-            "projection": 0.0,
+            "projection": 0,
             "score": 0
           }
         ]
@@ -10333,12 +10382,12 @@
       "week16": {
         "opponentTeamId": 4,
         "homeAway": "away",
-        "projected": 112.34,
-        "opponentProjected": 124.05,
+        "projected": 112.33,
+        "opponentProjected": 125.25,
         "currentPoints": 116.38,
         "status": "in-progress",
         "opponentCurrentPoints": 114.36,
-        "asOf": "2026-12-22T09:05:00-05:00"
+        "asOf": "2026-12-23T10:15:00-05:00"
       },
       "waiverPriority": 3
     }

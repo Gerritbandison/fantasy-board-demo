@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Week 15 pairs the Monday night tags with the Tuesday final scores. Week 16 has not started and is left out.",
+  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Week 15 pairs the Monday night tags with the Tuesday final scores. Week 16 has not started as of 2026-12-23 10:15 AM ET and is left out.",
   "weeks": [
     {
       "week": 10,
@@ -1152,8 +1152,8 @@
     {
       "playerId": "3116389",
       "name": "Samaje Perine",
-      "seasonAverage": 7.05,
-      "seasonPoints": 84.6
+      "seasonAverage": 6.52,
+      "seasonPoints": 91.3
     },
     {
       "playerId": "3117251",
@@ -1866,8 +1866,8 @@
     {
       "playerId": "4837248",
       "name": "Fernando Mendoza",
-      "seasonAverage": 8.5,
-      "seasonPoints": 50.98
+      "seasonAverage": 11.16,
+      "seasonPoints": 89.28
     },
     {
       "playerId": "4870653",
@@ -1946,6 +1946,24 @@
       "name": "Harold Fannin Jr.",
       "seasonAverage": 11.7,
       "seasonPoints": 140.4
+    },
+    {
+      "playerId": "2473037",
+      "name": "Jason Myers",
+      "seasonAverage": 8.5,
+      "seasonPoints": 119
+    },
+    {
+      "playerId": "4241474",
+      "name": "Brian Robinson Jr.",
+      "seasonAverage": 8.56,
+      "seasonPoints": 59.9
+    },
+    {
+      "playerId": "3929645",
+      "name": "Juwan Johnson",
+      "seasonAverage": 8.42,
+      "seasonPoints": 109.5
     }
   ]
 }

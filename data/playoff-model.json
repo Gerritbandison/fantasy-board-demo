@@ -3,7 +3,7 @@
   "playoffSpots": 4,
   "regularSeasonWeeks": 14,
   "nonByeEspn": 130.2,
-  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8 through Week 14 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 14 pregame projections and final points are the 2026-12-15 9:15 AM ET pull. The regular season is over. NFL Week 15 is final as of 2026-12-22 9:05 AM ET. Matchup period 15 still covers NFL weeks 15 and 16, so the playoff round is not a regular-season game and is not in this model. Live running scores stay on the scoreboard.",
+  "source": "ESPN via Flaim. Weekly mean is the ESPN projection plus each team's bias (half of its Weeks 1-7 miss). The focus team's bias is 0; the page slider shifts that team instead. Week 8 through Week 14 finals are included in wins, losses, and pf. Those games are marked counted and are not simulated again. Week 14 pregame projections and final points are the 2026-12-15 9:15 AM ET pull. The regular season is over. NFL Week 15 is final as of 2026-12-22 9:05 AM ET. Matchup period 15 still covers NFL weeks 15 and 16, so the playoff round is not a regular-season game and is not in this model. Live running scores stay on the scoreboard. Wednesday 2026-12-23 10:15 AM ET waivers changed some Week 16 lineups on the scoreboard. Week 16 has not started and the two-week playoff round is still not in this model.",
   "biasNote": "Each other team's weekly mean is its ESPN projection plus half of its average Weeks 1–7 miss.",
   "presets": [
     {
