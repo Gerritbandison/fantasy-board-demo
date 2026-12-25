@@ -24,7 +24,7 @@
       "id": "4239996",
       "name": "Travis Etienne Jr.",
       "pos": "RB",
-      "slot": "FLEX",
+      "slot": "RB",
       "team": "NO",
       "inj": null,
       "own": 87.61,
@@ -46,7 +46,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "JAX",
-      "inj": "Questionable",
+      "inj": null,
       "own": 90.26,
       "gp": 13
     },
@@ -84,7 +84,7 @@
       "id": "4887558",
       "name": "Emanuel Wilson",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "Bench",
       "team": "SEA",
       "inj": null,
       "own": 29.84,
@@ -94,7 +94,7 @@
       "id": "4374302",
       "name": "Amon-Ra St. Brown",
       "pos": "WR",
-      "slot": "Bench",
+      "slot": "FLEX",
       "team": "DET",
       "inj": "Questionable",
       "own": 99.92,
@@ -116,19 +116,9 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "SEA",
-      "inj": "Questionable",
+      "inj": "Out",
       "own": 92.89,
       "gp": 7
-    },
-    {
-      "id": "15818",
-      "name": "Keenan Allen",
-      "pos": "WR",
-      "slot": "Bench",
-      "team": "SF",
-      "inj": null,
-      "own": 48.51,
-      "gp": 14
     },
     {
       "id": "4360569",
@@ -159,6 +149,16 @@
       "inj": null,
       "own": 29.62,
       "gp": 8
+    },
+    {
+      "id": "-16024",
+      "name": "Chargers D/ST",
+      "pos": "D/ST",
+      "slot": "Bench",
+      "team": "LAC",
+      "inj": null,
+      "own": 24.78,
+      "gp": 14
     }
   ],
   "2": [
@@ -368,7 +368,7 @@
       "id": "4608686",
       "name": "Kyle Monangai",
       "pos": "RB",
-      "slot": "FLEX",
+      "slot": "RB",
       "team": "CHI",
       "inj": null,
       "own": 80.42,
@@ -398,7 +398,7 @@
       "id": "4430871",
       "name": "Sean Tucker",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "FLEX",
       "team": "TB",
       "inj": null,
       "own": 71.24,
@@ -455,16 +455,6 @@
       "gp": 14
     },
     {
-      "id": "-16007",
-      "name": "Broncos D/ST",
-      "pos": "D/ST",
-      "slot": "Bench",
-      "team": "DEN",
-      "inj": null,
-      "own": 89.58,
-      "gp": 14
-    },
-    {
       "id": "4568024",
       "name": "Josh Williams",
       "pos": "RB",
@@ -493,6 +483,16 @@
       "inj": "IR",
       "own": 24.89,
       "gp": 3
+    },
+    {
+      "id": "4249087",
+      "name": "Matt Gay",
+      "pos": "K",
+      "slot": "Bench",
+      "team": "LV",
+      "inj": null,
+      "own": 49.51,
+      "gp": 14
     }
   ],
   "4": [
@@ -520,7 +520,7 @@
       "id": "3139477",
       "name": "Patrick Mahomes",
       "pos": "QB",
-      "slot": "QB",
+      "slot": "Bench",
       "team": "KC",
       "inj": null,
       "own": 93.72,
@@ -542,7 +542,7 @@
       "pos": "WR",
       "slot": "WR",
       "team": "GB",
-      "inj": "Questionable",
+      "inj": null,
       "own": 97.76,
       "gp": 14
     },
@@ -550,9 +550,9 @@
       "id": "4036133",
       "name": "T.J. Hockenson",
       "pos": "TE",
-      "slot": "TE",
+      "slot": "Bench",
       "team": "MIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 91.65,
       "gp": 12
     },
@@ -590,21 +590,11 @@
       "id": "15847",
       "name": "Travis Kelce",
       "pos": "TE",
-      "slot": "Bench",
+      "slot": "TE",
       "team": "KC",
       "inj": null,
       "own": 95.65,
       "gp": 13
-    },
-    {
-      "id": "3953687",
-      "name": "Brandon Aubrey",
-      "pos": "K",
-      "slot": "Bench",
-      "team": "DAL",
-      "inj": null,
-      "own": 83.38,
-      "gp": 14
     },
     {
       "id": "4429205",
@@ -652,7 +642,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "CIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 39.01,
       "gp": 14
     },
@@ -665,6 +655,16 @@
       "inj": "IR",
       "own": 88.39,
       "gp": 6
+    },
+    {
+      "id": "4038941",
+      "name": "Justin Herbert",
+      "pos": "QB",
+      "slot": "QB",
+      "team": "LAC",
+      "inj": null,
+      "own": 40.6,
+      "gp": 13
     }
   ],
   "5": [
@@ -702,7 +702,7 @@
       "id": "4361579",
       "name": "Javonte Williams",
       "pos": "RB",
-      "slot": "RB",
+      "slot": "FLEX",
       "team": "DAL",
       "inj": null,
       "own": 98.86,
@@ -712,7 +712,7 @@
       "id": "4239993",
       "name": "Tee Higgins",
       "pos": "WR",
-      "slot": "WR",
+      "slot": "Bench",
       "team": "CIN",
       "inj": null,
       "own": 98.55,
@@ -722,7 +722,7 @@
       "id": "4432620",
       "name": "Parker Washington",
       "pos": "WR",
-      "slot": "FLEX",
+      "slot": "WR",
       "team": "JAX",
       "inj": null,
       "own": 95.72,
@@ -772,9 +772,9 @@
       "id": "4569173",
       "name": "Rhamondre Stevenson",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "RB",
       "team": "NE",
-      "inj": null,
+      "inj": "Questionable",
       "own": 91.07,
       "gp": 13
     },
@@ -784,7 +784,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "WSH",
-      "inj": "Questionable",
+      "inj": null,
       "own": 87.18,
       "gp": 13
     },
@@ -866,7 +866,7 @@
       "pos": "TE",
       "slot": "TE",
       "team": "ATL",
-      "inj": null,
+      "inj": "Questionable",
       "own": 71.47,
       "gp": 14
     },
@@ -966,7 +966,7 @@
       "pos": "WR",
       "slot": "Bench",
       "team": "CLE",
-      "inj": null,
+      "inj": "Questionable",
       "own": 79.57,
       "gp": 14
     },
@@ -1028,7 +1028,7 @@
       "pos": "RB",
       "slot": "FLEX",
       "team": "GB",
-      "inj": "Questionable",
+      "inj": null,
       "own": 93.37,
       "gp": 6
     },
@@ -1198,7 +1198,7 @@
       "id": "-16025",
       "name": "49ers D/ST",
       "pos": "D/ST",
-      "slot": "D/ST",
+      "slot": "Bench",
       "team": "SF",
       "inj": null,
       "own": 84.32,
@@ -1258,9 +1258,9 @@
       "id": "3929630",
       "name": "Saquon Barkley",
       "pos": "RB",
-      "slot": "Bench",
+      "slot": "IR",
       "team": "PHI",
-      "inj": "Questionable",
+      "inj": "IR",
       "own": 94.49,
       "gp": 12
     },
@@ -1270,7 +1270,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "TB",
-      "inj": "Questionable",
+      "inj": "Doubtful",
       "own": 95.72,
       "gp": 13
     },
@@ -1280,7 +1280,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "MIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 83.68,
       "gp": 13
     },
@@ -1298,7 +1298,7 @@
       "id": "-16028",
       "name": "Commanders D/ST",
       "pos": "D/ST",
-      "slot": "Bench",
+      "slot": "D/ST",
       "team": "WSH",
       "inj": null,
       "own": 28.04,
@@ -1360,7 +1360,7 @@
       "id": "4871023",
       "name": "Carnell Tate",
       "pos": "WR",
-      "slot": "WR",
+      "slot": "FLEX",
       "team": "TEN",
       "inj": "Questionable",
       "own": 94,
@@ -1372,7 +1372,7 @@
       "pos": "QB",
       "slot": "QB",
       "team": "CIN",
-      "inj": "Questionable",
+      "inj": null,
       "own": 99.59,
       "gp": 14
     },
@@ -1380,7 +1380,7 @@
       "id": "4572680",
       "name": "Tucker Kraft",
       "pos": "TE",
-      "slot": "TE",
+      "slot": "Bench",
       "team": "GB",
       "inj": "IR",
       "own": 56.33,
@@ -1390,9 +1390,9 @@
       "id": "4695883",
       "name": "Jalen Coker",
       "pos": "WR",
-      "slot": "FLEX",
+      "slot": "WR",
       "team": "CAR",
-      "inj": null,
+      "inj": "Questionable",
       "own": 82.78,
       "gp": 13
     },
@@ -1420,9 +1420,9 @@
       "id": "4723086",
       "name": "Colston Loveland",
       "pos": "TE",
-      "slot": "Bench",
+      "slot": "TE",
       "team": "CHI",
-      "inj": "Questionable",
+      "inj": null,
       "own": 82.78,
       "gp": 11
     },
@@ -1604,7 +1604,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "ARI",
-      "inj": "IR",
+      "inj": "Questionable",
       "own": 80.91,
       "gp": 6
     },
@@ -1624,7 +1624,7 @@
       "pos": "RB",
       "slot": "Bench",
       "team": "JAX",
-      "inj": null,
+      "inj": "Questionable",
       "own": 94,
       "gp": 12
     },

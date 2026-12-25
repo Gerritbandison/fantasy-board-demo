@@ -1,6 +1,6 @@
 {
   "week": 16,
-  "asOf": "2026-12-23T10:15:00-05:00",
+  "asOf": "2026-12-24T23:52:00-05:00",
   "teams": [
     {
       "teamId": 1,
@@ -487,6 +487,28 @@
   ],
   "adds": [
     {
+      "teamId": 1,
+      "date": "2026-12-24",
+      "type": "add",
+      "added": [
+        "Chargers D/ST (D/ST, LAC)"
+      ],
+      "dropped": [
+        "Keenan Allen (WR, SF)"
+      ]
+    },
+    {
+      "teamId": 3,
+      "date": "2026-12-24",
+      "type": "add",
+      "added": [
+        "Matt Gay (K, LV)"
+      ],
+      "dropped": [
+        "Broncos D/ST (D/ST, DEN)"
+      ]
+    },
+    {
       "teamId": 2,
       "date": "2026-12-23",
       "type": "waiver",
@@ -528,6 +550,17 @@
       ],
       "dropped": [
         "Justice Hill (RB, BAL)"
+      ]
+    },
+    {
+      "teamId": 4,
+      "date": "2026-12-23",
+      "type": "add",
+      "added": [
+        "Justin Herbert (QB, LAC)"
+      ],
+      "dropped": [
+        "Brandon Aubrey (K, DAL)"
       ]
     },
     {

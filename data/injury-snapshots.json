@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Week 15 pairs the Monday night tags with the Tuesday final scores. Week 16 has not started as of 2026-12-23 10:15 AM ET and is left out.",
+  "description": "Roster tags (IR, Out, Doubtful) with player scores. Weeks 10, 11 and 13 use Monday pulls. Week 14 pairs Sunday night tags with final ESPN points. Week 15 pairs the Monday night tags with the Tuesday final scores. Week 16 is in progress as of 2026-12-24 11:52 PM ET after Thursday night and is left out.",
   "weeks": [
     {
       "week": 10,
@@ -1964,6 +1964,24 @@
       "name": "Juwan Johnson",
       "seasonAverage": 8.42,
       "seasonPoints": 109.5
+    },
+    {
+      "playerId": "-16024",
+      "name": "Chargers D/ST",
+      "seasonAverage": 4.36,
+      "seasonPoints": 61
+    },
+    {
+      "playerId": "4249087",
+      "name": "Matt Gay",
+      "seasonAverage": 10.14,
+      "seasonPoints": 142
+    },
+    {
+      "playerId": "4038941",
+      "name": "Justin Herbert",
+      "seasonAverage": 13.79,
+      "seasonPoints": 179.32
     }
   ]
 }
