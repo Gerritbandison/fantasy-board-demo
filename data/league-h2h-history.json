@@ -1,12 +1,12 @@
 {
  "scope": "all-time (2020–2026)",
  "meta": {
-  "generatedAt": "2026-12-23T10:15:00-05:00",
+  "generatedAt": "2026-12-24T23:52:00-05:00",
   "leagueId": "12115010",
   "leagueName": "Chicken",
   "scope": "all-time (2020–2026)",
-  "scopeLabel": "All-time: 2020 through 2026 week 14. Week 14 is final as of 2026-12-15 9:15 AM ET. NFL Week 15 is final as of 2026-12-22 9:05 AM ET, but matchup period 15 covers weeks 15 and 16 and is still UNDECIDED, so it is not in this file. Rechecked 2026-12-23 10:15 AM ET after waivers.",
-  "source": "Flaim Fantasy (ESPN) get_matchups for 2020-2025 (every scoring week); 2026 weeks 1-7 from league-all-teams.json; 2026 week 8 finals from matchups-w8 on 2026-11-04; 2026 week 9 finals from matchups-w9 on 2026-11-10; 2026 week 10 finals from the Flaim ESPN digest on 2026-11-17. 2026 week 11 finals from the Flaim ESPN digest on 2026-11-24. 2026 week 12 finals from the Flaim ESPN digest on 2026-12-01. 2026 week 13 finals from the Flaim ESPN digest on 2026-12-08 are included. 2026 week 14 finals from the Flaim ESPN digest on 2026-12-15 are included. Week 15 is in progress as of 2026-12-21 11:58 PM ET (Monday night done, pending Tuesday stat corrections) and is not included. 2026-12-22: NFL Week 15 is final as of 9:05 AM ET, but matchup period 15 covers NFL weeks 15 and 16. Every winner is still UNDECIDED, so the two-week round is not in this file. 2026-12-23: Wednesday waivers, Week 16 not started, matchup period 15 still UNDECIDED and not in this file.",
+  "scopeLabel": "All-time: 2020 through 2026 week 14. Week 14 is final as of 2026-12-15 9:15 AM ET. NFL Week 15 is final as of 2026-12-22 9:05 AM ET, but matchup period 15 covers weeks 15 and 16 and is still UNDECIDED, so it is not in this file. Rechecked 2026-12-23 10:15 AM ET after waivers. Rechecked 2026-12-24 11:52 PM ET after Thursday night: Week 16 is in progress, matchup period 15 still UNDECIDED, and the two-week round is not in this file.",
+  "source": "Flaim Fantasy (ESPN) get_matchups for 2020-2025 (every scoring week); 2026 weeks 1-7 from league-all-teams.json; 2026 week 8 finals from matchups-w8 on 2026-11-04; 2026 week 9 finals from matchups-w9 on 2026-11-10; 2026 week 10 finals from the Flaim ESPN digest on 2026-11-17. 2026 week 11 finals from the Flaim ESPN digest on 2026-11-24. 2026 week 12 finals from the Flaim ESPN digest on 2026-12-01. 2026 week 13 finals from the Flaim ESPN digest on 2026-12-08 are included. 2026 week 14 finals from the Flaim ESPN digest on 2026-12-15 are included. Week 15 is in progress as of 2026-12-21 11:58 PM ET (Monday night done, pending Tuesday stat corrections) and is not included. 2026-12-22: NFL Week 15 is final as of 9:05 AM ET, but matchup period 15 covers NFL weeks 15 and 16. Every winner is still UNDECIDED, so the two-week round is not in this file. 2026-12-23: Wednesday waivers, Week 16 not started, matchup period 15 still UNDECIDED and not in this file. 2026-12-24: Thursday night, Week 16 in progress, matchup period 15 still UNDECIDED and not in this file.",
   "seasonsCovered": [
    2020,
    2021,
